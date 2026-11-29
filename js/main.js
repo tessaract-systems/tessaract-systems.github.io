@@ -521,15 +521,18 @@
 
   /* ---------------------------------------------------------------------
      9. Deep link into the form
-     The free-assessment CTAs link to /contact/?s=assessment. Preselect the
+     The free-test and assessment CTAs link to /contact/?s=sample or
+     ?s=assessment. Preselect the
      matching option so the visitor doesn't have to restate why they came.
      --------------------------------------------------------------------- */
   (function () {
     var stage = document.getElementById('f-stage');
     if (!stage || !window.URLSearchParams) return;
-    if (new URLSearchParams(window.location.search).get('s') !== 'assessment') return;
+    var want = new URLSearchParams(window.location.search).get('s');
+  if (want !== 'assessment' && want !== 'sample') return;
+  var re = want === 'sample' ? /document test/i : /assessment/i;
     for (var i = 0; i < stage.options.length; i++) {
-      if (/assessment/i.test(stage.options[i].text)) {
+      if (re.test(stage.options[i].text)) {
         stage.selectedIndex = i;
         break;
       }

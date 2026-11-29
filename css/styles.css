@@ -1591,12 +1591,16 @@ a { color: inherit; }
    thing from the paid packages below it rather than competing with them. Its
    detail panel takes the mist rule so the tint stays legible. */
 
+/* Step 0 and Step 1 are both free and share one visual family, so the tinted
+   treatment is shared rather than duplicated. */
+.sample,
 .freestep {
   background: var(--mist);
   border-top: 1px solid var(--mist-line);
   border-bottom: 1px solid var(--mist-line);
 }
 
+.sample .package-feature-detail,
 .freestep .package-feature-detail {
   border-color: var(--mist-line);
   background: var(--surface);

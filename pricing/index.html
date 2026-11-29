@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=753ef6ca">
+  <link rel="stylesheet" href="/css/styles.css?v=4b66dead">
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -64,6 +64,14 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the 20-document test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The smallest way to find out whether we can help. You send twenty real documents, we run them and report what we found, per field, including what failed and why. Two business days, no charge, and we sign your NDA first. It is not a demo: a demo shows you our documents, and the only result that means anything is the one measured on yours. One per company."
+          }
+        },
         {
           "@type": "Question",
           "name": "Is the assessment really free?",
@@ -165,6 +173,7 @@
 
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <a href="/services/">Services</a>
+        <a href="/solutions/">Solutions</a>
         <a href="/work/">Work</a>
         <a href="/pricing/" aria-current="page">Pricing</a>
         <a href="/about/">About</a>
@@ -190,14 +199,21 @@
           <h1>Fixed scope for every step, from first assessment to running agents.</h1>
           <p class="lede">
             Every package has a defined scope and a named deliverable, with a fixed price agreed
-            before anything starts. Every engagement opens with a free two-week assessment.
-            The pilot that follows is the first step you pay for.
+            before anything starts. Most people start with a free twenty-document test, then a
+            free two-week assessment. The pilot that follows is the first step you pay for.
           </p>
 
           <p class="price-note">Cloud, platform and model usage is billed to you directly by the provider, never marked up. Quoted prices exclude VAT and local taxes.</p>
         </div>
 
         <ol class="step-map" aria-label="How an engagement runs">
+          <li>
+            <a href="#sample">
+              <span class="step-map-num" aria-hidden="true">0</span>
+              <span class="step-map-name">Sample test</span>
+              <span class="step-map-price step-map-free">Free</span>
+            </a>
+          </li>
           <li>
             <a href="#assessment">
               <span class="step-map-num" aria-hidden="true">1</span>
@@ -230,6 +246,51 @@
       </div>
     </section>
 
+
+    <!-- Step 0: the smallest possible way in. Twenty of the buyer's own
+         documents, run against their own data, before any conversation about
+         scope. Deliberately bounded: it proves capability, it is not a slice of
+         the assessment given away. -->
+    <section class="section sample" id="sample" aria-labelledby="sample-title">
+      <div class="wrap">
+        <div class="package-feature">
+          <div class="package-feature-main">
+            <p class="eyebrow">Free &mdash; the smallest first step</p>
+            <h2 id="sample-title">The 20-document test</h2>
+            <p class="package-feature-lede">
+              Send us twenty of your own documents &mdash; purchase orders, quote requests,
+              shipping documents, whatever the job actually involves. We run them and send back
+              what we found, measured on your documents rather than somebody else&rsquo;s.
+              Two business days, no charge, no obligation.
+            </p>
+
+            <div class="price-block">
+              <p class="price-terms">Free. Two business days. One per company. We sign your NDA before you send anything.</p>
+            </div>
+
+            <a class="btn" href="/contact/?s=sample">Start the free test</a>
+          </div>
+
+          <div class="package-feature-detail">
+            <h3>What you get back</h3>
+            <ul class="tick-list">
+              <li>Per-field results on your own documents, not an average from someone else&rsquo;s</li>
+              <li>What it handled cleanly, and what it would have sent to a person to check</li>
+              <li>The documents it could not read, and why</li>
+              <li>An honest view of whether this is worth doing at your volume</li>
+            </ul>
+
+            <h3>What it is not</h3>
+            <p class="freestep-note">
+              Not a demo. A demo shows you our documents, which proves nothing about yours. Send
+              your messiest twenty rather than your best &mdash; the useful answer is where it
+              struggles. If the result says this is not worth building for you, we will tell you
+              that, and the two days still cost you nothing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Step 1: the free way in. The whole assessment is given away, so this
          section carries the tinted treatment the paid packages below do not. -->
@@ -503,6 +564,16 @@
 
         <div class="faq-list">
           <details>
+            <summary>What is the 20-document test?</summary>
+            <p>
+              The smallest way to find out whether we can help. You send twenty real documents,
+              we run them and report what we found &mdash; per field, including what failed and
+              why. Two business days, no charge, and we sign your NDA first. It is not a demo:
+              a demo shows you our documents, and the only result that means anything is the one
+              measured on yours. One per company.
+            </p>
+          </details>
+          <details>
             <summary>Is the assessment really free?</summary>
             <p>
               Yes, and there is no obligation. Two weeks of senior engineering time, the interviews,
@@ -617,6 +688,7 @@
             <li><a href="/services/data-engineering/">Data engineering</a></li>
             <li><a href="/services/software-cloud/">Software &amp; cloud</a></li>
             <li><a href="/services/">All services</a></li>
+            <li><a href="/solutions/">Solutions</a></li>
           </ul>
         </div>
         <div>
@@ -643,6 +715,6 @@
   </footer>
 
 
-  <script src="/js/main.js?v=9735675c" defer></script>
+  <script src="/js/main.js?v=dc9e24d3" defer></script>
 </body>
 </html>
