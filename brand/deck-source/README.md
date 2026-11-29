@@ -81,20 +81,30 @@ set; set `--photo-filter: none` in `web.css` for colour. Per-person framing live
 
 ## One-pagers
 
-A single Letter page, same palette and motif, for sending on its own:
+A single US Letter page per industry: header with the buyer's problem as the headline, three
+pains in their words, what we build, a "who asks what" strip, **one** call to action, what you can
+check, and a "probably not for you if" line. The layout comes from research, recorded with its
+sources and evidence grades in `sales-assets/one-pager-research.md`; read that before changing the
+structure. In short: one audience, one message, one action; written to be forwarded to the people
+a champion has to convince; body text no smaller than about 9pt because they get opened on phones.
 
-    NODE_PATH=./node_modules node page.js ../../sales-assets/onepager-ecom.js
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
-      --no-pdf-header-footer --print-to-pdf=out.pdf \
-      --virtual-time-budget=12000 "file://$PWD/Tessaract-Ecommerce-Product-Data.html"
+    cd brand/deck-source
+    NODE_PATH=./node_modules node page.js ../../sales-assets/onepager-freight.js \
+      --out ../../sales-assets/one-pagers --preview /tmp/preview
 
-**The renderer does not paginate — it clips.** A spec with too much in it loses
-its footer silently. Before trusting one, run the fit check:
+That builds the HTML, has Chrome **measure** the room left on the page, prints the PDF, and
+refuses to ship it if the content is clipped, runs to two pages, is not US Letter, or embeds a
+local file path. The flex layout clips silently, so the measurement is what catches overflow; do
+not trust a page count alone. Anything under about 0.1in of room left is fragile.
 
-    NODE_PATH=./node_modules FITCHECK=1 node page.js <spec>
+`--preview DIR` also writes a PNG of each PDF drawn by macOS's own PDF engine, the one iOS Files,
+Preview and Mail use. Check that, not just Chrome: it paints a blurred shadow as a grey slab and a
+masked gradient as stitching, so the one-pager uses only vector shapes and flat fills.
 
-That lets the page grow and draws a line where 11in ends, so a screenshot
-shows immediately whether the content clears the page or is being cut off.
+Spec shape (see any `sales-assets/onepager-*.js`): `eyebrow`, `headline`, `promise`,
+`pains:{head,items}`, `build:{head,panels}`, `asks:{head,items}`, `side:[cta + blocks]`, `foot`,
+and an optional `stamp` for anything that must not be sent. **Public specs hold only what is
+already on the website**; the dental spec is private and stamped.
 
 ## The shared opening
 

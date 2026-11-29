@@ -190,6 +190,16 @@ const THEME = { title: 'dark', team: 'light', svc: 'white', stats: 'dark', state
   quote: 'light', steps: 'white', cards: 'dark', ladder: 'light', compare: 'white', rail: 'dark', close: 'dark' };
 const BARE = { title: 1, close: 1 };
 
+// Both fonts, embedded, so the file looks the same on a machine that has neither.
+function fontFaceCss() {
+  return (
+    `@font-face{font-family:"Instrument Sans";font-weight:400 700;font-style:normal;font-display:block;` +
+    `src:url(${b64(path.join(__dirname, 'fonts', 'InstrumentSans-latin.woff2'), 'font/woff2')}) format("woff2")}\n` +
+    `@font-face{font-family:Traceform;font-weight:400;font-style:normal;font-display:block;` +
+    `src:url(${b64(path.join(ROOT, 'assets', 'fonts', 'Traceform-Regular.woff2'), 'font/woff2')}) format("woff2")}\n`
+  );
+}
+
 // ---- assemble ---------------------------------------------------------------
 function build(spec, opts) {
   opts = opts || {};
@@ -218,11 +228,7 @@ function build(spec, opts) {
 </section>`;
   }).join('\n');
 
-  const fonts =
-    `@font-face{font-family:"Instrument Sans";font-weight:400 700;font-style:normal;font-display:block;` +
-    `src:url(${b64(path.join(__dirname, 'fonts', 'InstrumentSans-latin.woff2'), 'font/woff2')}) format("woff2")}\n` +
-    `@font-face{font-family:Traceform;font-weight:400;font-style:normal;font-display:block;` +
-    `src:url(${b64(path.join(ROOT, 'assets', 'fonts', 'Traceform-Regular.woff2'), 'font/woff2')}) format("woff2")}\n`;
+  const fonts = fontFaceCss();
 
   const ic = {
     l: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -274,7 +280,7 @@ ${read('web.client.js')}
 `;
 }
 
-module.exports = { build };
+module.exports = { build, markSymbol, MARK, stack, fontFaceCss, esc };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
