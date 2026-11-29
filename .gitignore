@@ -10,6 +10,9 @@ gtm/
 # Sales enablement: ICPs, pricing, battlecards, outbound sequences.
 # This repo publishes to GitHub Pages -- anything tracked here is downloadable.
 sales-assets/
+# Research screenshots. Contain a third party's internal tooling, named
+# customers of theirs, and org/thread identifiers. Not ours to publish.
+Examples & R&D/
 
 # Working/source assets not used by the built site.
 # Traceform's TTF source is a licensed font -- keep it out of a public repo.
