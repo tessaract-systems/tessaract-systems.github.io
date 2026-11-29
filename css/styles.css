@@ -2562,6 +2562,21 @@ a { color: inherit; }
 
 /* Compact variant: the home page shows the three divisions, the services
    page shows what is inside each one. */
+/* Ten solutions grouped by problem type. Groups are separated by space and a
+   heading rather than a rule, so the page reads as sections not a table. */
+.sol-group + .sol-group { margin-top: clamp(44px, 5vw, 72px); }
+.sol-group-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  letter-spacing: -.01em;
+}
+.sol-group-sub {
+  margin: 0 0 clamp(20px, 2.2vw, 28px);
+  max-width: 54em;
+  font-size: 1rem;
+  color: var(--graphite);
+}
+
 /* Four cards in a three-column grid leave an orphan on the second row. */
 .svc-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .svc-grid-2 { grid-template-columns: 1fr; } }

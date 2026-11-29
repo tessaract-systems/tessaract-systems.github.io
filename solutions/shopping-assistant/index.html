@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Shopping Assistant &mdash; grounded in your real catalogue | Tessaract Systems</title>
+  <meta name="description" content="An assistant that answers product questions from your actual catalogue and stock, says when it doesn't know, and hands over cleanly. Only as good as the product data underneath.">
+
+  <link rel="canonical" href="https://tessaractsystems.com/solutions/shopping-assistant/">
+
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tessaract Systems">
+  <meta property="og:url" content="https://tessaractsystems.com/solutions/shopping-assistant/">
+  <meta property="og:title" content="Shopping Assistant">
+  <meta property="og:description" content="An assistant that doesn't know your catalogue is a liability. The hard part is not the conversation — it is the product data underneath it.">
+  <meta property="og:image" content="https://tessaractsystems.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tessaract Systems">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shopping Assistant">
+  <meta name="twitter:description" content="An assistant that doesn't know your catalogue is a liability. The hard part is not the conversation — it is the product data underneath it.">
+  <meta name="twitter:image" content="https://tessaractsystems.com/assets/og-image.png">
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=5cf4e966">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=5cf4e966">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=5cf4e966">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png?v=5cf4e966">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5cf4e966">
+
+  <link rel="preload" href="/assets/fonts/Traceform-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=d8bd834b">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://tessaractsystems.com/"},
+    {"@type":"ListItem","position":2,"name":"Solutions","item":"https://tessaractsystems.com/solutions/"},
+    {"@type":"ListItem","position":3,"name":"Shopping Assistant","item":"https://tessaractsystems.com/solutions/shopping-assistant/"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Will it make things up?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It answers from your catalogue, specifications, policies and stock, and cites what it used. Where the data is missing it says it cannot confirm and offers a person, which is the behaviour most buyers actually want and most products do not have. It is grounded by design rather than instructed to be careful."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if our product data is poor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Then the assistant will be poor, and we will say so before you commit. This is the most common reason these projects disappoint. The free catalogue test measures exactly that, and the honest sequence is catalogue first, assistant second."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can it take orders or process returns?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not in the first version, and we would push back on doing it early. Anything that moves money or commits you to something goes to a person. Once you have watched it handle questions for a while, we can talk about widening what it may do."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is this different from the chatbot we already have?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most of them answer from a model&rsquo;s general knowledge with a few FAQ pages bolted on. This one retrieves from your actual product records and stock and cites them, and treats &ldquo;I don&rsquo;t know&rdquo; as a correct answer rather than a failure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Have you built one of these before?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We have built a multi-agent system that handles first-line customer support in production &mdash; classify, retrieve, draft, check, with an explicit escalation path and a graded question set &mdash; and we have done the catalogue work underneath. A customer-facing shopping assistant would be our first, and you should know that before you decide."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which platforms?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Shopify and Shopify Plus, BigCommerce, Adobe Commerce, WooCommerce, through documented APIs, plus whichever channel you want it on. No pre-built connector to any of them; integration is scoped per engagement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do we know it is getting better?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A graded question set built from real customer questions, scored on every change before it ships. Without that you are guessing, and most teams running these are guessing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who owns it at the end?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You do &mdash; code, configuration, prompts, the graded question set and documentation, once paid for. No licences resold, and cloud and model costs billed to you directly by the provider."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Tessaract Systems, home">
+        <svg class="brand-mark" viewBox="16 125.56 368 358.87" aria-hidden="true"><defs><mask id="um0" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="610"><rect x="0" y="0" width="760" height="610" fill="#fff"/><polygon points="200,198.37 370,318.58 200,438.78 30,318.58" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><polygon points="200,171.22 370,291.42 200,411.63 30,291.42" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/></mask><mask id="um1" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="610"><rect x="0" y="0" width="760" height="610" fill="#fff"/><polygon points="200,171.22 370,291.42 200,411.63 30,291.42" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/></mask><mask id="um2" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="610"><rect x="0" y="0" width="760" height="610" fill="#fff"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/></mask></defs><polygon mask="url(#um0)" points="200,225.52 370,345.73 200,465.94 30,345.73" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon mask="url(#um1)" points="200,198.37 370,318.58 200,438.78 30,318.58" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon mask="url(#um2)" points="200,171.22 370,291.42 200,411.63 30,291.42" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon points="200,210.18 276.5,264.27 200,318.36 123.5,264.27" fill="none" stroke="currentColor" stroke-width="4" opacity=".55"/><polygon points="200,186.21 234,210.25 200,234.29 166,210.25" fill="#FAFAFA" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><polygon points="276.5,240.23 310.5,264.27 276.5,288.31 242.5,264.27" fill="#FAFAFA" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><polygon points="123.5,240.23 157.5,264.27 123.5,288.31 89.5,264.27" fill="#FAFAFA" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><polygon points="200,292.84 236,318.29 200,343.75 164,318.29" fill="#DB5461"/></svg>
+        <span class="brand-word"><span class="brand-name">Tessaract</span></span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="/services/">Services</a>
+        <a href="/solutions/" aria-current="page">Solutions</a>
+        <a href="/work/">Work</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/about/">About</a>
+        <a class="btn btn-small" href="/contact/">Book a call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap page-hero-grid">
+        <div>
+          <p class="eyebrow">Customer-facing AI for online retail</p>
+          <h1>An assistant that doesn&rsquo;t know your catalogue is a liability.</h1>
+          <p class="lede">The conversation is the easy part. The hard part is that it has to answer from your real products, your real stock and your real policies &mdash; and say so when it cannot. We build the assistant, and we are honest that most of the work is the product data underneath it.</p>
+          <p class="hero-actions">
+            <a class="btn" href="/contact/?s=sample">Start with your catalogue</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </p>
+          <ul class="hero-proof">
+            <li>Answers only from your catalogue</li>
+            <li>Says when it doesn&rsquo;t know</li>
+            <li>You own everything we build</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section usecases" aria-labelledby="pains-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Sound familiar?</p>
+          <h2 id="pains-title">If two of these are true, we should talk.</h2>
+        </div>
+        <ul class="usecase-grid">
+          <li class="usecase-card" data-reveal style="--d:0">
+            <h3>&ldquo;It recommended something we don&rsquo;t sell.&rdquo;</h3>
+            <p>Because it was answering from a model&rsquo;s memory rather than from your catalogue.</p>
+          </li>
+          <li class="usecase-card" data-reveal style="--d:1">
+            <h3>&ldquo;It gave the wrong specification.&rdquo;</h3>
+            <p>The attribute was missing from the product record, so it filled the gap itself.</p>
+          </li>
+          <li class="usecase-card" data-reveal style="--d:2">
+            <h3>&ldquo;It said the item was in stock.&rdquo;</h3>
+            <p>Nothing connected it to inventory, so it guessed.</p>
+          </li>
+          <li class="usecase-card" data-reveal style="--d:3">
+            <h3>&ldquo;Customers ask, then they leave.&rdquo;</h3>
+            <p>The answer exists in a spec sheet nobody has made searchable.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Grounded in your catalogue, and honest about its limits.</h2>
+        </div>
+        <div class="package-feature">
+          <div class="package-feature-main">
+            <ol class="agent-list">
+            <li><b>Answers from your products.</b> Retrieval over your catalogue, specifications, policies and stock &mdash; not from the model&rsquo;s own memory.</li>
+            <li><b>Cites what it used.</b> Every answer can be traced back to the product record it came from.</li>
+            <li><b>Says when it doesn&rsquo;t know.</b> A missing attribute produces &ldquo;I can&rsquo;t confirm that&rdquo; and a route to a person, not an invented specification.</li>
+            <li><b>Checks stock before it promises.</b> Availability comes from your system at the moment of asking.</li>
+            <li><b>Hands over cleanly.</b> Anything about an order, a return or a complaint goes to your support desk with the context attached.</li>
+            <li><b>Scored before it ships.</b> A graded question set built from real customer questions, so every change is measured rather than hoped about.</li>
+            </ol>
+          </div>
+          <div class="package-feature-detail">
+            <h3>What a person still does</h3>
+            <p class="freestep-note">You set what it may and may not discuss. Pricing promises, returns decisions and anything about an existing order go to a person. <b>The honest dependency: an assistant is only as good as the catalogue it reads.</b> If half your products are missing attributes, fix that first &mdash; see <a href="/solutions/catalog-data/">catalogue data</a> &mdash; or the assistant will be confidently unhelpful.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section freestep" id="test" aria-labelledby="test-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Free &mdash; start here</p>
+          <h2 id="test-title">Start with the catalogue, not the assistant.</h2>
+          <p>We would rather tell you this before you pay for anything: the free 200-SKU catalogue test is the right first step. It shows how much of your product data an assistant would actually have to work with. If the answer is &ldquo;plenty&rdquo;, the assistant is a short project. If it is &ldquo;not much&rdquo;, you have just saved yourself from launching one that disappoints. NDA first, two business days.</p>
+        </div>
+        <p class="hero-actions"><a class="btn" href="/contact/?s=sample">Start the free catalogue test</a></p>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">What people ask before they send anything</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Will it make things up?</summary>
+            <p>It answers from your catalogue, specifications, policies and stock, and cites what it used. Where the data is missing it says it cannot confirm and offers a person, which is the behaviour most buyers actually want and most products do not have. It is grounded by design rather than instructed to be careful.</p>
+          </details>
+          <details>
+            <summary>What if our product data is poor?</summary>
+            <p>Then the assistant will be poor, and we will say so before you commit. This is the most common reason these projects disappoint. The free catalogue test measures exactly that, and the honest sequence is catalogue first, assistant second.</p>
+          </details>
+          <details>
+            <summary>Can it take orders or process returns?</summary>
+            <p>Not in the first version, and we would push back on doing it early. Anything that moves money or commits you to something goes to a person. Once you have watched it handle questions for a while, we can talk about widening what it may do.</p>
+          </details>
+          <details>
+            <summary>How is this different from the chatbot we already have?</summary>
+            <p>Most of them answer from a model&rsquo;s general knowledge with a few FAQ pages bolted on. This one retrieves from your actual product records and stock and cites them, and treats &ldquo;I don&rsquo;t know&rdquo; as a correct answer rather than a failure.</p>
+          </details>
+          <details>
+            <summary>Have you built one of these before?</summary>
+            <p>We have built a multi-agent system that handles first-line customer support in production &mdash; classify, retrieve, draft, check, with an explicit escalation path and a graded question set &mdash; and we have done the catalogue work underneath. A customer-facing shopping assistant would be our first, and you should know that before you decide.</p>
+          </details>
+          <details>
+            <summary>Which platforms?</summary>
+            <p>Shopify and Shopify Plus, BigCommerce, Adobe Commerce, WooCommerce, through documented APIs, plus whichever channel you want it on. No pre-built connector to any of them; integration is scoped per engagement.</p>
+          </details>
+          <details>
+            <summary>How do we know it is getting better?</summary>
+            <p>A graded question set built from real customer questions, scored on every change before it ships. Without that you are guessing, and most teams running these are guessing.</p>
+          </details>
+          <details>
+            <summary>Who owns it at the end?</summary>
+            <p>You do &mdash; code, configuration, prompts, the graded question set and documentation, once paid for. No licences resold, and cloud and model costs billed to you directly by the provider.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap cta-band-inner">
+        <div>
+          <h2 id="cta-title">Start with the data underneath it.</h2>
+          <p>Two hundred SKUs, two business days, no cost and no obligation.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-light" href="/contact/?s=sample">Start the free catalogue test</a>
+          <a class="cta-band-mail" href="mailto:info@tessaractsystems.com">info@tessaractsystems.com</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+
+      <div class="footer-brand">
+        <img class="footer-logo" src="/brand/tessaract-logo.svg" alt="Tessaract Systems"
+             width="2000" height="993" loading="lazy" decoding="async">
+        <p>Data platforms, analytics and production AI agents &mdash; built end to end by one senior team.</p>
+      </div>
+
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h2>Services</h2>
+          <ul>
+            <li><a href="/services/ai-engineering/">AI engineering</a></li>
+            <li><a href="/services/data-engineering/">Data engineering</a></li>
+            <li><a href="/services/software-cloud/">Software &amp; cloud</a></li>
+            <li><a href="/services/">All services</a></li>
+            <li><a href="/solutions/">Solutions</a></li>
+            <li><a href="/solutions/" aria-current="page">Solutions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/contact/">Book a call</a></li>
+            <li><a href="mailto:info@tessaractsystems.com">info@tessaractsystems.com</a></li>
+          </ul>
+        </div>
+      </nav>
+
+    </div>
+    <div class="wrap footer-base">
+      <p class="footer-legal">&copy; <span id="year">2026</span> Tessaract Systems &middot; SomaGrit&nbsp;LLC &middot; Dallas, TX, USA</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=b8d783bd" defer></script>
+</body>
+</html>

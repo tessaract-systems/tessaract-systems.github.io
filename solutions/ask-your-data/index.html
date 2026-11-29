@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Ask Your Data &mdash; answers that match the dashboard | Tessaract Systems</title>
+  <meta name="description" content="Plain-language questions over governed metrics, not raw tables. Ask twice, get the same number, and it matches the report. One definition per metric with a named owner.">
+
+  <link rel="canonical" href="https://tessaractsystems.com/solutions/ask-your-data/">
+
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tessaract Systems">
+  <meta property="og:url" content="https://tessaractsystems.com/solutions/ask-your-data/">
+  <meta property="og:title" content="Ask Your Data">
+  <meta property="og:description" content="Two dashboards disagreed about revenue in a board meeting. The cause was four definitions of the same metric, none written down.">
+  <meta property="og:image" content="https://tessaractsystems.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tessaract Systems">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ask Your Data">
+  <meta name="twitter:description" content="Two dashboards disagreed about revenue in a board meeting. The cause was four definitions of the same metric, none written down.">
+  <meta name="twitter:image" content="https://tessaractsystems.com/assets/og-image.png">
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=5cf4e966">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=5cf4e966">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=5cf4e966">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png?v=5cf4e966">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5cf4e966">
+
+  <link rel="preload" href="/assets/fonts/Traceform-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=d8bd834b">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://tessaractsystems.com/"},
+    {"@type":"ListItem","position":2,"name":"Solutions","item":"https://tessaractsystems.com/solutions/"},
+    {"@type":"ListItem","position":3,"name":"Ask Your Data","item":"https://tessaractsystems.com/solutions/ask-your-data/"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can&rsquo;t we just point a chat tool at our warehouse?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can, and many have. It generates confident SQL against raw tables and produces numbers that do not match the dashboard, and within a month people stop trusting it. The constraint to governed metrics is not a limitation we regret; it is the thing that makes the answers reproducible."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who decides what a metric means?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your business owners, named per metric. We facilitate the argument and write down the outcome. We will not invent your definitions, and where two are both legitimate we will say so and ask you to choose."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does the definition work take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends entirely on how much disagreement you are starting from, which is what the assessment measures. Some companies need a few weeks. Some discover the exercise is the real project and the chat interface is an afterthought."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which BI tools does it work with?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Whatever fits your stack &mdash; Power BI and dbt are common. The point is that every tool reads the same definitions rather than each carrying its own."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will it answer any question?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, and that is deliberate. It answers questions that can be expressed against governed metrics. Anything outside that gets an honest refusal rather than an invented number, which is the behaviour you want in a board meeting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this a BI replacement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It sits on top of your reporting so that the dashboard and the answer agree. If anything it makes your existing BI more trustworthy rather than replacing it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if our data is in several systems?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Then consolidation comes first, and the assessment will tell you how much. We will not sell you a chat interface over data that cannot yet produce one agreed number."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who owns it at the end?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You do &mdash; the definitions, the semantic model, the code and the documentation, once paid for. No licences resold, and cloud and model costs billed to you directly."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Tessaract Systems, home">
+        <svg class="brand-mark" viewBox="16 125.56 368 358.87" aria-hidden="true"><defs><mask id="um0" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="610"><rect x="0" y="0" width="760" height="610" fill="#fff"/><polygon points="200,198.37 370,318.58 200,438.78 30,318.58" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><polygon points="200,171.22 370,291.42 200,411.63 30,291.42" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/></mask><mask id="um1" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="610"><rect x="0" y="0" width="760" height="610" fill="#fff"/><polygon points="200,171.22 370,291.42 200,411.63 30,291.42" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/></mask><mask id="um2" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="610"><rect x="0" y="0" width="760" height="610" fill="#fff"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/></mask></defs><polygon mask="url(#um0)" points="200,225.52 370,345.73 200,465.94 30,345.73" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon mask="url(#um1)" points="200,198.37 370,318.58 200,438.78 30,318.58" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon mask="url(#um2)" points="200,171.22 370,291.42 200,411.63 30,291.42" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon points="200,210.18 276.5,264.27 200,318.36 123.5,264.27" fill="none" stroke="currentColor" stroke-width="4" opacity=".55"/><polygon points="200,186.21 234,210.25 200,234.29 166,210.25" fill="#FAFAFA" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><polygon points="276.5,240.23 310.5,264.27 276.5,288.31 242.5,264.27" fill="#FAFAFA" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><polygon points="123.5,240.23 157.5,264.27 123.5,288.31 89.5,264.27" fill="#FAFAFA" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><polygon points="200,292.84 236,318.29 200,343.75 164,318.29" fill="#DB5461"/></svg>
+        <span class="brand-word"><span class="brand-name">Tessaract</span></span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="/services/">Services</a>
+        <a href="/solutions/" aria-current="page">Solutions</a>
+        <a href="/work/">Work</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/about/">About</a>
+        <a class="btn btn-small" href="/contact/">Book a call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap page-hero-grid">
+        <div>
+          <p class="eyebrow">Self-service analytics</p>
+          <h1>Two dashboards disagreed about revenue in a board meeting.</h1>
+          <p class="lede">The cause was four different definitions of the same metric, each correct in its own context and none of them written down anywhere. We fix that first &mdash; one definition per metric, with a named owner &mdash; and then put a plain-language interface on top of it, so an executive can ask a question and get a number that matches the report.</p>
+          <p class="hero-actions">
+            <a class="btn" href="/contact/?s=assessment">Book the free assessment</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </p>
+          <ul class="hero-proof">
+            <li>Constrained to governed metrics</li>
+            <li>Ask twice, get the same answer</li>
+            <li>You own everything we build</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section usecases" aria-labelledby="pains-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Sound familiar?</p>
+          <h2 id="pains-title">If two of these are true, we should talk.</h2>
+        </div>
+        <ul class="usecase-grid">
+          <li class="usecase-card" data-reveal style="--d:0">
+            <h3>&ldquo;Whose number is right?&rdquo;</h3>
+            <p>Every meeting starts by arguing about the figure instead of deciding what to do about it.</p>
+          </li>
+          <li class="usecase-card" data-reveal style="--d:1">
+            <h3>&ldquo;I waited three days for a chart.&rdquo;</h3>
+            <p>The question was simple. The analyst was busy. By the time it arrived the decision had moved on.</p>
+          </li>
+          <li class="usecase-card" data-reveal style="--d:2">
+            <h3>&ldquo;Nobody wrote down what it means.&rdquo;</h3>
+            <p>Four definitions of revenue, each correct somewhere, none of them documented.</p>
+          </li>
+          <li class="usecase-card" data-reveal style="--d:3">
+            <h3>&ldquo;We tried a chat tool on our warehouse.&rdquo;</h3>
+            <p>It generated confident SQL against raw tables and produced numbers nobody could reconcile.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Governed metrics first. The chat interface comes second.</h2>
+        </div>
+        <div class="package-feature">
+          <div class="package-feature-main">
+            <ol class="agent-list">
+            <li><b>One definition per metric.</b> Written down, with the business owner of each definition named. This is the work; the interface is the easy part.</li>
+            <li><b>Every BI tool reads from it.</b> So a number cannot be quietly redefined inside a single report.</li>
+            <li><b>The interface is constrained to the semantic layer,</b> not turned loose on raw tables. It generates queries against governed metrics only.</li>
+            <li><b>Which is what makes it reproducible.</b> Ask the same question twice and the number is the same &mdash; and it matches the dashboard.</li>
+            <li><b>Answers show their working.</b> The definition used, and where the figure came from.</li>
+            <li><b>Scored before it ships.</b> A graded question set, so a change to the model or the prompts is measured rather than assumed safe.</li>
+            </ol>
+          </div>
+          <div class="package-feature-detail">
+            <h3>What a person still does</h3>
+            <p class="freestep-note"><b>The order matters more than the technology.</b> A chat interface over ungoverned data produces confident answers that nobody can reconcile, which is worse than no interface at all &mdash; and it is why most of these projects quietly stop being used. If your metrics are not defined yet, that is the project, and the chat layer is a short piece of work at the end of it. We will tell you which of the two you are buying.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section freestep" id="test" aria-labelledby="test-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Free &mdash; start here</p>
+          <h2 id="test-title">Start with the free assessment.</h2>
+          <p>This one does not start with a document test &mdash; it starts with your metrics. The free two-week assessment reviews how your numbers are defined today, where they disagree, and whether a governed layer is a few weeks of work or a few months. You keep the finding either way, and if the honest answer is that your reporting is already fine, we will say so. One per company.</p>
+        </div>
+        <p class="hero-actions"><a class="btn" href="/contact/?s=sample">Book the free assessment</a></p>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">What people ask before they send anything</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Can&rsquo;t we just point a chat tool at our warehouse?</summary>
+            <p>You can, and many have. It generates confident SQL against raw tables and produces numbers that do not match the dashboard, and within a month people stop trusting it. The constraint to governed metrics is not a limitation we regret; it is the thing that makes the answers reproducible.</p>
+          </details>
+          <details>
+            <summary>Who decides what a metric means?</summary>
+            <p>Your business owners, named per metric. We facilitate the argument and write down the outcome. We will not invent your definitions, and where two are both legitimate we will say so and ask you to choose.</p>
+          </details>
+          <details>
+            <summary>How long does the definition work take?</summary>
+            <p>It depends entirely on how much disagreement you are starting from, which is what the assessment measures. Some companies need a few weeks. Some discover the exercise is the real project and the chat interface is an afterthought.</p>
+          </details>
+          <details>
+            <summary>Which BI tools does it work with?</summary>
+            <p>Whatever fits your stack &mdash; Power BI and dbt are common. The point is that every tool reads the same definitions rather than each carrying its own.</p>
+          </details>
+          <details>
+            <summary>Will it answer any question?</summary>
+            <p>No, and that is deliberate. It answers questions that can be expressed against governed metrics. Anything outside that gets an honest refusal rather than an invented number, which is the behaviour you want in a board meeting.</p>
+          </details>
+          <details>
+            <summary>Is this a BI replacement?</summary>
+            <p>No. It sits on top of your reporting so that the dashboard and the answer agree. If anything it makes your existing BI more trustworthy rather than replacing it.</p>
+          </details>
+          <details>
+            <summary>What if our data is in several systems?</summary>
+            <p>Then consolidation comes first, and the assessment will tell you how much. We will not sell you a chat interface over data that cannot yet produce one agreed number.</p>
+          </details>
+          <details>
+            <summary>Who owns it at the end?</summary>
+            <p>You do &mdash; the definitions, the semantic model, the code and the documentation, once paid for. No licences resold, and cloud and model costs billed to you directly.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap cta-band-inner">
+        <div>
+          <h2 id="cta-title">Start with how your numbers are defined.</h2>
+          <p>Two weeks, free, and an honest answer either way.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-light" href="/contact/?s=sample">Book the free assessment</a>
+          <a class="cta-band-mail" href="mailto:info@tessaractsystems.com">info@tessaractsystems.com</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+
+      <div class="footer-brand">
+        <img class="footer-logo" src="/brand/tessaract-logo.svg" alt="Tessaract Systems"
+             width="2000" height="993" loading="lazy" decoding="async">
+        <p>Data platforms, analytics and production AI agents &mdash; built end to end by one senior team.</p>
+      </div>
+
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h2>Services</h2>
+          <ul>
+            <li><a href="/services/ai-engineering/">AI engineering</a></li>
+            <li><a href="/services/data-engineering/">Data engineering</a></li>
+            <li><a href="/services/software-cloud/">Software &amp; cloud</a></li>
+            <li><a href="/services/">All services</a></li>
+            <li><a href="/solutions/">Solutions</a></li>
+            <li><a href="/solutions/" aria-current="page">Solutions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/contact/">Book a call</a></li>
+            <li><a href="mailto:info@tessaractsystems.com">info@tessaractsystems.com</a></li>
+          </ul>
+        </div>
+      </nav>
+
+    </div>
+    <div class="wrap footer-base">
+      <p class="footer-legal">&copy; <span id="year">2026</span> Tessaract Systems &middot; SomaGrit&nbsp;LLC &middot; Dallas, TX, USA</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=b8d783bd" defer></script>
+</body>
+</html>

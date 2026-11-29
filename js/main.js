@@ -530,7 +530,7 @@
     if (!stage || !window.URLSearchParams) return;
     var want = new URLSearchParams(window.location.search).get('s');
   if (want !== 'assessment' && want !== 'sample') return;
-  var re = want === 'sample' ? /document test/i : /assessment/i;
+  var re = want === 'sample' ? /free .*test/i : /assessment/i;
     for (var i = 0; i < stage.options.length; i++) {
       if (re.test(stage.options[i].text)) {
         stage.selectedIndex = i;
