@@ -77,6 +77,9 @@ h2{font-size:30pt;font-weight:700;line-height:1.14;letter-spacing:-.01em;margin-
 .stat b{display:block;font-size:42pt;font-weight:700;color:var(--signal);line-height:1}
 .stat span{display:block;margin-top:.16in;font-size:11pt;color:var(--graphite);line-height:1.34}
 .team{display:grid;gap:.26in;margin-top:.1in}
+.team.six{gap:.2in}
+.team.six .who b{font-size:12.5pt;margin-top:.14in}
+.team.six .who span{font-size:10pt}
 .who{display:flex;flex-direction:column}
 .who .ph{width:100%;aspect-ratio:1/1.18;border-radius:9px;overflow:hidden;background:var(--mist);
   border:1px solid var(--mist-line);display:flex;align-items:center;justify-content:center;
@@ -153,7 +156,7 @@ S.stats = d => `<div class="s pap"><h2>${nl(d.title)}</h2>
 
 S.team = d => `<div class="s light"><h2 style="margin-bottom:${d.sub?'.16in':'.34in'}">${nl(d.title)}</h2>
   ${d.sub?`<p style="font-size:13.5pt;color:var(--graphite);line-height:1.4;max-width:9.4in;margin-bottom:.3in">${esc(d.sub)}</p>`:''}
-  <div class="team" style="grid-template-columns:repeat(${d.items.length},1fr)">
+  <div class="team${d.items.length>5?' six':''}" style="grid-template-columns:repeat(${d.items.length},1fr)">
   ${d.items.map(m=>{const src=m[2]?photo(m[2]):null;return `<div class="who">
   <div class="ph">${src?`<img src="${src}" alt="">`:`<span class="d"></span><em>photo to come</em>`}</div>
   <b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`;}).join('')}

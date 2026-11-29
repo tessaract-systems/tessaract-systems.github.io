@@ -152,24 +152,32 @@ R.stats = (s, d) => {
   B.footer(s, false, d.foot);
 };
 
-// Five faces. Photos are optional: a missing file renders a deliberate
-// placeholder rather than a broken slide, so the deck is sendable before the
-// headshots exist. Items: [name, role, photoPath|null].
+// The leadership row. Photos are optional: a missing file renders a deliberate
+// placeholder rather than a broken slide, so the deck is sendable before a
+// headshot exists. Sizes adapt to the count, because six portraits across need
+// a narrower frame and smaller type than four do.
+// Items: [name, role, photoPath|null].
 R.team = (s, d) => {
   s.background = { color: T.surface };
   s.addText(d.title, { x: M, y: 0.72, w: W - 2 * M, h: 0.95, isTextBox: true, margin: 0,
     fontSize: 30, bold: true, color: T.ink });
   if (d.sub) s.addText(d.sub, { x: M, y: 1.58, w: W - 2 * M - 0.6, h: 0.5, isTextBox: true,
     margin: 0, fontSize: 14, color: T.graphite, lineSpacingMultiple: 1.3 });
-  const n = d.items.length, gap = 0.3;
-  const cw = (W - 2 * M - gap * (n - 1)) / n, phH = 2.42, top = d.sub ? 2.34 : 2.05;
+  const n = d.items.length, gap = n > 5 ? 0.24 : 0.3;
+  const cw = (W - 2 * M - gap * (n - 1)) / n;
+  const phH = Math.min(cw * 1.18, 2.42);
+  const nameSz = n > 5 ? 13 : 14, roleSz = n > 5 ? 10.5 : 11.5;
+  const top = d.sub ? 2.34 : 2.05;
   d.items.forEach((m, i) => {
     const cx = M + i * (cw + gap);
     const file = m[2] && B.exists(m[2]) ? m[2] : null;
     if (file) {
+      // altText matters twice over: it is what a screen reader announces, and
+      // without it pptxgenjs writes the absolute source path into the deck —
+      // which ships our local folder names to every partner and buyer.
       s.addImage({ path: B.ROOT + '/' + file, x: cx, y: top, w: cw, h: phH,
         sizing: { type: 'cover', w: cw, h: phH }, rounding: false,
-        objectName: 'portrait' + i });
+        altText: m[0] + ', ' + m[1], objectName: 'portrait' + i });
     } else {
       s.addShape('roundRect', { x: cx, y: top, w: cw, h: phH, fill: { color: T.mist },
         line: { color: T.mistLine, width: 1 }, rectRadius: 0.05, objectName: 'portrait' + i });
@@ -178,13 +186,13 @@ R.team = (s, d) => {
       s.addText('photo to come', { x: cx, y: top + phH / 2 + 0.16, w: cw, h: 0.3,
         isTextBox: true, margin: 0, fontSize: 10, color: T.graphite, align: 'center' });
     }
-    s.addText(m[0], { x: cx, y: top + phH + 0.18, w: cw, h: 0.34, isTextBox: true,
-      margin: 0, fontSize: 14, bold: true, color: T.ink });
-    s.addText(m[1], { x: cx, y: top + phH + 0.52, w: cw, h: 0.6, isTextBox: true,
-      margin: 0, fontSize: 11.5, color: T.graphite, lineSpacingMultiple: 1.22 });
+    s.addText(m[0], { x: cx, y: top + phH + 0.16, w: cw, h: 0.32, isTextBox: true,
+      margin: 0, fontSize: nameSz, bold: true, color: T.ink });
+    s.addText(m[1], { x: cx, y: top + phH + 0.48, w: cw, h: 0.72, isTextBox: true,
+      margin: 0, fontSize: roleSz, color: T.graphite, lineSpacingMultiple: 1.2 });
   });
   if (d.note) {
-    const ny = top + phH + 1.22;
+    const ny = top + phH + (n > 5 ? 1.3 : 1.22);
     s.addShape('roundRect', { x: M, y: ny, w: W - 2 * M, h: H - ny - 0.82,
       fill: { color: T.paper }, line: { color: T.mistLine, width: 1 }, rectRadius: 0.05,
       objectName: 'team-note' });

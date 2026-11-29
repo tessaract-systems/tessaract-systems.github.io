@@ -8,22 +8,33 @@
 const SIZE  = '15';
 const YEARS = '15+';
 
-// Portraits are optional. Five files in sales-assets/team/ named 01..05 and
-// they appear; until then each slot renders a deliberate placeholder, so the
-// deck is sendable before the headshots exist.
-const FACES = [
-  ['[Name]', '[Role — e.g. Data engineering lead]', 'sales-assets/team/01.jpg'],
-  ['[Name]', '[Role]',                              'sales-assets/team/02.jpg'],
-  ['[Name]', '[Role]',                              'sales-assets/team/03.jpg'],
-  ['[Name]', '[Role]',                              'sales-assets/team/04.jpg'],
-  ['[Name]', '[Role]',                              'sales-assets/team/05.jpg'],
-];
+// Portraits and the people on them live in sales-assets/team/faces.js, which
+// is gitignored. They are deliberately not in this file: this folder is tracked
+// and the repo publishes to GitHub Pages, so anything here is downloadable from
+// the domain. Without that file the slide renders placeholders rather than
+// breaking, so a fresh clone still builds a sendable deck.
+let FACES;
+try {
+  FACES = require('../../sales-assets/team/faces.js');
+} catch (e) {
+  FACES = [
+    ['[Name]', '[Role \u2014 e.g. Data engineering lead]', null],
+    ['[Name]', '[Role]', null],
+    ['[Name]', '[Role]', null],
+    ['[Name]', '[Role]', null],
+    ['[Name]', '[Role]', null],
+  ];
+}
+
+// "These six" has to follow the list, not a number typed once and forgotten.
+const COUNT = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',
+               'nine', 'ten'][FACES.length] || String(FACES.length);
 
 // 1. WHO WE ARE -------------------------------------------------------------
 const whoWeAre = (foot, o) => ({
   t:'team', foot,
   title: (o && o.title) || 'Who we are',
-  sub: (o && o.sub) || SIZE + ' people. These five are the ones you would actually be dealing with.',
+  sub: (o && o.sub) || SIZE + ' people. These ' + COUNT + ' are the ones you would actually be dealing with.',
   items: FACES,
   note: (o && o.note) ||
     YEARS.replace('+','') + ' years and more of experience each. There is no junior bench we are ' +

@@ -51,15 +51,22 @@ shows immediately whether the content clears the page or is being cut off.
 ## The shared opening
 
 Every deck opens with the same three slides, built by `intro.js`:
-**who we are** (five faces), **what we do** (four cards), **what we bring**
-(four figures). They live in one file so that two decks can never disagree
-about the team size — change `SIZE` or `YEARS` there and every deck changes on
-the next build.
+**who we are** (the leadership faces), **what we do** (four cards), **what we
+bring** (four figures). They live in one file so that two decks can never
+disagree about the team size — change `SIZE` or `YEARS` there and every deck
+changes on the next build.
 
-Team photos go in `sales-assets/team/` as `01.jpg`..`05.jpg` (see the README
-there). A missing file renders a "photo to come" placeholder rather than
-breaking the slide, so an unfinished deck is still sendable. The names and
-roles in `FACES` read `[Name]` and `[Role]` on purpose.
+**Who appears on the faces slide is not in this folder.** Names, roles and
+photo paths live in `sales-assets/team/faces.js`, which is gitignored, because
+this folder is tracked and the repo publishes to GitHub Pages — anything here
+is downloadable from the domain. `intro.js` requires that file if it exists and
+falls back to `[Name]`/`[Role]` placeholders if it does not, so a fresh clone
+still builds a sendable deck. The slide sizes itself to the number of entries;
+past five it switches to a tighter frame and smaller type.
+
+A photo path that points at no file renders a "photo to come" placeholder
+rather than breaking the slide. **Rename a photo without editing `faces.js` and
+that person silently becomes a placeholder** — rebuild and look.
 
 ## Two things to know
 
