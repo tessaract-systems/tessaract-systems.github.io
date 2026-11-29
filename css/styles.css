@@ -2562,6 +2562,10 @@ a { color: inherit; }
 
 /* Compact variant: the home page shows the three divisions, the services
    page shows what is inside each one. */
+/* Four cards in a three-column grid leave an orphan on the second row. */
+.svc-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .svc-grid-2 { grid-template-columns: 1fr; } }
+
 .svc-grid-compact .svc-link { padding: clamp(20px, 2vw, 26px); }
 .svc-grid-compact .svc-glyph { width: 66px; margin-bottom: 16px; }
 .svc-grid-compact .svc-cta { padding-top: 20px; }
