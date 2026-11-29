@@ -11,6 +11,11 @@
 //   - only vector shapes and flat fills. Apple's PDF renderer (iOS Files,
 //     Preview, Mail) paints blur as grey slabs and masks as stitching.
 //
+// Two layouts share one header, footer and measuring:
+//   customer page  (pains / build / asks / side)   -> the specs for buyers
+//   partner card   (bands / how)                   -> `bands` in the spec: one row per
+//                  industry, for someone deciding WHO to introduce, not what to buy
+//
 // Spec shape:
 //   { out, title, stamp?, eyebrow, headline, promise,
 //     pains:{head,items:[[quote,line]]},
@@ -18,6 +23,7 @@
 //     asks:{head,items:[[who,html]]},
 //     side:[{cta:true,head,big,body} | {head,items:[...],note?}],
 //     foot }
+//   partner card: { ..., bands:[{name,who,timing,hear[],ask[],skip[]}], how:{head,big,body}, foot }
 const { MARK, markSymbol, stack, fontFaceCss, esc } = require('./web.js');
 
 // <b>/<i> pass through: a one-pager is scanned in seconds and the bold is how.
@@ -90,6 +96,25 @@ h2::before{content:"";flex:none;width:.1in;height:.07in;background:var(--signal)
 .cta p b{color:var(--ink)}
 .cta .ct{margin-top:.12in;padding-top:.1in;border-top:1px solid var(--mist-line);font-size:9.2pt;font-weight:700;line-height:1.4}
 
+.cols.one{display:block}
+.band{display:grid;grid-template-columns:1.5in 1fr 2.5in;column-gap:.2in;border:1px solid var(--mist-line);
+  border-radius:12px;background:var(--paper);padding:.12in .18in .06in;margin-bottom:.09in}
+.band h3{font-size:13pt;line-height:1.15;font-weight:700;letter-spacing:-.012em}
+.band .meta{margin-top:.07in;font-size:8.6pt;line-height:1.4;color:var(--graphite)}
+.band .tm{margin-top:.02in;font-size:8.4pt;line-height:1.38;color:var(--slate)}
+.band h4{margin-bottom:.07in;font-size:7.2pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--graphite)}
+.band .tm b{color:var(--signal-deep)}
+.band ul{list-style:none}
+.band .hear li{position:relative;padding-left:.17in;margin-bottom:.055in;font-size:9.3pt;line-height:1.35;font-weight:600;color:var(--ink)}
+.band .hear li::before{content:"";position:absolute;left:0;top:.052in;width:.09in;height:.063in;background:var(--signal);
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.band .q{background:var(--mist);border-radius:9px;padding:.08in .13in .04in;margin-bottom:.08in}
+.band .q p{margin-bottom:.05in;font-size:9pt;line-height:1.36;font-weight:600;color:var(--ink)}
+.band .skip li{position:relative;padding-left:.15in;margin-bottom:.04in;font-size:8.6pt;line-height:1.36;color:var(--slate)}
+.band .skip li::before{content:"";position:absolute;left:0;top:.074in;width:.08in;height:1px;background:var(--graphite)}
+.cta.wide{display:grid;grid-template-columns:1fr 2.05in;column-gap:.3in;align-items:center;margin:.02in 0 0;padding:.13in .22in}
+.cta.wide .big{margin-top:.05in}
+.cta.wide .ct{margin:0;padding:0 0 0 .22in;border-top:0;border-left:1px solid var(--mist-line);font-size:9.2pt;font-weight:700;line-height:1.5}
 .blk{margin-bottom:.2in}
 .blk ul{list-style:none}
 .blk li{position:relative;padding-left:.15in;margin-bottom:.065in;font-size:8.9pt;line-height:1.38;color:var(--slate)}
@@ -138,6 +163,34 @@ function side(blocks) {
        ${b.note ? `<p class="note">${rich(b.note)}</p>` : ''}</div>`).join('');
 }
 
+function bandHTML(b) {
+  return `<section class="band">
+    <div><h3>${esc(b.name)}</h3><p class="meta">${rich(b.who)}</p></div>
+    <div class="hear"><h4>You will hear</h4><ul>${b.hear.map(i => `<li>${rich(i)}</li>`).join('')}</ul>
+      ${b.timing ? `<p class="tm"><b>Best moment:</b> ${rich(b.timing)}</p>` : ''}</div>
+    <div><div class="q"><h4>Ask</h4>${b.ask.map(i => `<p>${rich(i)}</p>`).join('')}</div>
+      <div class="skip"><h4>Skip if</h4><ul>${b.skip.map(i => `<li>${rich(i)}</li>`).join('')}</ul></div></div>
+  </section>`;
+}
+
+function mainHTML(d) {
+  if (d.bands) {
+    return `<div class="cols one">${d.bands.map(bandHTML).join('')}
+      <div class="cta wide"><div><h3>${esc(d.how.head)}</h3><p class="big">${rich(d.how.big)}</p><p>${rich(d.how.body)}</p></div>
+      <p class="ct">info@tessaractsystems.com<br>tessaractsystems.com/contact</p></div></div>`;
+  }
+  return `<div class="cols">
+    <div>
+      <section class="sec"><h2>${esc(d.pains.head)}</h2>
+        <ul class="pains">${d.pains.items.map(p => `<li><b>${rich(p[0])}</b><span>${rich(p[1])}</span></li>`).join('')}</ul></section>
+      <section class="sec"><h2>${esc(d.build.head)}</h2>${panels(d.build)}</section>
+      <section class="sec"><h2>${esc(d.asks.head)}</h2>
+        <ul class="asks">${d.asks.items.map(a => `<li><span class="who">${esc(a[0])}</span><span class="a">${rich(a[1])}</span></li>`).join('')}</ul></section>
+    </div>
+    <aside>${side(d.side)}</aside>
+  </div>`;
+}
+
 function renderOnePager(d) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(d.title)}</title>
 <style>${fontFaceCss()}${CSS}${FIT}</style></head><body>
@@ -150,16 +203,7 @@ ${markSymbol()}
     <p class="pr">${rich(d.promise)}</p>
     ${stack('')}
   </header>
-  <main class="main"><div class="cols">
-    <div>
-      <section class="sec"><h2>${esc(d.pains.head)}</h2>
-        <ul class="pains">${d.pains.items.map(p => `<li><b>${rich(p[0])}</b><span>${rich(p[1])}</span></li>`).join('')}</ul></section>
-      <section class="sec"><h2>${esc(d.build.head)}</h2>${panels(d.build)}</section>
-      <section class="sec"><h2>${esc(d.asks.head)}</h2>
-        <ul class="asks">${d.asks.items.map(a => `<li><span class="who">${esc(a[0])}</span><span class="a">${rich(a[1])}</span></li>`).join('')}</ul></section>
-    </div>
-    <aside>${side(d.side)}</aside>
-  </div></main>
+  <main class="main">${mainHTML(d)}</main>
   <footer class="ft"><p class="nda">${rich(d.foot)}</p><p class="c">info@tessaractsystems.com<br>tessaractsystems.com</p></footer>
 </div>
 ${MEASURE}

@@ -101,6 +101,11 @@ not trust a page count alone. Anything under about 0.1in of room left is fragile
 Preview and Mail use. Check that, not just Chrome: it paints a blurred shadow as a grey slab and a
 masked gradient as stitching, so the one-pager uses only vector shapes and flat fills.
 
+A spec with `bands` instead of `pains`/`build`/`asks` renders the **partner card** layout: one row per
+industry (who, what they say, the one question, who to skip), then a single call to action. It is for
+someone deciding who to introduce, not what to buy. See `sales-assets/onepager-partner.js`, and read
+its header comment for what is deliberately left out of anything a partner sees.
+
 Spec shape (see any `sales-assets/onepager-*.js`): `eyebrow`, `headline`, `promise`,
 `pains:{head,items}`, `build:{head,panels}`, `asks:{head,items}`, `side:[cta + blocks]`, `foot`,
 and an optional `stamp` for anything that must not be sent. **Public specs hold only what is
