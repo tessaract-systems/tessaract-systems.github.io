@@ -2697,3 +2697,83 @@ a { color: inherit; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .svc-card, .svc-glyph, .svc-cta svg { transition: none; }
 }
+
+/* ---- What changes: impact -------------------------------------------- */
+.impact { background: var(--surface); }
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.impact-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.1vw, 28px);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
+}
+.impact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--rule-strong);
+}
+.impact-kind {
+  margin: 0 0 12px;
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--signal-deep);
+}
+.impact-card h3 {
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.32;
+  margin-bottom: 10px;
+  text-wrap: balance;
+}
+.impact-body {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--graphite);
+  text-wrap: pretty;
+}
+.impact-kpi {
+  margin: auto 0 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--rule);
+  font-size: .9063rem;
+  line-height: 1.5;
+  color: var(--slate);
+}
+.impact-kpi b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.impact-honest {
+  max-width: 62em;
+  margin: clamp(26px, 3vw, 40px) 0 0;
+  padding: clamp(18px, 2.2vw, 26px) clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--mist-line);
+  border-left: 3px solid var(--signal);
+  border-radius: 0 12px 12px 0;
+  background: var(--mist);
+  font-size: .9688rem;
+  line-height: 1.62;
+  color: var(--slate);
+}
+.impact-honest b { color: var(--ink); }
+@media (max-width: 760px) {
+  .impact-grid { grid-template-columns: 1fr; }
+}

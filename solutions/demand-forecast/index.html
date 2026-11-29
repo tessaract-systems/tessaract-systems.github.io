@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=73566449">
+  <link rel="stylesheet" href="/css/styles.css?v=c2bd250f">
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -233,6 +233,43 @@
         <div data-roi="demand-forecast">
           <noscript><p class="roi-intro">The calculator needs JavaScript. The arithmetic is simple enough to do on paper &mdash; ask us and we will send you the formulas.</p></noscript>
         </div>
+      </div>
+    </section>
+
+    <section class="section impact" id="impact" aria-labelledby="impact-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">What changes</p>
+          <h2 id="impact-title">What moves, and what we will not promise moves</h2>
+          <p>The calculator above sizes a pool. This section is about which parts of that pool are actually reachable, and by what mechanism.</p>
+        </div>
+        <ul class="impact-grid">
+          <li class="impact-card" data-reveal style="--d:0">
+            <p class="impact-kind">Working capital</p>
+            <h3>Capital stops sitting in the slow lines.</h3>
+            <p class="impact-body">Over&#8209;ordering is rarely uniform &mdash; it concentrates in the lines nobody has reviewed in two years. Forecasting at SKU and location level makes that concentration visible, which is usually the first thing a planner acts on and the fastest cash to release.</p>
+            <p class="impact-kpi"><b>How you check it</b>Inventory value and stock turns, split by movement class. The slow&#8209;moving class is where the first quarter&rsquo;s change shows up.</p>
+          </li>
+          <li class="impact-card" data-reveal style="--d:1">
+            <p class="impact-kind">Revenue</p>
+            <h3>A stockout is a sale you lost to yourself.</h3>
+            <p class="impact-body">This is the one revenue effect on this page we will defend &mdash; and only after you have measured your current stockout rate on the lines that actually move. The calculator sizes the pool. It does not promise you a share of it, because the share depends on how much of your current forecast error is genuinely forecastable.</p>
+            <p class="impact-kpi"><b>How you check it</b>Order lines unavailable as a share of all order lines, plus fill rate &mdash; both measured on your fast&#8209;moving class only. Measuring across the whole catalogue hides it.</p>
+          </li>
+          <li class="impact-card" data-reveal style="--d:2">
+            <p class="impact-kind">Capacity</p>
+            <h3>Planners stop re&#8209;deriving the same numbers every Monday.</h3>
+            <p class="impact-body">The baseline arrives in the planning system they already use. Their time goes to the exceptions and the judgement calls, which is where their experience is worth something and a model is not.</p>
+            <p class="impact-kpi"><b>How you check it</b>Hours per planning cycle, and how many of those hours are spent rebuilding a figure that existed last week.</p>
+          </li>
+          <li class="impact-card" data-reveal style="--d:3">
+            <p class="impact-kind">Insight</p>
+            <h3>Overrides become a signal instead of private knowledge.</h3>
+            <p class="impact-body">When a planner overrides the forecast, the override is recorded with its reason and then scored against what actually happened. Good overrides teach the model. Bad ones get found. Either way the knowledge stops leaving when the planner does.</p>
+            <p class="impact-kpi"><b>How you check it</b>Override rate and override accuracy, per planner, reviewed quarterly. Expect to find that some planners are consistently right and some are consistently early.</p>
+          </li>
+        </ul>
+        <p class="impact-honest" data-reveal>Forecasting is the easiest place on this site to tell a flattering story, because the pool is always large. <b>A better forecast captures part of that pool, not the pool.</b> Some of your error is demand that genuinely cannot be predicted, and a model that claims otherwise is overfitted. We size the pool honestly and then let the first season tell you the share.</p>
       </div>
     </section>
 
