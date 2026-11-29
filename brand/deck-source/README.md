@@ -32,6 +32,46 @@ Then print the HTML to PDF:
 | | `whatWeDo` words every capability exactly as `/services/` words it, so a buyer who looks us up finds one list, not two |
 | `onepager.js` / `page.js` | One-pager renderer: a single Letter page, HTML then Chrome to PDF |
 
+## Web decks (the default from now on)
+
+Decks are built as **HTML**, not `.pptx`. It is more flexible (real motion, an overview grid,
+keyboard and touch navigation, the actual brand font) and it prints to PDF from the same file.
+`run.js` / `pdf.js` still exist for the older decks and for anyone who needs an editable
+PowerPoint, but new decks should go through `web.js`.
+
+    cd brand/deck-source
+    NODE_PATH=./node_modules node web.js ../../sales-assets/private/deck-source/content-partner.js --out ../../sales-assets/private/decks
+
+That writes one self-contained `.html` (about 1 MB): fonts, the mark and any photos are embedded,
+so it opens offline and survives email. To make the PDF, print that file:
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --no-pdf-header-footer --print-to-pdf=out.pdf --virtual-time-budget=15000 "file://$PWD/deck.html"
+
+It takes the same content files as the `.pptx` pipeline. Slide types: `title`, `team`, `svc`,
+`stats`, `statement`, `quote`, `steps`, `cards`, `ladder`, `compare`, `rail`, `close`. Deck-level
+`chapters: [...]` plus a `ch: n` on a slide drives the progress tracker top-right.
+`statement` takes `points: [...]` for a numbered list; `steps` takes `layout: 'h'` for a
+horizontal timeline.
+
+Keys: arrows / space to move, **G** overview, **F** full screen, Home / End. The URL hash follows
+the slide, so `#7` deep-links.
+
+**Speaker notes are not in the file.** They are internal coaching, and anything in an HTML file is
+readable with view-source, so the build omits them. `--notes` adds a presenter copy (press **N**);
+never send that one.
+
+| File | What it is |
+|---|---|
+| `web.js` | The builder: slide templates, asset embedding |
+| `web.css` | Design tokens, slide system, motion, print stylesheet |
+| `web.client.js` | Navigation, overview, count-up numbers |
+| `fonts/InstrumentSans-latin.woff2` | The brand font, embedded into every deck (SIL OFL) |
+
+Team photos are shown in one monochrome treatment so six photos taken in six places read as a
+set; set `--photo-filter: none` in `web.css` for colour. Per-person framing lives in
+`sales-assets/team/faces.js` (`{pos, zoom}`), not here.
+
 ## One-pagers
 
 A single Letter page, same palette and motif, for sending on its own:
