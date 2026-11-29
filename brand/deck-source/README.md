@@ -48,6 +48,13 @@ so it opens offline and survives email. To make the PDF, print that file:
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
       --no-pdf-header-footer --print-to-pdf=out.pdf --virtual-time-budget=15000 "file://$PWD/deck.html"
 
+**Check the PDF the way a phone will draw it.** Chrome forgives things that Apple's PDF engine (iOS Files,
+Preview, Mail) does not: a blurred `box-shadow` becomes a solid grey slab and a masked gradient comes out
+jagged. `sips -s format png deck.pdf --out page.png` renders page 1 with that same engine; to look at a
+later page, print a copy of the HTML with every other slide set to `display:none` under `@media print`.
+The print stylesheet already drops the two effects that broke; do not add blur or mask effects to slides
+without checking them this way.
+
 It takes the same content files as the `.pptx` pipeline. Slide types: `title`, `team`, `svc`,
 `stats`, `statement`, `quote`, `steps`, `cards`, `ladder`, `compare`, `rail`, `close`. Deck-level
 `chapters: [...]` plus a `ch: n` on a slide drives the progress tracker top-right.

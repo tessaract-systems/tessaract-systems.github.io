@@ -333,5 +333,10 @@ body.nt #hint{display:none}
   .rv,.stack .ly,.rail::after{opacity:1!important;transform:none!important;transition:none!important}
   .rail::after{transform:scaleX(1)!important}
   .stack .fl{animation:none!important}
+  /* Soft effects do not survive a PDF. Apple's renderer (iOS Files, Preview, Mail) paints a blurred
+     shadow as a solid grey slab and draws a masked gradient as jagged stitching; Chrome hides both
+     problems, so they only show up on a phone. Vector shapes are safe; blur and masks are not. */
+  .slide::before{display:none!important}
+  .ph{box-shadow:none!important}
   #ui,#hint,#overview,#notes,#rot,.edge{display:none!important}
 }
