@@ -20,8 +20,13 @@
 (function () {
   'use strict';
 
-  var money = function (n) {
+  var money = function (n, cents) {
     if (!isFinite(n)) return '—';
+    // Per-unit figures keep their cents: someone checking our arithmetic
+    // against their own should see $9.48, not $9.
+    if (cents && Math.abs(n) < 100) {
+      return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
     return '$' + Math.round(n).toLocaleString('en-US');
   };
   var has = function (v) { return v !== null && v !== undefined && v !== '' && isFinite(v); };
@@ -398,7 +403,7 @@
           (l.note ? '<span class="roi-n">' + l.note + '</span>' : '') + '</li>';
       });
       h += '</ul><div class="roi-total"><span>' + (r.totalLabel || 'Total a year') + '</span><b>' + money(r.total) + '</b></div>';
-      if (r.per) h += '<p class="roi-per">' + money(r.per) + ' ' + (r.perLabel || '') + '</p>';
+      if (r.per) h += '<p class="roi-per">' + money(r.per, true) + ' ' + (r.perLabel || '') + '</p>';
       if (r.caveat) h += '<p class="roi-caveat">' + r.caveat + '</p>';
       h += '<p class="roi-foot">These are your numbers, not ours. We have not seen your ' +
         'documents yet &mdash; that is the next step, and it is free.</p>';
