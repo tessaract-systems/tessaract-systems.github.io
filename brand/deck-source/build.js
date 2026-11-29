@@ -114,22 +114,33 @@ R.ladder = (s, d) => {
   s.background = { color: T.surface };
   s.addText(d.title, { x: M, y: 0.72, w: W - 2 * M, h: 0.95, isTextBox: true, margin: 0,
     fontSize: 30, bold: true, color: T.ink });
-  const rows = d.items, rh = 0.84, top = 2.1;
+  // Rows are sized from the room that exists, not from a constant. A fixed row
+  // height silently ran a seven-row list off the bottom of the slide and
+  // pushed the closing note out of sight; four rows or fewer keep the
+  // original generous spacing.
+  const rows = d.items, n = rows.length, top = 2.1;
+  const gap = n > 4 ? 0.1 : 0.16, noteH = d.note ? 0.62 : 0;
+  const bottom = H - 0.74 - (d.note ? noteH + 0.14 : 0);
+  const rh = Math.min(0.84, (bottom - top - gap * (n - 1)) / n);
+  const pad = Math.min(0.14, (rh - 0.44) / 2), th = rh - 2 * pad;
+  const nameW = n > 4 ? 2.5 : 2.9, descX = M + (n > 4 ? 2.85 : 3.3);
+  const descW = W - M - 2.5 - descX;
   rows.forEach((r, i) => {
-    const y = top + i * (rh + 0.16), free = r[3] === 'free';
+    const y = top + i * (rh + gap), free = r[3] === 'free';
     s.addShape('roundRect', { x: M, y, w: W - 2 * M, h: rh,
       fill: { color: free ? T.mist : T.paper },
       line: { color: free ? T.signal : T.mistLine, width: free ? 1.5 : 1 },
       rectRadius: 0.05, objectName: 'rung' + i });
-    s.addText(r[0], { x: M + 0.34, y: y + 0.14, w: 2.9, h: 0.56, isTextBox: true, margin: 0,
+    s.addText(r[0], { x: M + 0.34, y: y + pad, w: nameW, h: th, isTextBox: true, margin: 0,
       fontSize: 14.5, bold: true, color: T.ink, valign: 'middle' });
-    s.addText(r[1], { x: M + 3.3, y: y + 0.14, w: W - 2 * M - 5.9, h: 0.56, isTextBox: true,
+    s.addText(r[1], { x: descX, y: y + pad, w: descW, h: th, isTextBox: true,
       margin: 0, fontSize: 12.5, color: T.graphite, valign: 'middle', lineSpacingMultiple: 1.15 });
-    s.addText(r[2], { x: W - M - 2.3, y: y + 0.14, w: 1.96, h: 0.56, isTextBox: true, margin: 0,
+    s.addText(r[2], { x: W - M - 2.3, y: y + pad, w: 1.96, h: th, isTextBox: true, margin: 0,
       fontSize: 13, bold: free, color: free ? T.signalDeep : T.slate, align: 'right', valign: 'middle' });
   });
-  if (d.note) s.addText(d.note, { x: M, y: top + rows.length * (rh + 0.16) + 0.2,
-    w: W - 2 * M, h: 0.6, isTextBox: true, margin: 0, fontSize: 12.5, color: T.graphite });
+  if (d.note) s.addText(d.note, { x: M, y: top + n * rh + (n - 1) * gap + 0.16,
+    w: W - 2 * M, h: noteH, isTextBox: true, margin: 0, fontSize: 12.5, color: T.graphite,
+    valign: 'top', lineSpacingMultiple: 1.25, objectName: 'ladder-note' });
   B.footer(s, false, d.foot);
 };
 

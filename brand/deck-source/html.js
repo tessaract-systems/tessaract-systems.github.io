@@ -73,6 +73,8 @@ h2{font-size:30pt;font-weight:700;line-height:1.14;letter-spacing:-.01em;margin-
 .svccol li:before{content:"";position:absolute;left:0;top:.085in;width:.115in;height:.081in;
   background:var(--signal);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .svcnote{margin-top:auto;padding-top:.26in;max-width:10.4in}
+.rung.dense{padding:.13in .3in;margin-bottom:.1in}
+.rung.dense .n{flex:0 0 2.2in}
 .rung{display:flex;align-items:center;gap:.26in;border:1px solid var(--mist-line);background:var(--paper);
   border-radius:7px;padding:.19in .3in;margin-bottom:.15in}
 .rung.free{background:var(--mist);border-color:var(--signal);border-width:1.5px}
@@ -153,7 +155,7 @@ S.compare = d => `<div class="s light"><h2>${nl(d.title)}</h2>
   ${d.foot?`<div class="foot">${esc(d.foot)}</div>`:''}</div>`;
 
 S.ladder = d => `<div class="s light"><h2>${nl(d.title)}</h2>
-  ${d.items.map(r=>`<div class="rung ${r[3]==='free'?'free':''}">
+  ${d.items.map(r=>`<div class="rung ${r[3]==='free'?'free':''}${d.items.length>4?' dense':''}">
   <div class="n">${esc(r[0])}</div><div class="w">${esc(r[1])}</div><div class="p">${esc(r[2])}</div></div>`).join('')}
   ${d.note?`<p class="small">${esc(d.note)}</p>`:''}
   ${d.foot?`<div class="foot">${esc(d.foot)}</div>`:''}</div>`;
