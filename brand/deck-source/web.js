@@ -53,6 +53,15 @@ function markSymbol() {
 }
 // viewBox starts at 0,0 on purpose: <use> places the symbol at the origin of the OUTER
 // svg, so an outer viewBox with the symbol's own offset would shift the mark off-canvas.
+// The full lockup (mark + wordmark) for the one slide that is about the company itself.
+// Mask ids are renamed so they cannot collide with the mark symbol's.
+function logoSVG() {
+  return fs.readFileSync(path.join(ROOT, 'brand', 'tessaract-logo.svg'), 'utf8')
+    .replace(/<\?xml[^>]*\?>/, '').replace(/<!--[\s\S]*?-->/g, '').trim()
+    .replace(/id="m(\d)"/g, 'id="lgm$1"').replace(/url\(#m(\d)\)/g, 'url(#lgm$1)')
+    .replace(/<svg /, '<svg role="img" aria-label="Tessaract Systems" ');
+}
+
 const MARK = `<svg class="mk" viewBox="0 0 368 353.87" aria-hidden="true"><use href="#tmark"/></svg>`;
 
 // The mark's own idea, drawn large: layered rhombi at the root-2 ratio. Each layer
@@ -174,6 +183,21 @@ T.rail = d => `<div class="body railb">
       <h3>${esc(it[0])}</h3><p>${esc(it[1])}</p></div>`).join('')}</div>
   ${d.note ? `<p ${rv(5, 'note')}>${esc(d.note)}</p>` : ''}</div>`;
 
+T.company = d => `<div class="body company">
+  <h2 ${rv(0)}>${nl(d.title)}</h2>
+  <div ${rv(1, 'co-top')}>
+    <div class="co-logo">${logoSVG()}</div>
+    <dl class="co-facts">
+      <div><dt>Legal entity</dt><dd>${esc(d.legal.entity)}<small>${esc(d.legal.form)}. ${esc(d.legal.brand)} is its trading name.</small></dd></div>
+      <div><dt>Registered</dt><dd>${esc(d.legal.reg)}${d.legal.address ? `<small>${esc(d.legal.address)}</small>` : ''}</dd></div>
+      <div><dt>Headquarters</dt><dd>${esc(d.legal.hq)}</dd></div>
+    </dl>
+  </div>
+  <div class="pres">${d.presence.map((r, i) =>
+    `<div ${rv(i + 2, 'pz ' + (r[3] || ''))}><i class="nd"></i><div class="tag">${esc(r[2])}</div>
+      <h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}<span class="dash"></span></div>
+  ${d.note ? `<p ${rv(6, 'note')}>${esc(d.note)}</p>` : ''}</div>`;
+
 T.quote = d => `<div class="body stmt"><h2 ${rv(0, 'big')}>${nl(d.title)}</h2>
   ${d.body ? `<p ${rv(2, 'lead')}>${esc(d.body)}</p>` : ''}</div>${stack('ghost')}`;
 
@@ -186,7 +210,7 @@ T.close = d => `<div class="hero">
   </div>${stack('')}`;
 
 // Light/dark alternates so no more than two slides of the same tone sit together.
-const THEME = { title: 'dark', team: 'light', svc: 'white', stats: 'dark', statement: 'light',
+const THEME = { title: 'dark', company: 'white', team: 'light', svc: 'white', stats: 'dark', statement: 'light',
   quote: 'light', steps: 'white', cards: 'dark', ladder: 'light', compare: 'white', rail: 'dark', close: 'dark' };
 const BARE = { title: 1, close: 1 };
 

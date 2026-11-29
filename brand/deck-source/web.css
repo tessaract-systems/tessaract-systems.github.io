@@ -257,6 +257,35 @@ h3{font-size:34px;line-height:1.2;letter-spacing:-.012em}
 .stg p{font-size:24px;line-height:1.5;color:var(--muted)}
 .railb .note{margin-top:auto;font-size:25px;max-width:1500px;color:var(--fg);opacity:.82}
 
+/* ---- company -------------------------------------------------------------- */
+.company{gap:21px}
+.co-top{display:grid;grid-template-columns:370px 1fr;column-gap:110px;align-items:center;
+  padding:26px 64px;border-radius:28px;background:var(--paper);border:1px solid var(--cardline)}
+.co-logo svg{display:block;width:100%;height:auto}
+.co-facts{display:grid;row-gap:18px}
+.co-facts>div{padding-top:16px;border-top:1px solid var(--line)}
+.co-facts>div:first-child{padding-top:0;border-top:0}
+.co-facts dt{font-size:17px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.co-facts dd{font-size:36px;font-weight:700;line-height:1.15;letter-spacing:-.015em}
+.co-facts dd small{display:block;margin-top:7px;font-size:20px;font-weight:400;line-height:1.4;letter-spacing:0;color:var(--muted)}
+.pres{display:grid;grid-template-columns:repeat(3,1fr);column-gap:64px;position:relative;margin-top:6px}
+.pres::before{content:"";position:absolute;left:0;width:553px;top:24px;border-top:2px solid var(--line)}
+.pres::after{content:"";position:absolute;left:0;width:553px;top:24px;border-top:2px solid var(--signal);
+  transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease) .5s}
+.slide.on .pres::after,.slide.leaving .pres::after{transform:scaleX(1)}
+.pres .dash{position:absolute;left:581px;width:553px;top:24px;border-top:2px dashed var(--muted);opacity:.55}
+.pz .nd{position:relative;display:block;width:60px;height:42px;background:var(--fg);z-index:1;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.pz .nd::after{content:"";position:absolute;inset:3px;background:var(--bg);
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.pz.us .nd{background:var(--signal)} .pz.us .nd::after{inset:0;background:var(--signal)}
+.pz.next .nd{background:var(--muted);opacity:.55}
+.pz .tag{margin-top:24px;font-size:18px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.pz.us .tag{color:var(--accent)}
+.pz h3{margin:10px 0 8px;font-size:38px}
+.pz p{font-size:23px;line-height:1.4;color:var(--muted)}
+.company .note{margin-top:auto;max-width:1680px;font-size:25px;color:var(--fg);opacity:.85}
+
 /* ---- ui (never printed) --------------------------------------------------- */
 #ui{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;
   gap:2px;padding:5px;border-radius:999px;background:rgba(14,20,23,.74);
@@ -330,8 +359,8 @@ body.nt #hint{display:none}
   .slide{position:relative!important;inset:auto!important;width:1920px;height:1080px;opacity:1!important;
     visibility:visible!important;break-after:page;page-break-after:always;transition:none!important}
   .slide:last-child{break-after:auto;page-break-after:auto}
-  .rv,.stack .ly,.rail::after{opacity:1!important;transform:none!important;transition:none!important}
-  .rail::after{transform:scaleX(1)!important}
+  .rv,.stack .ly,.rail::after,.pres::after{opacity:1!important;transform:none!important;transition:none!important}
+  .rail::after,.pres::after{transform:scaleX(1)!important}
   .stack .fl{animation:none!important}
   /* Soft effects do not survive a PDF. Apple's renderer (iOS Files, Preview, Mail) paints a blurred
      shadow as a solid grey slab and draws a masked gradient as jagged stitching; Chrome hides both

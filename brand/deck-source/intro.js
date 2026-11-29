@@ -30,6 +30,36 @@ try {
 const COUNT = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',
                'nine', 'ten'][FACES.length] || String(FACES.length);
 
+// 0. WHERE WE ARE -----------------------------------------------------------
+// The legal facts are the ones the website already publishes on /contact/ and
+// /about/ (SomaGrit LLC, registered in Dallas, Texas). They sit here once so
+// that no deck can state a different entity or address from the site.
+// Where the TEAM is comes from the owner, not the site, and the site is silent on it:
+// the engineering team is distributed across the globe (Europe and the US among
+// them), with the Middle East being expanded into. Do NOT tie the team to the US
+// alone -- only the registered office and headquarters are in Dallas.
+const LEGAL = {
+  brand:   'Tessaract Systems',
+  entity:  'SomaGrit LLC',
+  form:    'A United States limited liability company',
+  reg:     'Dallas, Texas, USA',
+  // No street address on purpose: the owner asked for the city only. (The site's /contact/ page
+  // still publishes the registered office; that is the site's decision, not the deck's.)
+  hq:      'Dallas, Texas, USA',
+};
+const whereWeAre = (foot, o) => ({
+  t:'company', foot,
+  title: (o && o.title) || 'Where we are',
+  legal: LEGAL,
+  presence: (o && o.presence) || [
+    ['United States',   'Registered office and headquarters',  'Headquarters',      'us'],
+    ['Across the globe','Engineers in Europe, the US and beyond',   'Engineering team',  'team'],
+    ['Middle East',     'Expanding into the region',                'Expanding',         'next']],
+  note: (o && o.note) ||
+    'We work with companies across the US, Canada, the UK, Europe, the Gulf and Australia, with ' +
+    'working hours arranged to overlap yours.',
+});
+
 // 1. WHO WE ARE -------------------------------------------------------------
 const whoWeAre = (foot, o) => ({
   t:'team', foot,
@@ -112,4 +142,4 @@ const whatWeBring = (foot, o) => ({
     'overruns; ownership, because they have been burned by lock-in. One sentence each, then move on.',
 });
 
-module.exports = { SIZE, YEARS, FACES, whoWeAre, whatWeDo, whatWeBring };
+module.exports = { SIZE, YEARS, FACES, LEGAL, whereWeAre, whoWeAre, whatWeDo, whatWeBring };
