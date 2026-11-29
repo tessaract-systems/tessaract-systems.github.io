@@ -19,6 +19,7 @@ const THEME = {
   },
 };
 
+const exists = p => fs.existsSync(ROOT + '/' + p);
 const img = p => fs.readFileSync(ROOT + '/' + p).toString('base64');
 const LOGO_DARK  = 'image/png;base64,' + img('brand/png/tessaract-logo@2000w.png');
 const LOGO_LIGHT = 'image/png;base64,' + img('brand/png/tessaract-logo-light@2000w.png');
@@ -47,4 +48,4 @@ function footer(slide, dark, label) {
   });
 }
 
-module.exports = { T, THEME, LOGO_DARK, LOGO_LIGHT, MARK_DARK, MARK_LIGHT, W, H, M, diamond, footer, ROOT };
+module.exports = { T, THEME, LOGO_DARK, LOGO_LIGHT, MARK_DARK, MARK_LIGHT, W, H, M, diamond, footer, ROOT, exists, img };

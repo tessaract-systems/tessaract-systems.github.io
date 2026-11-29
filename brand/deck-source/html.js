@@ -9,6 +9,13 @@ const svg = p => fs.readFileSync(ROOT + '/' + p, 'utf8')
   .replace(/<\?xml[^>]*\?>/, '').replace(/<!--[\s\S]*?-->/g, '').trim();
 const LOGO_LIGHT = svg('brand/tessaract-logo-light.svg');
 const MARK_LIGHT = svg('brand/tessaract-mark-light.svg');
+const photo = p => {
+  try {
+    const ext = (p.split('.').pop() || 'jpg').toLowerCase();
+    const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+    return 'data:' + mime + ';base64,' + fs.readFileSync(ROOT + '/' + p).toString('base64');
+  } catch (e) { return null; }
+};
 const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const nl = t => esc(t).replace(/\n/g,'<br>');
 
@@ -44,7 +51,7 @@ h2{font-size:30pt;font-weight:700;line-height:1.14;letter-spacing:-.01em;margin-
 .note{margin-top:.3in;background:var(--mist);border-radius:7px;padding:.26in .32in;
   font-size:12.5pt;line-height:1.42;color:var(--slate)}
 .grid{display:grid;gap:.3in}
-.card{background:var(--surface);border:1px solid var(--mist-line);border-radius:9px;padding:.3in}
+.card{background:var(--surface);border:1px solid var(--mist-line);border-radius:9px;padding:.28in}
 .card .d{width:.17in;height:.12in;background:var(--signal);margin-bottom:.16in;
   clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .card h3{font-size:14pt;line-height:1.26;margin-bottom:.14in}
@@ -64,10 +71,38 @@ h2{font-size:30pt;font-weight:700;line-height:1.14;letter-spacing:-.01em;margin-
 .rung .w{font-size:11.5pt;color:var(--graphite);flex:1;line-height:1.3}
 .rung .p{font-size:12pt;color:var(--slate);flex:0 0 1.7in;text-align:right}
 .rung.free .p{color:var(--signal-deep);font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.3in}
+.stats{display:grid;gap:.3in}
+.stats.mid{margin-bottom:.3in}
 .stat{background:var(--surface);border:1px solid var(--mist-line);border-radius:9px;padding:.3in}
 .stat b{display:block;font-size:42pt;font-weight:700;color:var(--signal);line-height:1}
 .stat span{display:block;margin-top:.16in;font-size:11pt;color:var(--graphite);line-height:1.34}
+.team{display:grid;gap:.26in;margin-top:.1in}
+.who{display:flex;flex-direction:column}
+.who .ph{width:100%;aspect-ratio:1/1.18;border-radius:9px;overflow:hidden;background:var(--mist);
+  border:1px solid var(--mist-line);display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:.1in}
+.who .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.who .ph .d{width:.34in;height:.24in;background:var(--mist-line);
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.who .ph em{font-style:normal;font-size:9.5pt;color:var(--graphite)}
+.who b{display:block;margin-top:.17in;font-size:13.5pt;line-height:1.2}
+.who span{display:block;margin-top:.05in;font-size:11pt;color:var(--graphite);line-height:1.26}
+.teamnote{margin-top:.3in;background:var(--paper);border:1px solid var(--mist-line);
+  border-radius:7px;padding:.22in .3in;font-size:12.5pt;line-height:1.38;color:var(--slate)}
+.rail{display:grid;gap:.5in;position:relative;margin-top:.12in}
+.rail.mid{margin-bottom:.34in}
+.rail:before{content:"";position:absolute;left:.2in;right:.2in;top:50%;height:1px;
+  background:var(--mist-line)}
+.stage{position:relative;background:var(--surface);border:1px solid var(--mist-line);
+  border-radius:9px;padding:.3in}
+.stage.us{background:var(--mist);border-color:var(--signal);border-width:1.5px}
+.stage .who-tag{font-size:9.5pt;font-weight:700;letter-spacing:.1em;color:var(--graphite)}
+.stage.us .who-tag{color:var(--signal-deep)}
+.stage h3{font-size:14pt;line-height:1.22;margin:.14in 0 .13in}
+.stage p{font-size:11.5pt;color:var(--graphite);line-height:1.38}
+.mid{margin:auto 0;width:100%}
+.cardnote{position:absolute;left:.9in;right:1.1in;bottom:.82in;font-size:12.5pt;
+  line-height:1.4;color:var(--slate);font-style:italic}
 .cta{font-size:12.5pt;font-weight:700;margin-top:auto}
 .small{font-size:12.5pt;color:var(--slate);line-height:1.4;margin-top:.26in}
 `;
@@ -82,10 +117,11 @@ S.quote = d => `<div class="s pap"><div style="margin:auto 0">
   <p class="q">${nl(d.title)}</p>${d.body?`<p class="qb">${esc(d.body)}</p>`:''}</div>
   ${d.foot?`<div class="foot">${esc(d.foot)}</div>`:''}</div>`;
 
-S.cards = d => `<div class="s pap"><h2>${nl(d.title)}</h2>
-  <div class="grid" style="grid-template-columns:repeat(${d.cols||2},1fr)">
+S.cards = d => `<div class="s pap"${d.note?' style="padding-bottom:1.3in"':''}><h2>${nl(d.title)}</h2>
+  <div class="grid mid" style="grid-template-columns:repeat(${d.cols||2},1fr)">
   ${d.items.map(c=>`<div class="card"><div class="d"></div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('')}
-  </div>${d.foot?`<div class="foot">${esc(d.foot)}</div>`:''}</div>`;
+  </div>${d.note?`<p class="cardnote">${esc(d.note)}</p>`:''}
+  ${d.foot?`<div class="foot">${esc(d.foot)}</div>`:''}</div>`;
 
 S.steps = d => `<div class="s light"><h2>${nl(d.title)}</h2>
   <ul class="steps">${d.items.map((it,i)=>`<li class="${i===d.hi?'hi':''}"><span class="d"></span>
@@ -111,8 +147,25 @@ S.ladder = d => `<div class="s light"><h2>${nl(d.title)}</h2>
   ${d.foot?`<div class="foot">${esc(d.foot)}</div>`:''}</div>`;
 
 S.stats = d => `<div class="s pap"><h2>${nl(d.title)}</h2>
-  <div class="stats">${d.items.map(i=>`<div class="stat"><b>${esc(i[0])}</b><span>${esc(i[1])}</span></div>`).join('')}</div>
+  <div class="stats mid" style="grid-template-columns:repeat(${d.items.length},1fr)">${d.items.map(i=>`<div class="stat"><b>${esc(i[0])}</b><span>${esc(i[1])}</span></div>`).join('')}</div>
   ${d.note?`<p class="small" style="max-width:9in">${esc(d.note)}</p>`:''}
+  ${d.foot?`<div class="foot">${esc(d.foot)}</div>`:''}</div>`;
+
+S.team = d => `<div class="s light"><h2 style="margin-bottom:${d.sub?'.16in':'.34in'}">${nl(d.title)}</h2>
+  ${d.sub?`<p style="font-size:13.5pt;color:var(--graphite);line-height:1.4;max-width:9.4in;margin-bottom:.3in">${esc(d.sub)}</p>`:''}
+  <div class="team" style="grid-template-columns:repeat(${d.items.length},1fr)">
+  ${d.items.map(m=>{const src=m[2]?photo(m[2]):null;return `<div class="who">
+  <div class="ph">${src?`<img src="${src}" alt="">`:`<span class="d"></span><em>photo to come</em>`}</div>
+  <b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`;}).join('')}
+  </div>${d.note?`<div class="teamnote">${esc(d.note)}</div>`:''}
+  ${d.foot?`<div class="foot">${esc(d.foot)}</div>`:''}</div>`;
+
+S.rail = d => `<div class="s pap"><h2>${nl(d.title)}</h2>
+  <div class="rail mid" style="grid-template-columns:repeat(${d.items.length},1fr)">
+  ${d.items.map(it=>`<div class="stage ${it[2]==='us'?'us':''}">
+  <div class="who-tag">${esc(it[3]||(it[2]==='us'?'US':it[2]==='both'?'BOTH':'YOU'))}</div>
+  <h3>${esc(it[0])}</h3><p>${esc(it[1])}</p></div>`).join('')}
+  </div>${d.note?`<p class="small" style="max-width:10in">${esc(d.note)}</p>`:''}
   ${d.foot?`<div class="foot">${esc(d.foot)}</div>`:''}</div>`;
 
 S.close = d => `<div class="s dark"><div class="mark" style="top:2in">${MARK_LIGHT}</div>

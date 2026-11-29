@@ -28,6 +28,20 @@ Then print the HTML to PDF:
 | `build.js` | `.pptx` renderers, one per slide type |
 | `html.js` | The same slide types as print-ready HTML, for the PDF |
 | `content-s1..s4.js` | One file per deck: slide data plus speaker notes |
+| `intro.js` | The opening three slides every deck shares: who we are, what we do, what we bring |
+
+## The shared opening
+
+Every deck opens with the same three slides, built by `intro.js`:
+**who we are** (five faces), **what we do** (four cards), **what we bring**
+(four figures). They live in one file so that two decks can never disagree
+about the team size — change `SIZE` or `YEARS` there and every deck changes on
+the next build.
+
+Team photos go in `sales-assets/team/` as `01.jpg`..`05.jpg` (see the README
+there). A missing file renders a "photo to come" placeholder rather than
+breaking the slide, so an unfinished deck is still sendable. The names and
+roles in `FACES` read `[Name]` and `[Role]` on purpose.
 
 ## Two things to know
 

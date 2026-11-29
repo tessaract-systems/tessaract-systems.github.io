@@ -1,3 +1,4 @@
+const I = require('./intro.js');
 const F='Freight Quote Desk  ·  Tessaract Systems';
 module.exports={title:'Freight Quote Desk — Tessaract Systems',out:'Tessaract-Freight-Quote-Desk.pptx',slides:[
 {t:'title',title:'Quote requests become\ndraft replies.',sub:'Requests and your rate sheets in, priced draft replies out, every rate dated. A person approves and sends.',
@@ -38,9 +39,10 @@ module.exports={title:'Freight Quote Desk — Tessaract Systems',out:'Tessaract-
  notes:'The “which rates were already stale” line is what makes buyers say yes. Most suspect they are quoting off old sheets and nobody has ever shown them. Name who pulls the requests and who pulls the rate sheets — often two different people.'},
 {t:'statement',title:'No logo slide.\nEvery client is under NDA.',body:'No forwarding reference, and no quoting precedent anywhere. We would rather show you drafts against your own requests than somebody else’s logo.',
  notes:'Be straight. The published document-intake blueprint is adjacent, not equivalent. Offer founding-client terms.'},
-{t:'stats',foot:F,title:'Ten senior engineers. Fixed scope. You own it.',items:[
- ['10','Engineers, most with 8 to 15 years each behind them'],['4','Stages owned end to end, from pipelines to live agents'],
- ['6+','Data platforms and clouds we build on natively'],['0','Licences resold. We are paid to engineer, never to place a product']],
- note:'Built in your own cloud account, in the region you choose. Nobody else’s staff sees your documents.',notes:'Short. The data-isolation point lands harder here than in distribution.'},
+I.whoWeAre(F),
+
+I.whatWeDo(F),
+
+I.whatWeBring(F),
 {t:'close',title:'Send twenty requests and your rate sheets.',body:'NDA first. Two business days later you’ll see the drafts, and how old the rates were that you’d have quoted from.',
  notes:'Two owners means two chances to stall — get both names and a date.'}]};

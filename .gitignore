@@ -24,3 +24,12 @@ assets/ico.png
 # generator bytecode
 __pycache__/
 *.pyc
+
+# Deck build: dependencies and intermediates. The finished .pptx/.pdf are
+# filed under sales-assets/, which is already ignored.
+brand/deck-source/node_modules/
+brand/deck-source/package-lock.json
+brand/deck-source/*.html
+brand/deck-source/*.pptx
+brand/deck-source/*.pdf
+brand/deck-source/qa*/

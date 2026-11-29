@@ -1,3 +1,4 @@
+const I = require('./intro.js');
 const F = 'Order Desk  ·  Tessaract Systems';
 module.exports = {
   title: 'Order Desk — Tessaract Systems',
@@ -62,13 +63,11 @@ module.exports = {
       body:'Every client is under NDA. We publish no names and no numbers. We would rather show you results on your own documents than somebody else’s logo.',
       notes:'Turn the weakness into the position, honestly, and do not oversell it. We have no distributor reference and that is a real gap — say so. What we can offer: published case studies describing architecture and decisions, and the test on their documents. If they need a reference call, offer the founding-client arrangement. Never imply a customer exists in this vertical.' },
 
-    { t:'stats', foot:F, title:'Ten senior engineers. Fixed scope. You own it.',
-      items:[['10','Engineers, most with 8 to 15 years each behind them'],
-             ['4','Stages owned end to end, from ingestion pipelines to live agents'],
-             ['6+','Data platforms and clouds we build on natively, with no preferred vendor'],
-             ['0','Licences resold. We are paid to engineer, never to place a product']],
-      note:'The people who scope your project are the people who build it. There is no account manager between you and the engineering.',
-      notes:'Keep this short — it is reassurance, not the argument. The three things that matter to this buyer: seniority, because they have been burned by juniors learning on their money; fixed scope, because they have been burned by overruns; and ownership, because they have been burned by lock-in. One sentence each, then move to the ask. Do not read the slide.' },
+    I.whoWeAre(F),
+
+I.whatWeDo(F),
+
+I.whatWeBring(F),
 
     { t:'close', title:'Send us twenty POs this week.',
       body:'We’ll sign your NDA first. Two business days later you’ll have a report on your own documents — including the ones it failed on, and why. Then decide.',

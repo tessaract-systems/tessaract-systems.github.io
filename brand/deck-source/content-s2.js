@@ -1,3 +1,4 @@
+const I = require('./intro.js');
 const F='Quote Desk  ·  Tessaract Systems';
 module.exports={title:'Quote Desk — Tessaract Systems',out:'Tessaract-Quote-Desk.pptx',slides:[
 {t:'title',title:'RFQs become draft quotes.\nYour rep still presses send.',sub:'Requests in, priced drafts out, matched to your catalogue. Nothing reaches a customer without a person.',
@@ -38,9 +39,10 @@ module.exports={title:'Quote Desk — Tessaract Systems',out:'Tessaract-Quote-De
  notes:'Stronger than the Order Desk version of this ask, because they already quoted these — there is a ground truth to compare against. Make that explicit. Ask who can pull twenty from the sent folder.'},
 {t:'statement',title:'No logo slide.\nEvery client is under NDA.',body:'We publish no names and no numbers. A quote desk would also be our first — we have built order and document agents, not quoting. We would rather tell you that than dress something up.',
  notes:'Be straight that we have no quote-desk reference at all, not in distribution, not anywhere. The published blueprints cover order intake and document intake. Do not let this slide imply otherwise. Offer the founding-client arrangement.'},
-{t:'stats',foot:F,title:'Ten senior engineers. Fixed scope. You own it.',items:[
- ['10','Engineers, most with 8 to 15 years each behind them'],['4','Stages owned end to end, from pipelines to live agents'],
- ['6+','Data platforms and clouds we build on natively'],['0','Licences resold. We are paid to engineer, never to place a product']],
- note:'The people who scope your project are the people who build it.',notes:'Short. Reassurance, not argument.'},
+I.whoWeAre(F),
+
+I.whatWeDo(F),
+
+I.whatWeBring(F),
 {t:'close',title:'Send twenty RFQs you’ve already quoted.',body:'We’ll sign your NDA first. Two business days later you’ll see how our drafts compare to what your rep actually sent — including where we were wrong.',
  notes:'One ask, with the comparison framing repeated because it is the strongest thing we have. Name who pulls the files and by when.'}]};

@@ -60,7 +60,8 @@ R.cards = (s, d) => {
   const cards = d.items, cols = d.cols || 2;
   const gap = 0.36, cw = (W - 2 * M - gap * (cols - 1)) / cols;
   const rows = Math.ceil(cards.length / cols);
-  const ch = rows === 1 ? 3.0 : 2.08, top = 2.0;
+  const ch = rows === 1 ? (d.note ? 2.6 : 3.0) : (d.note ? 1.82 : 2.08);
+  const top = rows > 1 && d.note ? 1.95 : 2.0;
   cards.forEach((c, i) => {
     const cx = M + (i % cols) * (cw + gap), cy = top + Math.floor(i / cols) * (ch + gap);
     s.addShape('roundRect', { x: cx, y: cy, w: cw, h: ch, fill: { color: T.surface },
@@ -71,6 +72,10 @@ R.cards = (s, d) => {
     s.addText(c[1], { x: cx + 0.34, y: cy + 1.42, w: cw - 0.68, h: ch - 1.72, isTextBox: true,
       margin: 0, fontSize: 12.5, color: T.graphite, lineSpacingMultiple: 1.3 });
   });
+  if (d.note) s.addText(d.note, { x: M, y: Math.min(top + rows * (ch + gap) + 0.16, H - 1.3),
+    w: W - 2 * M - 0.4, h: 0.6,
+    isTextBox: true, margin: 0, fontSize: 12.5, italic: true, color: T.slate,
+    lineSpacingMultiple: 1.3, objectName: 'cards-note' });
   B.footer(s, false, d.foot);
 };
 
@@ -135,15 +140,89 @@ R.stats = (s, d) => {
   const n = d.items.length, gap = 0.36, cw = (W - 2 * M - gap * (n - 1)) / n;
   d.items.forEach((it, i) => {
     const cx = M + i * (cw + gap);
-    s.addShape('roundRect', { x: cx, y: 2.1, w: cw, h: 2.5, fill: { color: T.surface },
+    s.addShape('roundRect', { x: cx, y: 2.3, w: cw, h: 2.5, fill: { color: T.surface },
       line: { color: T.mistLine, width: 1 }, rectRadius: 0.06, objectName: 'stat' + i });
-    s.addText(it[0], { x: cx + 0.26, y: 2.42, w: cw - 0.52, h: 1.0, isTextBox: true, margin: 0,
+    s.addText(it[0], { x: cx + 0.26, y: 2.62, w: cw - 0.52, h: 1.0, isTextBox: true, margin: 0,
       fontSize: 44, bold: true, color: T.signal });
-    s.addText(it[1], { x: cx + 0.26, y: 3.48, w: cw - 0.52, h: 0.95, isTextBox: true, margin: 0,
+    s.addText(it[1], { x: cx + 0.26, y: 3.68, w: cw - 0.52, h: 0.95, isTextBox: true, margin: 0,
       fontSize: 12, color: T.graphite, lineSpacingMultiple: 1.26 });
   });
-  if (d.note) s.addText(d.note, { x: M, y: 5.0, w: W - 2 * M - 0.6, h: 0.9, isTextBox: true,
+  if (d.note) s.addText(d.note, { x: M, y: 5.25, w: W - 2 * M - 0.6, h: 1.0, isTextBox: true,
     margin: 0, fontSize: 14, color: T.slate, lineSpacingMultiple: 1.34 });
+  B.footer(s, false, d.foot);
+};
+
+// Five faces. Photos are optional: a missing file renders a deliberate
+// placeholder rather than a broken slide, so the deck is sendable before the
+// headshots exist. Items: [name, role, photoPath|null].
+R.team = (s, d) => {
+  s.background = { color: T.surface };
+  s.addText(d.title, { x: M, y: 0.72, w: W - 2 * M, h: 0.95, isTextBox: true, margin: 0,
+    fontSize: 30, bold: true, color: T.ink });
+  if (d.sub) s.addText(d.sub, { x: M, y: 1.58, w: W - 2 * M - 0.6, h: 0.5, isTextBox: true,
+    margin: 0, fontSize: 14, color: T.graphite, lineSpacingMultiple: 1.3 });
+  const n = d.items.length, gap = 0.3;
+  const cw = (W - 2 * M - gap * (n - 1)) / n, phH = 2.42, top = d.sub ? 2.34 : 2.05;
+  d.items.forEach((m, i) => {
+    const cx = M + i * (cw + gap);
+    const file = m[2] && B.exists(m[2]) ? m[2] : null;
+    if (file) {
+      s.addImage({ path: B.ROOT + '/' + file, x: cx, y: top, w: cw, h: phH,
+        sizing: { type: 'cover', w: cw, h: phH }, rounding: false,
+        objectName: 'portrait' + i });
+    } else {
+      s.addShape('roundRect', { x: cx, y: top, w: cw, h: phH, fill: { color: T.mist },
+        line: { color: T.mistLine, width: 1 }, rectRadius: 0.05, objectName: 'portrait' + i });
+      diamond(s, cx + cw / 2 - 0.17, top + phH / 2 - 0.22, 0.34, T.mistLine,
+        { name: 'portrait-ph' + i });
+      s.addText('photo to come', { x: cx, y: top + phH / 2 + 0.16, w: cw, h: 0.3,
+        isTextBox: true, margin: 0, fontSize: 10, color: T.graphite, align: 'center' });
+    }
+    s.addText(m[0], { x: cx, y: top + phH + 0.18, w: cw, h: 0.34, isTextBox: true,
+      margin: 0, fontSize: 14, bold: true, color: T.ink });
+    s.addText(m[1], { x: cx, y: top + phH + 0.52, w: cw, h: 0.6, isTextBox: true,
+      margin: 0, fontSize: 11.5, color: T.graphite, lineSpacingMultiple: 1.22 });
+  });
+  if (d.note) {
+    const ny = top + phH + 1.22;
+    s.addShape('roundRect', { x: M, y: ny, w: W - 2 * M, h: H - ny - 0.82,
+      fill: { color: T.paper }, line: { color: T.mistLine, width: 1 }, rectRadius: 0.05,
+      objectName: 'team-note' });
+    s.addText(d.note, { x: M + 0.32, y: ny + 0.17, w: W - 2 * M - 0.64, h: H - ny - 1.16,
+      isTextBox: true, margin: 0, fontSize: 13, color: T.slate, lineSpacingMultiple: 1.3 });
+  }
+  B.footer(s, false, d.foot);
+};
+
+// Stages laid end to end, so "we are not competing" is a picture rather than a
+// promise. Items: [label, sub, owner] where owner is 'them' | 'us' | 'both'.
+R.rail = (s, d) => {
+  s.background = { color: T.paper };
+  s.addText(d.title, { x: M, y: 0.72, w: W - 2 * M, h: 0.95, isTextBox: true, margin: 0,
+    fontSize: 30, bold: true, color: T.ink });
+  const n = d.items.length, gap = 0.5;
+  const cw = (W - 2 * M - gap * (n - 1)) / n, top = 2.55, ch = 2.6;
+  s.addShape('rect', { x: M + 0.2, y: top + ch / 2 - 0.01, w: W - 2 * M - 0.4, h: 0.02,
+    fill: { color: T.mistLine }, line: { type: 'none' }, objectName: 'rail' });
+  d.items.forEach((it, i) => {
+    const cx = M + i * (cw + gap), us = it[2] === 'us', both = it[2] === 'both';
+    s.addShape('roundRect', { x: cx, y: top, w: cw, h: ch,
+      fill: { color: us ? T.mist : T.surface },
+      line: { color: us ? T.signal : T.mistLine, width: us ? 1.5 : 1 },
+      rectRadius: 0.06, objectName: 'stage' + i });
+    s.addText(it[3] || (us ? 'US' : both ? 'BOTH' : 'YOU'), {
+      x: cx + 0.3, y: top + 0.26, w: cw - 0.6, h: 0.3, isTextBox: true, margin: 0,
+      fontSize: 10, bold: true, charSpacing: 1.4,
+      color: us ? T.signalDeep : T.graphite });
+    s.addText(it[0], { x: cx + 0.3, y: top + 0.64, w: cw - 0.6, h: 0.74, isTextBox: true,
+      margin: 0, fontSize: 15, bold: true, color: T.ink, lineSpacingMultiple: 1.14 });
+    s.addText(it[1], { x: cx + 0.3, y: top + 1.42, w: cw - 0.6, h: ch - 1.7, isTextBox: true,
+      margin: 0, fontSize: 12, color: T.graphite, lineSpacingMultiple: 1.28 });
+    if (i < n - 1) diamond(s, cx + cw + gap / 2 - 0.1, top + ch / 2 - 0.07, 0.2, T.signal,
+      { name: 'rail-dot' + i });
+  });
+  if (d.note) s.addText(d.note, { x: M, y: top + ch + 0.42, w: W - 2 * M - 0.4, h: 1.0,
+    isTextBox: true, margin: 0, fontSize: 14, color: T.slate, lineSpacingMultiple: 1.34 });
   B.footer(s, false, d.foot);
 };
 

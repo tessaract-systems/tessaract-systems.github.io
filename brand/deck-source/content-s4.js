@@ -1,3 +1,4 @@
+const I = require('./intro.js');
 const F='Freight Document Desk  ·  Tessaract Systems';
 module.exports={title:'Freight Document Desk — Tessaract Systems',out:'Tessaract-Freight-Document-Desk.pptx',slides:[
 {t:'title',title:'The invoice said 440.\nThe packing list said 442.',sub:'Documents read, checked against each other, posted to your TMS. Anything that disagrees stops before it reaches a filing.',
@@ -43,10 +44,10 @@ module.exports={title:'Freight Document Desk — Tessaract Systems',out:'Tessara
  notes:'Explain the unusual ask clearly. Then the promise that makes people say yes: we expect to find at least one discrepancy nobody knew about. That is a prediction, not a claim about accuracy, and it is usually right because nobody has looked.'},
 {t:'statement',title:'If it finds nothing,\nwe’ll tell you that.',body:'Twenty clean sets means either your people are catching these or the sample was lucky. We are not going to talk you into a problem you do not have.',
  notes:'No competitor can copy this, and talking past a clean result would earn the churn that follows. Say it plainly and mean it. If the test is clean, offer to look at carrier invoice variances instead, or leave it.'},
-{t:'stats',foot:F,title:'Ten senior engineers. Fixed scope. You own it.',items:[
- ['10','Engineers, most with 8 to 15 years each behind them'],['4','Stages owned end to end, from pipelines to live agents'],
- ['6+','Data platforms and clouds we build on natively'],['0','Licences resold. We are paid to engineer, never to place a product']],
- note:'Every client is under NDA, so we publish no names and no numbers. You would be our first in freight — we would rather say that than dress something up.',
- notes:'Short. Be straight about having no forwarding reference.'},
+I.whoWeAre(F),
+
+I.whatWeDo(F),
+
+I.whatWeBring(F),
 {t:'close',title:'Send twenty shipments’ worth of documents.',body:'NDA first. Two business days later you’ll see what it caught — including, most likely, something nobody had noticed.',
  notes:'One ask. Twenty sets grouped by shipment, from last month. If they will only send loose documents, explain again why the set is the point — that re-explanation is itself the pitch.'}]};
