@@ -1,0 +1,185 @@
+const pptxgen = require('pptxgenjs');
+const { applyTheme } = require('/Users/mujahidniaz/.claude/skills/synced/abc12c3a-312f-4025-9bac-bccfee4b8aaf_1ce4062f-5ff8-4e37-afdb-b53b71434a58/pptx/scripts/apply_theme.js');
+const B = require('./brand.js');
+const { T, THEME, LOGO_LIGHT, MARK_LIGHT, MARK_DARK, W, H, M, diamond } = B;
+
+// ---------------------------------------------------------------- renderers
+const R = {};
+
+R.title = (s, d, P) => {
+  s.background = { color: T.slateDeep };
+  s.addImage({ data: LOGO_LIGHT, x: M, y: 0.75, w: 2.6, h: 1.51, objectName: 'logo' });
+  s.addImage({ data: MARK_LIGHT, x: W - 4.3, y: 1.5, w: 3.4, h: 3.27,
+               transparency: 82, objectName: 'mark-ghost' });
+  s.addText(d.title, { x: M, y: 3.0, w: 8.4, h: 2.0, isTextBox: true, margin: 0,
+    fontSize: 40, bold: true, color: 'FFFFFF', lineSpacingMultiple: 1.06 });
+  if (d.sub) s.addText(d.sub, { x: M, y: 5.1, w: 7.6, h: 1.0, isTextBox: true, margin: 0,
+    fontSize: 16, color: T.mistLine, lineSpacingMultiple: 1.3 });
+  diamond(s, M, H - 0.95, 0.3, T.signal);
+};
+
+R.quote = (s, d) => {
+  s.background = { color: T.paper };
+  s.addText(d.title, { x: M, y: 1.5, w: W - 2 * M - 1.4, h: 2.4, isTextBox: true, margin: 0,
+    fontSize: 34, bold: true, color: T.ink, lineSpacingMultiple: 1.12 });
+  if (d.body) s.addText(d.body, { x: M, y: 4.15, w: 8.6, h: 1.6, isTextBox: true, margin: 0,
+    fontSize: 16, color: T.graphite, lineSpacingMultiple: 1.42 });
+  diamond(s, W - 2.5, 1.65, 1.5, T.mist);
+  diamond(s, W - 2.2, 2.05, 0.9, T.signal);
+  B.footer(s, false, d.foot);
+};
+
+R.steps = (s, d) => {
+  s.background = { color: T.surface };
+  s.addText(d.title, { x: M, y: 0.72, w: W - 2 * M, h: 0.95, isTextBox: true, margin: 0,
+    fontSize: 30, bold: true, color: T.ink });
+  const items = d.items, n = items.length;
+  const colH = 0.62, top = 2.05;
+  items.forEach((it, i) => {
+    const y = top + i * colH;
+    diamond(s, M + 0.04, y + 0.14, 0.22, i === d.hi ? T.signal : T.mistLine, { name: 'step-dot' });
+    s.addText([{ text: it[0] + '  ', options: { bold: true, color: T.ink } },
+               { text: it[1], options: { color: T.graphite } }],
+      { x: M + 0.45, y, w: W - 2 * M - 0.5, h: colH, isTextBox: true, margin: 0,
+        fontSize: 14, lineSpacingMultiple: 1.25, valign: 'top' });
+  });
+  if (d.note) {
+    const ny = top + n * colH + 0.22;
+    s.addShape('roundRect', { x: M, y: ny, w: W - 2 * M, h: H - ny - 0.95,
+      fill: { color: T.mist }, line: { type: 'none' }, rectRadius: 0.06, objectName: 'note' });
+    s.addText(d.note, { x: M + 0.35, y: ny + 0.22, w: W - 2 * M - 0.7, h: H - ny - 1.35,
+      isTextBox: true, margin: 0, fontSize: 13.5, color: T.slate, lineSpacingMultiple: 1.32 });
+  }
+  B.footer(s, false, d.foot);
+};
+
+R.cards = (s, d) => {
+  s.background = { color: T.paper };
+  s.addText(d.title, { x: M, y: 0.72, w: W - 2 * M, h: 0.95, isTextBox: true, margin: 0,
+    fontSize: 30, bold: true, color: T.ink });
+  const cards = d.items, cols = d.cols || 2;
+  const gap = 0.36, cw = (W - 2 * M - gap * (cols - 1)) / cols;
+  const rows = Math.ceil(cards.length / cols);
+  const ch = rows === 1 ? 3.0 : 2.08, top = 2.0;
+  cards.forEach((c, i) => {
+    const cx = M + (i % cols) * (cw + gap), cy = top + Math.floor(i / cols) * (ch + gap);
+    s.addShape('roundRect', { x: cx, y: cy, w: cw, h: ch, fill: { color: T.surface },
+      line: { color: T.mistLine, width: 1 }, rectRadius: 0.06, objectName: 'card' + i });
+    diamond(s, cx + 0.34, cy + 0.36, 0.2, T.signal, { name: 'card-dot' + i });
+    s.addText(c[0], { x: cx + 0.34, y: cy + 0.62, w: cw - 0.68, h: 0.8, isTextBox: true,
+      margin: 0, fontSize: 15, bold: true, color: T.ink, lineSpacingMultiple: 1.16 });
+    s.addText(c[1], { x: cx + 0.34, y: cy + 1.42, w: cw - 0.68, h: ch - 1.72, isTextBox: true,
+      margin: 0, fontSize: 12.5, color: T.graphite, lineSpacingMultiple: 1.3 });
+  });
+  B.footer(s, false, d.foot);
+};
+
+R.statement = (s, d) => {
+  s.background = { color: T.slateDeep };
+  s.addImage({ data: MARK_LIGHT, x: W - 3.5, y: H - 3.1, w: 2.6, h: 2.5,
+               transparency: 88, objectName: 'mark-ghost' });
+  s.addText(d.title, { x: M, y: 2.2, w: W - 2 * M - 1.6, h: 2.6, isTextBox: true, margin: 0,
+    fontSize: 36, bold: true, color: 'FFFFFF', lineSpacingMultiple: 1.14 });
+  if (d.body) s.addText(d.body, { x: M, y: 5.0, w: 8.8, h: 1.2, isTextBox: true, margin: 0,
+    fontSize: 15, color: T.mistLine, lineSpacingMultiple: 1.38 });
+  diamond(s, M, 1.55, 0.28, T.signal);
+};
+
+R.compare = (s, d) => {
+  s.background = { color: T.surface };
+  s.addText(d.title, { x: M, y: 0.72, w: W - 2 * M, h: 0.95, isTextBox: true, margin: 0,
+    fontSize: 30, bold: true, color: T.ink });
+  const cw = (W - 2 * M - 0.5) / 2, top = 2.0, ch = 3.6;
+  [[d.left, T.paper, T.mistLine], [d.right, T.mist, T.mistLine]].forEach((col, i) => {
+    const cx = M + i * (cw + 0.5);
+    s.addShape('roundRect', { x: cx, y: top, w: cw, h: ch, fill: { color: col[1] },
+      line: { color: col[2], width: 1 }, rectRadius: 0.06, objectName: 'col' + i });
+    s.addText(col[0].head, { x: cx + 0.36, y: top + 0.3, w: cw - 0.72, h: 0.42, isTextBox: true,
+      margin: 0, fontSize: 11, bold: true, color: i ? T.signalDeep : T.graphite, charSpacing: 1.4 });
+    s.addText(col[0].items.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < col[0].items.length - 1 } })),
+      { x: cx + 0.36, y: top + 0.92, w: cw - 0.72, h: ch - 1.25, isTextBox: true, margin: 0,
+        fontSize: 13.5, color: T.ink, lineSpacingMultiple: 1.2, paraSpaceAfter: 9 });
+  });
+  if (d.note) s.addText(d.note, { x: M, y: top + ch + 0.32, w: W - 2 * M, h: 0.7,
+    isTextBox: true, margin: 0, fontSize: 13.5, italic: true, color: T.slate, lineSpacingMultiple: 1.3 });
+  B.footer(s, false, d.foot);
+};
+
+R.ladder = (s, d) => {
+  s.background = { color: T.surface };
+  s.addText(d.title, { x: M, y: 0.72, w: W - 2 * M, h: 0.95, isTextBox: true, margin: 0,
+    fontSize: 30, bold: true, color: T.ink });
+  const rows = d.items, rh = 0.84, top = 2.1;
+  rows.forEach((r, i) => {
+    const y = top + i * (rh + 0.16), free = r[3] === 'free';
+    s.addShape('roundRect', { x: M, y, w: W - 2 * M, h: rh,
+      fill: { color: free ? T.mist : T.paper },
+      line: { color: free ? T.signal : T.mistLine, width: free ? 1.5 : 1 },
+      rectRadius: 0.05, objectName: 'rung' + i });
+    s.addText(r[0], { x: M + 0.34, y: y + 0.14, w: 2.9, h: 0.56, isTextBox: true, margin: 0,
+      fontSize: 14.5, bold: true, color: T.ink, valign: 'middle' });
+    s.addText(r[1], { x: M + 3.3, y: y + 0.14, w: W - 2 * M - 5.9, h: 0.56, isTextBox: true,
+      margin: 0, fontSize: 12.5, color: T.graphite, valign: 'middle', lineSpacingMultiple: 1.15 });
+    s.addText(r[2], { x: W - M - 2.3, y: y + 0.14, w: 1.96, h: 0.56, isTextBox: true, margin: 0,
+      fontSize: 13, bold: free, color: free ? T.signalDeep : T.slate, align: 'right', valign: 'middle' });
+  });
+  if (d.note) s.addText(d.note, { x: M, y: top + rows.length * (rh + 0.16) + 0.2,
+    w: W - 2 * M, h: 0.6, isTextBox: true, margin: 0, fontSize: 12.5, color: T.graphite });
+  B.footer(s, false, d.foot);
+};
+
+R.stats = (s, d) => {
+  s.background = { color: T.paper };
+  s.addText(d.title, { x: M, y: 0.72, w: W - 2 * M, h: 0.95, isTextBox: true, margin: 0,
+    fontSize: 30, bold: true, color: T.ink });
+  const n = d.items.length, gap = 0.36, cw = (W - 2 * M - gap * (n - 1)) / n;
+  d.items.forEach((it, i) => {
+    const cx = M + i * (cw + gap);
+    s.addShape('roundRect', { x: cx, y: 2.1, w: cw, h: 2.5, fill: { color: T.surface },
+      line: { color: T.mistLine, width: 1 }, rectRadius: 0.06, objectName: 'stat' + i });
+    s.addText(it[0], { x: cx + 0.26, y: 2.42, w: cw - 0.52, h: 1.0, isTextBox: true, margin: 0,
+      fontSize: 44, bold: true, color: T.signal });
+    s.addText(it[1], { x: cx + 0.26, y: 3.48, w: cw - 0.52, h: 0.95, isTextBox: true, margin: 0,
+      fontSize: 12, color: T.graphite, lineSpacingMultiple: 1.26 });
+  });
+  if (d.note) s.addText(d.note, { x: M, y: 5.0, w: W - 2 * M - 0.6, h: 0.9, isTextBox: true,
+    margin: 0, fontSize: 14, color: T.slate, lineSpacingMultiple: 1.34 });
+  B.footer(s, false, d.foot);
+};
+
+R.close = (s, d) => {
+  s.background = { color: T.slateDeep };
+  s.addImage({ data: MARK_LIGHT, x: W - 4.0, y: 2.0, w: 3.1, h: 2.98,
+               transparency: 84, objectName: 'mark-ghost' });
+  s.addText(d.title, { x: M, y: 2.3, w: 8.0, h: 1.8, isTextBox: true, margin: 0,
+    fontSize: 38, bold: true, color: 'FFFFFF', lineSpacingMultiple: 1.1 });
+  s.addText(d.body, { x: M, y: 4.2, w: 7.8, h: 1.3, isTextBox: true, margin: 0,
+    fontSize: 16, color: T.mistLine, lineSpacingMultiple: 1.4 });
+  s.addText('info@tessaractsystems.com    ·    tessaractsystems.com', {
+    x: M, y: H - 1.35, w: 8.6, h: 0.4, isTextBox: true, margin: 0,
+    fontSize: 13, bold: true, color: 'FFFFFF' });
+  diamond(s, M, 1.65, 0.28, T.signal);
+};
+
+// ---------------------------------------------------------------- build
+async function buildDeck(spec) {
+  const pres = new pptxgen();
+  pres.layout = 'LAYOUT_WIDE';
+  pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
+  pres.author = 'Tessaract Systems';
+  pres.company = 'Tessaract Systems';
+  pres.title = spec.title;
+  pres.subject = spec.subject || spec.title;
+
+  spec.slides.forEach(d => {
+    const s = pres.addSlide();
+    R[d.t](s, d, pres);
+    if (d.notes) s.addNotes(d.notes);
+  });
+
+  await pres.writeFile({ fileName: spec.out });
+  await applyTheme(spec.out, THEME);
+  return spec.out;
+}
+
+module.exports = { buildDeck, R };
