@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Agentic Commerce for Online Retailers | Tessaract Systems</title>
+  <meta name="description" content="Customers are starting product searches inside AI assistants. Those assistants read a structured product feed, not your website. We make your catalogue machine-readable, keep it current, and tell you first how much of it would be rejected today.">
+
+  <link rel="canonical" href="https://tessaractsystems.com/solutions/agentic-commerce/">
+
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tessaract Systems">
+  <meta property="og:url" content="https://tessaractsystems.com/solutions/agentic-commerce/">
+  <meta property="og:title" content="Agentic Commerce for Online Retailers">
+  <meta property="og:description" content="A shopping agent cannot recommend what it cannot read. We get your product data into the shape the assistants require &mdash; and tell you first how much of your catalogue is invisible.">
+  <meta property="og:image" content="https://tessaractsystems.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tessaract Systems">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Agentic Commerce for Online Retailers">
+  <meta name="twitter:description" content="A shopping agent cannot recommend what it cannot read. We get your product data into the shape the assistants require &mdash; and tell you first how much of your catalogue is invisible.">
+  <meta name="twitter:image" content="https://tessaractsystems.com/assets/og-image.png">
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=5cf4e966">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=5cf4e966">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=5cf4e966">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png?v=5cf4e966">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5cf4e966">
+
+  <link rel="preload" href="/assets/fonts/Traceform-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=c2bd250f">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://tessaractsystems.com/"},
+    {"@type":"ListItem","position":2,"name":"Solutions","item":"https://tessaractsystems.com/solutions/"},
+    {"@type":"ListItem","position":3,"name":"Agentic Commerce","item":"https://tessaractsystems.com/solutions/agentic-commerce/"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which assistants does this cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The ones your customers actually use, and that list keeps changing. What matters is that they converge on the same requirement: a structured feed with one row per purchasable variant, accurate price and stock, and a link and image that resolve. The field names differ between them. The work underneath does not, which is why we do the work rather than chase one integration."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do we need to be on a particular platform?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Shopify, WooCommerce, BigCommerce, Adobe Commerce, a custom store, or an ERP that is the real source of truth. The feed is generated from whatever actually holds your product data. If your platform already produces one, we work on what it produces rather than replacing it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Our platform already generates a feed. Is that not enough?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sometimes. It is also the most common place we find the problem, because a generated feed exports the fields you have rather than the fields that are required, and it does it quietly. The free test answers this for your catalogue specifically in two business days, which is faster than arguing about it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will this get us more sales?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We do not know, and anyone who hands you a number for it is guessing. What is knowable is the part before that: whether your products are eligible to be recommended at all. We would rather be judged on the number we can actually produce."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can customers buy without visiting our site?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On some surfaces, sometimes, and it has changed more than once already. Most journeys today still finish on the retailer's own checkout. We would not rebuild your checkout around a capability that has moved twice; we would make sure the discovery part works, because that part is stable."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often does the feed need to refresh?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "As often as your prices and stock move. For most retailers that means a scheduled refresh measured in minutes to hours, plus monitoring that tells you when the feed and your system disagree. The refresh matters more than people expect, because a wrong price reaches the customer as a promise."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this just SEO with a new name?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It overlaps, and it is not the same thing. SEO is about a page a person reads. This is a structured record a machine either accepts or discards, with no partial credit and no gradual improvement. Both can be true at once, and the catalogue work serves both."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who owns it at the end?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You do. The pipeline, the field mapping, the enrichment and the monitoring, running in your own accounts. There is no plugin to keep paying us for, and nothing that stops working if you stop working with us."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Tessaract Systems, home">
+        <svg class="brand-mark" viewBox="16 125.56 368 358.87" aria-hidden="true"><defs><mask id="um0" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="610"><rect x="0" y="0" width="760" height="610" fill="#fff"/><polygon points="200,198.37 370,318.58 200,438.78 30,318.58" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><polygon points="200,171.22 370,291.42 200,411.63 30,291.42" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/></mask><mask id="um1" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="610"><rect x="0" y="0" width="760" height="610" fill="#fff"/><polygon points="200,171.22 370,291.42 200,411.63 30,291.42" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/></mask><mask id="um2" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="610"><rect x="0" y="0" width="760" height="610" fill="#fff"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/></mask></defs><polygon mask="url(#um0)" points="200,225.52 370,345.73 200,465.94 30,345.73" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon mask="url(#um1)" points="200,198.37 370,318.58 200,438.78 30,318.58" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon mask="url(#um2)" points="200,171.22 370,291.42 200,411.63 30,291.42" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon points="200,144.06 370,264.27 200,384.48 30,264.27" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><polygon points="200,210.18 276.5,264.27 200,318.36 123.5,264.27" fill="none" stroke="currentColor" stroke-width="4" opacity=".55"/><polygon points="200,186.21 234,210.25 200,234.29 166,210.25" fill="#FAFAFA" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><polygon points="276.5,240.23 310.5,264.27 276.5,288.31 242.5,264.27" fill="#FAFAFA" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><polygon points="123.5,240.23 157.5,264.27 123.5,288.31 89.5,264.27" fill="#FAFAFA" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><polygon points="200,292.84 236,318.29 200,343.75 164,318.29" fill="#DB5461"/></svg>
+        <span class="brand-word"><span class="brand-name">Tessaract</span></span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="/services/">Services</a>
+        <a href="/solutions/" aria-current="page">Solutions</a>
+        <a href="/work/">Work</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/about/">About</a>
+        <a class="btn btn-small" href="/contact/">Book a call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap page-hero-grid">
+        <div>
+          <p class="eyebrow">E&#8209;commerce &mdash; small and mid&#8209;sized retailers</p>
+          <h1>A shopping agent cannot recommend what it cannot read.</h1>
+          <p class="lede">More of your customers now start with an assistant instead of a search box. It does not browse your shop the way a person does &mdash; it reads a structured feed of your products. Whether an item appears at all is decided there, in fields most catalogues have never had to fill in.</p>
+          <p class="hero-actions">
+            <a class="btn" href="/contact/?s=sample">Find out what is invisible</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </p>
+          <ul class="hero-proof">
+            <li>We tell you what is ineligible first</li>
+            <li>Any platform, no plugin to rent</li>
+            <li>You own the feed and the pipeline</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section usecases" aria-labelledby="pains-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Sound familiar?</p>
+          <h2 id="pains-title">If two of these are true, we should talk.</h2>
+        </div>
+        <ul class="usecase-grid">
+          <li class="usecase-card" data-reveal style="--d:0">
+            <h3>&ldquo;We are not in the results and nobody can say why.&rdquo;</h3>
+            <p>There is rarely a penalty involved. A row missing a required value is not ranked lower, it is thrown out &mdash; and usually without telling anyone.</p>
+          </li>
+          <li class="usecase-card" data-reveal style="--d:1">
+            <h3>&ldquo;It quoted a price we stopped charging.&rdquo;</h3>
+            <p>A feed is a snapshot. Yours was taken before the promotion ended, and nothing has refreshed it since.</p>
+          </li>
+          <li class="usecase-card" data-reveal style="--d:2">
+            <h3>&ldquo;It could not tell a customer we had their size.&rdquo;</h3>
+            <p>Every variant was flattened into one row, so the only honest answer available was to send the shopper to a page to look for themselves.</p>
+          </li>
+          <li class="usecase-card" data-reveal style="--d:3">
+            <h3>&ldquo;Our bot protection is blocking it.&rdquo;</h3>
+            <p>The CDN and firewall rules that stop scrapers also stop verified assistant traffic. It is a configuration change, and almost nobody thinks to check.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Catalogue work, pointed at a machine reader.</h2>
+        </div>
+        <div class="package-feature">
+          <div class="package-feature-main">
+            <ol class="agent-list">
+            <li><b>Audit against what the feeds actually require.</b> We take a current export and check every row, not a sample, against the published requirements. You get a count of what would be rejected and the field that caused each one.</li>
+            <li><b>Fix identity before anything else.</b> One stable identifier per purchasable variant, a parent identifier shared across the group, never reused and never containing the price. Most feed failures are identity failures, and those are the ones that silently break links months later.</li>
+            <li><b>Fill the fields that decide eligibility.</b> Title, description, brand, seller, image, price, stock state and the markets you sell into. Sourced from your own systems and supplier data &mdash; anything we cannot source we flag rather than invent.</li>
+            <li><b>Give every variant its own row.</b> Each size, colour and pack carries its own price, availability, link and image, so an assistant can answer &ldquo;in a 10, in black&rdquo; instead of sending the shopper off to find out.</li>
+            <li><b>Keep it current, and watch it.</b> A feed is a snapshot, so we set the refresh and monitor for drift. A price that is right on your site and wrong in the feed is worse than not being listed at all.</li>
+            <li><b>Clear the path back to you.</b> Check that your CDN, firewall and bot rules do not block verified assistant traffic, and that every link in the feed lands on a page that still exists.</li>
+            </ol>
+          </div>
+          <div class="package-feature-detail">
+            <h3>What a person still does</h3>
+            <p class="freestep-note">You decide which markets you serve, what you are willing to publish about stock and price, and which products you would rather were not recommended at all. <b>The honest dependency: this is catalogue work wearing a new name.</b> A feed is a well&#8209;formatted copy of what you already have, so if your product data is thin, that is the actual job &mdash; see <a href="/solutions/catalog-data/">catalogue data</a> &mdash; and this follows from it rather than replacing it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section impact" id="impact" aria-labelledby="impact-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">What changes</p>
+          <h2 id="impact-title">What this changes, and what it cannot</h2>
+          <p>There is no calculator on this page. These surfaces are new, they change how they rank without announcing it, and a sale that began inside someone else&rsquo;s assistant is hard to attribute even after it happens. What can honestly be measured is below.</p>
+        </div>
+        <ul class="impact-grid">
+          <li class="impact-card" data-reveal style="--d:0">
+            <p class="impact-kind">Reach</p>
+            <h3>A rejected row is not ranked lower. It is absent.</h3>
+            <p class="impact-body">This part is not a matter of opinion. A record missing a required value does not compete badly, it never enters the pool at all. Fixing it changes nothing about how good your products are, only whether they are allowed to be considered.</p>
+            <p class="impact-kpi"><b>How you check it</b>Rows accepted against the number of SKUs you actually sell, read straight off the feed report. You can have that number before you commit to anything.</p>
+          </li>
+          <li class="impact-card" data-reveal style="--d:1">
+            <p class="impact-kind">Risk</p>
+            <h3>A stale feed misquotes you to someone you never meet.</h3>
+            <p class="impact-body">When the price or stock state in the feed disagrees with your own system, the shopper finds out at your checkout, after an assistant has already made them a promise on your behalf. That is a refund conversation and a review, and you were in the room for neither.</p>
+            <p class="impact-kpi"><b>How you check it</b>A scheduled comparison of feed price and availability against your system of record, counting the disagreements and how long each one lasted.</p>
+          </li>
+          <li class="impact-card" data-reveal style="--d:2">
+            <p class="impact-kind">Control</p>
+            <h3>You decide what is eligible to be recommended.</h3>
+            <p class="impact-body">Clearance lines, items you cannot ship economically, products under a supplier restriction, anything whose margin does not survive a return. Eligibility is a field, which turns this into a decision you make rather than one made for you by whatever the exporter happened to include.</p>
+            <p class="impact-kpi"><b>How you check it</b>The eligibility rules written down, and a monthly list of what they excluded, so the rules can be argued with instead of assumed.</p>
+          </li>
+          <li class="impact-card" data-reveal style="--d:3">
+            <p class="impact-kind">Insight</p>
+            <h3>The rejection report is a catalogue audit you did not commission.</h3>
+            <p class="impact-body">The fields the assistants demand are mostly the fields your own search, merchandising and marketplace listings have always wanted and never got. Work done once for a feed is not work done only for a feed.</p>
+            <p class="impact-kpi"><b>How you check it</b>The same completeness report run against your other channels, before and after. The overlap is usually most of it.</p>
+          </li>
+        </ul>
+        <p class="impact-honest" data-reveal>We will not tell you what this does to your revenue, because nobody honestly can: these surfaces are young, they do not publish how they rank, and attribution through someone else&rsquo;s assistant is genuinely hard. <b>What we will tell you, before you spend anything, is how much of your catalogue is ineligible today and why.</b> If that number turns out to be small, you do not need us for this, and we will say so.</p>
+      </div>
+    </section>
+
+    <section class="section freestep" id="test" aria-labelledby="test-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Free &mdash; start here</p>
+          <h2 id="test-title">Find out how much of your catalogue is invisible.</h2>
+          <p>Send us a catalogue export. We run two hundred of your SKUs against what the feeds require and send back the rows that would be rejected, the field that caused it, and what filling it would take. Two business days, no cost, no obligation, and the report is yours whether or not you do anything else with us.</p>
+        </div>
+        <p class="hero-actions"><a class="btn" href="/contact/?s=sample">Start the free catalogue test</a></p>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">What people ask before they send anything</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Which assistants does this cover?</summary>
+            <p>The ones your customers actually use, and that list keeps changing. What matters is that they converge on the same requirement: a structured feed with one row per purchasable variant, accurate price and stock, and a link and image that resolve. The field names differ between them. The work underneath does not, which is why we do the work rather than chase one integration.</p>
+          </details>
+          <details>
+            <summary>Do we need to be on a particular platform?</summary>
+            <p>No. Shopify, WooCommerce, BigCommerce, Adobe Commerce, a custom store, or an ERP that is the real source of truth. The feed is generated from whatever actually holds your product data. If your platform already produces one, we work on what it produces rather than replacing it.</p>
+          </details>
+          <details>
+            <summary>Our platform already generates a feed. Is that not enough?</summary>
+            <p>Sometimes. It is also the most common place we find the problem, because a generated feed exports the fields you have rather than the fields that are required, and it does it quietly. The free test answers this for your catalogue specifically in two business days, which is faster than arguing about it.</p>
+          </details>
+          <details>
+            <summary>Will this get us more sales?</summary>
+            <p>We do not know, and anyone who hands you a number for it is guessing. What is knowable is the part before that: whether your products are eligible to be recommended at all. We would rather be judged on the number we can actually produce.</p>
+          </details>
+          <details>
+            <summary>Can customers buy without visiting our site?</summary>
+            <p>On some surfaces, sometimes, and it has changed more than once already. Most journeys today still finish on the retailer&rsquo;s own checkout. We would not rebuild your checkout around a capability that has moved twice; we would make sure the discovery part works, because that part is stable.</p>
+          </details>
+          <details>
+            <summary>How often does the feed need to refresh?</summary>
+            <p>As often as your prices and stock move. For most retailers that means a scheduled refresh measured in minutes to hours, plus monitoring that tells you when the feed and your system disagree. The refresh matters more than people expect, because a wrong price reaches the customer as a promise.</p>
+          </details>
+          <details>
+            <summary>Is this just SEO with a new name?</summary>
+            <p>It overlaps, and it is not the same thing. SEO is about a page a person reads. This is a structured record a machine either accepts or discards, with no partial credit and no gradual improvement. Both can be true at once, and the catalogue work serves both.</p>
+          </details>
+          <details>
+            <summary>Who owns it at the end?</summary>
+            <p>You do. The pipeline, the field mapping, the enrichment and the monitoring, running in your own accounts. There is no plugin to keep paying us for, and nothing that stops working if you stop working with us.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap cta-band-inner">
+        <div>
+          <h2 id="cta-title">Find out what is invisible, then decide.</h2>
+          <p>Two hundred SKUs, two business days, no cost and no obligation.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-light" href="/contact/?s=sample">Start the free catalogue test</a>
+          <a class="cta-band-mail" href="mailto:info@tessaractsystems.com">info@tessaractsystems.com</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+
+      <div class="footer-brand">
+        <img class="footer-logo" src="/brand/tessaract-logo.svg" alt="Tessaract Systems"
+             width="2000" height="993" loading="lazy" decoding="async">
+        <p>Data platforms, analytics and production AI agents &mdash; built end to end by one senior team.</p>
+      </div>
+
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h2>Services</h2>
+          <ul>
+            <li><a href="/services/ai-engineering/">AI engineering</a></li>
+            <li><a href="/services/data-engineering/">Data engineering</a></li>
+            <li><a href="/services/software-cloud/">Software &amp; cloud</a></li>
+            <li><a href="/services/">All services</a></li>
+            <li><a href="/solutions/">Solutions</a></li>
+            <li><a href="/solutions/" aria-current="page">Solutions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/contact/">Book a call</a></li>
+            <li><a href="mailto:info@tessaractsystems.com">info@tessaractsystems.com</a></li>
+          </ul>
+        </div>
+      </nav>
+
+    </div>
+    <div class="wrap footer-base">
+      <p class="footer-legal">&copy; <span id="year">2026</span> Tessaract Systems &middot; SomaGrit&nbsp;LLC &middot; Dallas, TX, USA</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=b8d783bd" defer></script>
+  <script src="/js/roi.js?v=cbcbac19" defer></script>
+</body>
+</html>
