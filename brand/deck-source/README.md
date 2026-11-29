@@ -29,6 +29,24 @@ Then print the HTML to PDF:
 | `html.js` | The same slide types as print-ready HTML, for the PDF |
 | `content-s1..s4.js` | One file per deck: slide data plus speaker notes |
 | `intro.js` | The opening three slides every deck shares: who we are, what we do, what we bring |
+| `onepager.js` / `page.js` | One-pager renderer: a single Letter page, HTML then Chrome to PDF |
+
+## One-pagers
+
+A single Letter page, same palette and motif, for sending on its own:
+
+    NODE_PATH=./node_modules node page.js ../../sales-assets/onepager-ecom.js
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --no-pdf-header-footer --print-to-pdf=out.pdf \
+      --virtual-time-budget=12000 "file://$PWD/Tessaract-Ecommerce-Product-Data.html"
+
+**The renderer does not paginate — it clips.** A spec with too much in it loses
+its footer silently. Before trusting one, run the fit check:
+
+    NODE_PATH=./node_modules FITCHECK=1 node page.js <spec>
+
+That lets the page grow and draws a line where 11in ends, so a screenshot
+shows immediately whether the content clears the page or is being cut off.
 
 ## The shared opening
 
