@@ -202,6 +202,39 @@ R.team = (s, d) => {
   B.footer(s, false, d.foot);
 };
 
+// Everything we do, in three columns, each capability carrying the mark's own
+// diamond. Nineteen items is a wall of text unless the motif separates them,
+// which is what a repeated small motif is for. Column order is the argument:
+// data on the left, the things built on top of it to the right.
+// Cols: [{ head, sub, items[] }].
+R.svc = (s, d) => {
+  s.background = { color: T.surface };
+  s.addText(d.title, { x: M, y: 0.72, w: W - 2 * M, h: 0.95, isTextBox: true, margin: 0,
+    fontSize: 30, bold: true, color: T.ink });
+  const n = d.cols.length, gap = 0.44;
+  const cw = (W - 2 * M - gap * (n - 1)) / n;
+  const headY = 1.78, subY = 2.16, ruleY = 2.74, itemY = 2.94, row = 0.345;
+  d.cols.forEach((c, i) => {
+    const cx = M + i * (cw + gap);
+    s.addText(c.head, { x: cx, y: headY, w: cw, h: 0.34, isTextBox: true, margin: 0,
+      valign: 'top', fontSize: 13.5, bold: true, color: T.ink });
+    if (c.sub) s.addText(c.sub, { x: cx, y: subY, w: cw, h: 0.52, isTextBox: true, margin: 0,
+      valign: 'top', fontSize: 10.5, color: T.graphite, lineSpacingMultiple: 1.2 });
+    s.addShape('rect', { x: cx, y: ruleY, w: cw, h: 0.012, fill: { color: T.mistLine },
+      line: { type: 'none' }, objectName: 'svc-rule' + i });
+    c.items.forEach((t, j) => {
+      const y = itemY + j * row;
+      diamond(s, cx, y + 0.055, 0.115, T.signal, { name: 'svc-d' + i + '-' + j });
+      s.addText(t, { x: cx + 0.24, y, w: cw - 0.24, h: row, isTextBox: true, margin: 0,
+        valign: 'top', fontSize: 12.5, color: T.slate, lineSpacingMultiple: 1.1 });
+    });
+  });
+  if (d.note) s.addText(d.note, { x: M, y: H - 1.5, w: W - 2 * M - 0.4, h: 0.62,
+    isTextBox: true, margin: 0, fontSize: 13, italic: true, color: T.slate,
+    lineSpacingMultiple: 1.3, objectName: 'svc-note' });
+  B.footer(s, false, d.foot);
+};
+
 // Stages laid end to end, so "we are not competing" is a picture rather than a
 // promise. Items: [label, sub, owner] where owner is 'them' | 'us' | 'both'.
 R.rail = (s, d) => {

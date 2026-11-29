@@ -48,23 +48,50 @@ const whoWeAre = (foot, o) => ({
 });
 
 // 2. WHAT WE DO -------------------------------------------------------------
+// The whole capability list, not four themes. Column order carries the
+// argument on its own: the data foundation on the left, everything built on
+// top of it to the right -- which is the sentence in the note line.
+// Items are worded exactly as /services/ words them, so a buyer who looks us
+// up afterwards finds the same list rather than a second, different one.
 const whatWeDo = (foot, o) => ({
-  t:'cards', foot, cols:2,
+  t:'svc', foot,
   title: (o && o.title) || 'What we do',
-  items: [
-   ['We fix the data underneath first',
-    'Most of what gets sold as an AI problem is a data problem wearing a costume. Scattered systems, four definitions of the same metric, records nobody trusts. We start there, because starting anywhere else is how these projects stall.'],
-   ['Then we automate the desk work',
-    'Purchase orders, quotes, shipping documents, support tickets. The repetitive reading-and-typing that eats a team’s morning and that nobody has ever measured.'],
-   ['Then the agents on top',
-    'Assistants that answer from real stock, real prices and real policies — and say plainly when they cannot. An assistant built on bad data is a liability, so we do it in this order or not at all.'],
-   ['And you own all of it',
-    'Code, models and pipelines, running in your own cloud under your own accounts. No licence to renew and no way for us to hold you hostage later.']],
-  note: (o && o.note) || 'In one sentence: we fix the data underneath, then build the automation and the agents on top of it.',
+  cols: (o && o.cols) || [
+   { head: 'Data engineering & analytics',
+     sub: 'The foundation your reports and your agents both stand on.',
+     items: ['Data platforms & lakehouses',
+             'Platform migrations',
+             'Batch & streaming pipelines',
+             'Semantic layers & metric definitions',
+             'Business intelligence & self-serve',
+             'Forecasting & machine learning'] },
+   { head: 'AI engineering & automation',
+     sub: 'Built to survive contact with real users, not to demo well.',
+     items: ['Agents & multi-agent systems',
+             'RAG & enterprise search',
+             'Voice & conversational AI',
+             'Document intelligence',
+             'Process automation',
+             'Copilots for your teams'] },
+   { head: 'Software, cloud & integration',
+     sub: 'The systems around the data, built to the same standard.',
+     items: ['Custom applications',
+             'APIs & services',
+             'ERP builds & extensions',
+             'System integration',
+             'Cloud architecture',
+             'Cost engineering',
+             'Reliability & operations'] },
+  ],
+  note: (o && o.note) ||
+    'In one sentence: we fix the data underneath, then build the automation and the agents ' +
+    'on top of it \u2014 and you own all of it, running in your own cloud under your own accounts.',
   notes: (o && o.notes) ||
-    'They have to be able to repeat this in a single breath, so finish on the note line and ' +
-    'make them say it back. Resist going deeper on any card — depth here is what makes ' +
-    'someone decide they do not understand us well enough to pass us on.',
+    'Do not read the list. Nineteen items narrated is four minutes nobody wanted; let them ' +
+    'read it while you say the sentence at the bottom. The slide is doing two jobs at once: ' +
+    'showing that the range is real, and showing the order \u2014 data on the left, the things ' +
+    'built on top of it to the right. If someone stops you to ask about one item, that is the ' +
+    'conversation you came for, and it is why the whole list is on the screen instead of four themes.',
 });
 
 // 3. WHAT WE BRING ----------------------------------------------------------

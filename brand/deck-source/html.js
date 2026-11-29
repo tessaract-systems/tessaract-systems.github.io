@@ -64,6 +64,15 @@ h2{font-size:30pt;font-weight:700;line-height:1.14;letter-spacing:-.01em;margin-
 .col ul{list-style:none} .col li{font-size:12.5pt;line-height:1.36;padding-left:.22in;position:relative;margin-bottom:.13in}
 .col li:before{content:"";position:absolute;left:0;top:.09in;width:.1in;height:.07in;background:var(--signal);
   clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.svc{display:grid;gap:.44in;margin-top:.1in}
+.svccol h3{font-size:13.5pt;line-height:1.24;margin-bottom:.07in}
+.svccol .sub{font-size:10.5pt;color:var(--graphite);line-height:1.3;margin-bottom:.15in;min-height:.42in}
+.svccol ul{list-style:none;border-top:1px solid var(--mist-line);padding-top:.17in}
+.svccol li{font-size:12.5pt;line-height:1.3;color:var(--slate);padding-left:.24in;
+  position:relative;margin-bottom:.145in}
+.svccol li:before{content:"";position:absolute;left:0;top:.085in;width:.115in;height:.081in;
+  background:var(--signal);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.svcnote{margin-top:auto;padding-top:.26in;max-width:10.4in}
 .rung{display:flex;align-items:center;gap:.26in;border:1px solid var(--mist-line);background:var(--paper);
   border-radius:7px;padding:.19in .3in;margin-bottom:.15in}
 .rung.free{background:var(--mist);border-color:var(--signal);border-width:1.5px}
@@ -161,6 +170,15 @@ S.team = d => `<div class="s light"><h2 style="margin-bottom:${d.sub?'.16in':'.3
   <div class="ph">${src?`<img src="${src}" alt="">`:`<span class="d"></span><em>photo to come</em>`}</div>
   <b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`;}).join('')}
   </div>${d.note?`<div class="teamnote">${esc(d.note)}</div>`:''}
+  ${d.foot?`<div class="foot">${esc(d.foot)}</div>`:''}</div>`;
+
+S.svc = d => `<div class="s light"><h2>${nl(d.title)}</h2>
+  <div class="svc" style="grid-template-columns:repeat(${d.cols.length},1fr)">
+  ${d.cols.map(c=>`<div class="svccol"><h3>${esc(c.head)}</h3>
+  ${c.sub?`<p class="sub">${esc(c.sub)}</p>`:''}
+  <ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}
+  </div>
+  ${d.note?`<p class="small svcnote"><i>${esc(d.note)}</i></p>`:''}
   ${d.foot?`<div class="foot">${esc(d.foot)}</div>`:''}</div>`;
 
 S.rail = d => `<div class="s pap"><h2>${nl(d.title)}</h2>

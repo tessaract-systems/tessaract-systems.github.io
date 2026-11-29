@@ -29,6 +29,7 @@ Then print the HTML to PDF:
 | `html.js` | The same slide types as print-ready HTML, for the PDF |
 | `content-s1..s4.js` | One file per deck: slide data plus speaker notes |
 | `intro.js` | The opening three slides every deck shares: who we are, what we do, what we bring |
+| | `whatWeDo` words every capability exactly as `/services/` words it, so a buyer who looks us up finds one list, not two |
 | `onepager.js` / `page.js` | One-pager renderer: a single Letter page, HTML then Chrome to PDF |
 
 ## One-pagers
@@ -51,7 +52,8 @@ shows immediately whether the content clears the page or is being cut off.
 ## The shared opening
 
 Every deck opens with the same three slides, built by `intro.js`:
-**who we are** (the leadership faces), **what we do** (four cards), **what we
+**who we are** (the leadership faces), **what we do** (all nineteen
+capabilities in three columns, each carrying the mark's diamond), **what we
 bring** (four figures). They live in one file so that two decks can never
 disagree about the team size — change `SIZE` or `YEARS` there and every deck
 changes on the next build.
