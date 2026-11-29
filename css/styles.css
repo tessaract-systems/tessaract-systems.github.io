@@ -2562,6 +2562,55 @@ a { color: inherit; }
 
 /* Compact variant: the home page shows the three divisions, the services
    page shows what is inside each one. */
+/* --------------------------------------------------------------------------
+   ROI calculator
+   Deliberately plain. A calculator that looks like a sales tool gets read as
+   one; this reads as a worksheet, which is what it is.
+   -------------------------------------------------------------------------- */
+.roi { background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.roi-intro { max-width: 60em; margin: 0 0 clamp(26px, 3vw, 38px); font-size: 1rem; color: var(--graphite); }
+.roi-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(26px, 3.4vw, 52px); align-items: start; }
+@media (max-width: 900px) { .roi-grid { grid-template-columns: 1fr; } }
+
+.roi-inputs { display: grid; gap: clamp(14px, 1.6vw, 20px); }
+.roi-field label { display: block; margin-bottom: 7px; font-size: .9375rem; font-weight: 600; color: var(--ink); }
+.roi-opt { font-weight: 400; color: var(--graphite); font-size: .8125rem; }
+.roi-in { position: relative; display: flex; align-items: center; }
+.roi-in input {
+  width: 100%; padding: 11px 13px; border: 1px solid var(--rule-strong); border-radius: 7px;
+  background: var(--surface); font: inherit; font-size: 1rem; color: var(--ink);
+  -moz-appearance: textfield;
+}
+.roi-in input::-webkit-outer-spin-button,
+.roi-in input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.roi-in input:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-color: transparent; }
+.roi-pre, .roi-suf { position: absolute; color: var(--graphite); font-size: .9375rem; pointer-events: none; }
+.roi-pre { left: 13px; } .roi-in .roi-pre ~ input { padding-left: 27px; }
+.roi-suf { right: 13px; }
+.roi-hint { margin: 6px 0 0; font-size: .8438rem; line-height: 1.45; color: var(--graphite); }
+
+.roi-out { position: sticky; top: calc(var(--header-h) + 20px); }
+.roi-result { padding: clamp(22px, 2.6vw, 30px); border: 1px solid var(--mist-line); border-radius: 10px; background: var(--surface); }
+.roi-empty { margin: 0; font-size: .9688rem; line-height: 1.6; color: var(--graphite); }
+.roi-lines { margin: 0 0 18px; padding: 0; list-style: none; }
+.roi-lines li { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.roi-lines li:first-child { padding-top: 0; }
+.roi-l { font-size: .9375rem; color: var(--ink); }
+.roi-l em { font-style: normal; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--signal-deep); }
+.roi-v { font-size: 1rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.roi-n { grid-column: 1 / -1; margin-top: 3px; font-size: .8438rem; line-height: 1.45; color: var(--graphite); }
+.roi-lines li.is-hidden-line .roi-v { color: var(--graphite); font-weight: 400; }
+.roi-total { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 4px; }
+.roi-total span { font-size: .9375rem; font-weight: 600; color: var(--graphite); }
+.roi-total b { font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.roi-per { margin: 2px 0 0; font-size: .9375rem; color: var(--graphite); }
+.roi-caveat { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); font-size: .9063rem; line-height: 1.55; color: var(--slate); }
+.roi-foot { margin: 14px 0 0; font-size: .8438rem; line-height: 1.5; color: var(--graphite); }
+
+.roi-refused { max-width: 46em; }
+.roi-refused h3 { margin-bottom: 12px; font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); }
+.roi-refused p { margin: 0 0 16px; font-size: 1rem; line-height: 1.6; color: var(--graphite); }
+
 /* Ten solutions grouped by problem type. Groups are separated by space and a
    heading rather than a rule, so the page reads as sections not a table. */
 .sol-group + .sol-group { margin-top: clamp(44px, 5vw, 72px); }
