@@ -17,7 +17,7 @@ def svc_link(ref):
     for slug, hub, label, tag, items in C.CATEGORIES:
         if slug == cat:
             for x, l, _ in items:
-                if x == a: return f'<a href="{hub}#{x}">{e(l)}</a>'
+                if x == a: return f'<a href="{hub}{x}/">{e(l)}</a>'
     raise KeyError(ref)
 
 def build_industries():
@@ -55,13 +55,20 @@ ROLE_DETAIL = {
  "ui-ux-designers": ("Research how people use your product and design what to change.", ["User research and testing", "Flows and prototypes", "Design systems"]),
 }
 
+_SMALL = {"and", "&", "of", "for"}
+def tc(name): return " ".join(w if w in _SMALL or w[0].isupper() or not w[0].isalpha() else w[0].upper() + w[1:] for w in name.split())
+def role_meta(name, intro):
+    m = f"Hire {name.lower()} on a fixed price or by the day. " + intro
+    if len(m) > 158: m = m[:155].rsplit(" ", 1)[0].rstrip(",;:.") + "."
+    return m
+
 def models_html():
     return '<div class="model-grid">' + "".join(f'<article class="capability"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in K.HIRE_MODELS) + "</div>"
 
 def build_hire():
     roles = "".join(f'<li><a class="role-card" href="/hire/{s}/"><b>{e(n)}</b><span>{e(d)}</span></a></li>' for s, n, d in C.ROLES)
     faq = [("Is this staff augmentation?", "No. You do not manage our engineers day to day. We take a scoped workload and own the outcome, or provide a named senior engineer for a set number of days a week. You keep the roadmap and decisions."),
-           ("How big a team can you provide?", "We are a team of about fifteen, so we say early if a workload is bigger than we can take on well. We would rather turn work down than staff it badly."),
+           ("How big a team can you provide?", "We are a small senior team, so we say early if a workload is bigger than we can take on well. We would rather turn work down than staff it badly."),
            ("How quickly can someone start?", "After an NDA and a short scoping conversation. We give you a start date in writing before anything is signed."),
            ("Who owns the work?", "You do. Code, configuration, prompts and documentation are yours once paid for, and it runs in your own cloud.")]
     main = ('<main id="main"><section class="page-hero"><div class="wrap page-hero-grid"><div>' + crumb_html([("Home","/"),("Hire a team",None)]) +
@@ -88,5 +95,5 @@ def build_hire():
           f'<section class="section" aria-labelledby="do-t"><div class="wrap"><div class="section-head"><p class="eyebrow">What they do</p><h2 id="do-t">Typical work</h2></div><ul class="tick-list">{lis}</ul></div></section>'
           '<section class="section" aria-labelledby="mod-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Engagement</p><h2 id="mod-t">How you bring them in</h2></div>' + models_html() + '</div></section>' +
           faq_html(f2) + cta_html(f"Need {name.lower()}?", "Describe the workload. We will tell you honestly whether it is a fit.") + "\n  ")
-        page(f"/hire/{slug}/", f"Hire {name} | Tessaract Systems", f"Hire {name.lower()} from a senior team. {intro} Fixed price or dedicated days, NDA first, you own the code.",
-             m, [crumbs_ld([("Home","/"),("Hire a team","/hire/"),(name,f"/hire/{slug}/")]), service_ld(f"Hire {name}", intro, f"/hire/{slug}/"), faq_ld(f2)], og_title=f"Hire {name}")
+        page(f"/hire/{slug}/", f"Hire {tc(name)} | Tessaract Systems", role_meta(name, intro),
+             m, [crumbs_ld([("Home","/"),("Hire a team","/hire/"),(name,f"/hire/{slug}/")]), service_ld(f"Hire {name}", intro, f"/hire/{slug}/"), faq_ld(f2)], og_title=f"Hire {tc(name)}")

@@ -43,7 +43,7 @@ def nav_html(path):
     def cur(p): return ' aria-current="page"' if path == p or (p != "/" and path.startswith(p) and p not in ("/services/",)) else ""
     cols = []
     for slug, hub, label, tag, items in C.CATEGORIES:
-        lis = "".join(f'<li><a href="{hub}#{a}">{e(l)}</a></li>' for a, l, _ in items[:6])
+        lis = "".join(f'<li><a href="{hub}{a}/">{e(l)}</a></li>' for a, l, _ in items[:6])
         cols.append(f'<div><h3><a href="{hub}">{e(label)}</a></h3><ul>{lis}</ul></div>')
     cols.append('<div class="mega-feature"><b>Not sure where to start?</b><p>A free two-week assessment ends in a ranked plan and an honest estimate. Yours to keep.</p>'
                 '<a class="btn btn-small" href="/pricing/#assessment">Free assessment</a></div>')
@@ -71,7 +71,7 @@ def footer_html():
         <div><h2>Industries</h2><ul>{inds}</ul></div>
         <div><h2>Hire a team</h2><ul>{roles}<li><a href="/hire/">All roles</a></li></ul></div>
         <div><h2>Company</h2><ul><li><a href="/work/">Work</a></li><li><a href="/about/">About</a></li><li><a href="/pricing/">Pricing</a></li>
-          <li><a href="/contact/">Book a call</a></li><li><a href="mailto:info@tessaractsystems.com">info@tessaractsystems.com</a></li></ul></div>
+          <li><a href="/blog/">Blog</a></li><li><a href="/contact/">Book a call</a></li><li><a href="mailto:info@tessaractsystems.com">info@tessaractsystems.com</a></li></ul></div>
       </nav>
     </div>
     <div class="wrap footer-base">
@@ -144,7 +144,7 @@ def build_hubs():
     for slug, hub, label, tag, items in C.CATEGORIES:
         if slug not in K.HUBS: continue
         h = K.HUBS[slug]
-        caps = "".join(f'<article class="capability" id="{a}"><h3>{e(l)}</h3><p>{e(h["caps"][a])}</p></article>' for a, l, _ in items)
+        caps = "".join(f'<article class="capability" id="{a}"><h3><a href="{hub}{a}/">{e(l)}</a></h3><p>{e(h["caps"][a])}</p></article>' for a, l, _ in items)
         how = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in h["how"])
         tools = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in h["stack"])
         proof = "".join(f"<li>{e(x)}</li>" for x in h["proof"])
@@ -181,8 +181,92 @@ def patch_existing_hubs():
             if f'id="{anchor}"' in s: continue
             art = f'<article class="capability" id="{anchor}">\n            <h3>{e(h3)}</h3>\n            <p>{e(desc)}</p>\n          </article>\n        '
             s = s.replace("</div>\n      </div>\n    </section>\n\n    <section class=\"section principles", art + "</div>\n      </div>\n    </section>\n\n    <section class=\"section principles", 1)
+        for anchor, label, short in items:
+            s = re.sub(r'(<article class="capability" id="' + anchor + r'">\s*<h3>)(?:<a [^>]*>)?(.*?)(?:</a>)?(</h3>)',
+                       lambda m: m.group(1) + f'<a href="{hub}{anchor}/">' + m.group(2) + "</a>" + m.group(3), s, count=1, flags=re.S)
         p.write_text(s)
 
+
+# ---------------------------------------------------------------- 404, llms.txt, home schema
+def extras():
+    pre, hdr, tail = shell_parts()
+    pre = re.sub(r"<title>.*?</title>", "<title>Page not found | Tessaract Systems</title>", pre, flags=re.S)
+    pre = re.sub(r'(name="description" content=")[^"]*', r"\g<1>That page does not exist. Try the services, hire or contact pages.", pre)
+    pre = re.sub(r'<link rel="canonical"[^>]*>', "", pre)
+    pre = re.sub(r'(<meta name="robots" content=")[^"]*', r"\g<1>noindex, follow", pre)
+    pre = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', "", pre, flags=re.S).replace("</head>", "")
+    main = ('<main id="main"><section class="page-hero"><div class="wrap page-hero-grid"><div><p class="eyebrow">404</p><h1>That page does not exist.</h1>'
+            '<p class="lede">It may have moved. These are the places most people are looking for.</p>'
+            '<p class="hero-actions"><a class="btn" href="/services/">Services</a> <a class="btn btn-ghost" href="/hire/">Hire a team</a> <a class="btn btn-ghost" href="/contact/">Contact</a></p></div></div></section>')
+    wr("404.html", pre.rstrip() + "\n</head>\n" + hdr + main + tail)
+    cats = "\n".join(f"- [{label}]({SITE}{hub}): {tag}" for _, hub, label, tag, _ in C.CATEGORIES)
+    wr("llms.txt", "# Tessaract Systems\n\n> A small senior engineering team for data engineering, AI, software, mobile and security. Fixed price for agreed scope, NDA first, the client owns everything built. Operated by SomaGrit LLC, Dallas, Texas.\n\n## Services\n" + cats +
+       f"\n\n## Key pages\n- [Hire a team]({SITE}/hire/)\n- [Industries]({SITE}/industries/)\n- [Solutions]({SITE}/solutions/)\n- [Pricing]({SITE}/pricing/)\n- [Blog]({SITE}/blog/)\n- [Contact]({SITE}/contact/)\n")
+    s = rd("index.html")
+    if '"@type":"WebSite"' not in s:
+        site = j({"@context": "https://schema.org", "@type": "WebSite", "name": "Tessaract Systems", "url": SITE + "/", "inLanguage": "en"})
+        s = s.replace("</head>", f'  <script type="application/ld+json">{site}</script>\n</head>', 1)
+        wr("index.html", s)
+
+# ---------------------------------------------------------------- SEO overrides for pre-existing pages
+# Keyword first, brand last, titles under ~62 characters, descriptions 130-160.
+OVERRIDES = {
+ "/": ("Data, AI & Software Engineering Company | Tessaract Systems",
+       "Senior engineers for data platforms, AI agents, software, mobile and security. Fixed scope, NDA first, you own the code. Book a free discovery call."),
+ "/services/": ("Data, AI & Software Development Services | Tessaract",
+       "AI engineering, data engineering, software, mobile, cybersecurity, blockchain, IoT and design from one senior team. Fixed price, you own the code."),
+ "/services/ai-engineering/": ("AI Development Services: Agents, LLMs & RAG | Tessaract",
+       "AI agents, LLM and generative AI development, RAG, chatbots and document intelligence, built with the evaluation and guardrails production needs."),
+ "/services/data-engineering/": ("Data Engineering Services: Platforms & Pipelines | Tessaract",
+       "Data platforms, lakehouses, migrations, pipelines, semantic layers, BI and machine learning from senior data engineers. Fixed scope, you own it."),
+ "/services/software-cloud/": ("Custom Software Development & Cloud Services | Tessaract",
+       "Custom software, MVPs, application modernisation, ERP builds, integration and cloud architecture on AWS, Azure and Google Cloud. Documented for your team."),
+ "/solutions/": ("AI Automation Solutions for Operations | Tessaract Systems",
+       "Ready-to-scope AI desks for orders, quotes, freight documents, support and product data. Each stops rather than guesses. Free test on your own data."),
+ "/work/": ("Case Studies: Data, ML & AI Agent Projects | Tessaract Systems",
+       "Data migrations, demand forecasting, multi-agent support and voice agent projects described in detail. Clients stay anonymous under NDA."),
+ "/pricing/": ("Pricing & Engagement Models | Tessaract Systems",
+       "A free two-week assessment, then fixed-scope packages and monthly retainers. How we price data, AI and software work, and what is never marked up."),
+ "/about/": ("About Tessaract Systems: A Senior Engineering Team",
+       "A small senior team across data, AI and software, working remotely in your hours. Who we are, how we work and where we are based."),
+ "/contact/": ("Contact Tessaract Systems: Book a Discovery Call",
+       "Book a 30-minute call with the engineers who would build your project. No slide deck, no sales engineer. We reply within one business day."),
+ "/solutions/agentic-commerce/": ("Agentic Commerce: Make Your Catalogue AI-Readable | Tessaract",
+       "AI shopping assistants read a structured product feed, not your site. We find which of your products would be rejected and fix the data. Free test."),
+ "/solutions/ask-your-data/": ("Ask Your Data: AI Answers That Match the Dashboard | Tessaract",
+       "Plain-language questions answered over governed metrics, so the answer matches the dashboard. Built on a semantic layer. Free first step."),
+ "/solutions/catalog-data/": ("Product Catalogue Data Cleanup & Enrichment | Tessaract",
+       "Missing attributes filled, categories normalised, duplicates resolved, every value sourced. Nothing overwritten without review. Free 200-SKU test."),
+ "/solutions/demand-forecast/": ("Demand Forecasting & Inventory Planning | Tessaract Systems",
+       "Forecasts at SKU and location level in the planning system you already use, with overrides captured as signal. Honest about what it cannot predict."),
+ "/solutions/freight-document-desk/": ("Freight Document Automation & Cross-Checking | Tessaract",
+       "Reads invoices, packing lists and BOLs, cross-checks them against each other and stops the ones that disagree. A person files. Free test on 20 shipments."),
+ "/solutions/freight-quote-desk/": ("Freight Quote Automation: Faster, Dated Rates | Tessaract",
+       "Reads the request, finds the rate across your carrier sheets, shows how old it is and drafts the reply in minutes. Your team presses send."),
+ "/solutions/order-desk/": ("Purchase Order Automation for Distributors | Tessaract",
+       "Inbound POs become validated sales orders in your ERP, with anything doubtful queued for a person. Free test on 20 of your own documents."),
+ "/solutions/product-data-foundation/": ("Product Data Foundation & Channel Feeds | Tessaract Systems",
+       "One governed source of product truth with validated ingestion and automatic feeds to every channel, so the cleanup does not have to happen again."),
+ "/solutions/quote-desk/": ("RFQ & Quote Automation for Distributors | Tessaract",
+       "RFQs become product-matched, priced draft quotes in minutes. Your rep approves and sends, and your margin floor is a hard stop."),
+ "/solutions/shopping-assistant/": ("AI Shopping Assistant Grounded in Your Catalogue | Tessaract",
+       "An assistant that answers product questions from your real catalogue and stock and says when it does not know. Only as good as the data underneath."),
+ "/solutions/support-desk/": ("AI Customer Support Automation | Tessaract Systems",
+       "First-line tickets classified, replies drafted and checked against your policies, and anything needing judgement escalated with context attached."),
+}
+def apply_overrides():
+    import html as _h
+    for path, (title, desc) in OVERRIDES.items():
+        f = ROOT / (path.strip("/") + "/index.html" if path != "/" else "index.html")
+        s = f.read_text()
+        s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{_h.escape(title, quote=False)}</title>", s, count=1, flags=re.S)
+        s = re.sub(r'(name="description" content=")[^"]*', lambda m: m.group(1) + _h.escape(desc, quote=True), s, count=1)
+        t_og = title.split(" | ")[0].split(": ")[0] if " | " in title or ": " in title else title
+        s = re.sub(r'(property="og:title" content=")[^"]*', lambda m: m.group(1) + _h.escape(title.split(" | ")[0], quote=True), s, count=1)
+        s = re.sub(r'(property="og:description" content=")[^"]*', lambda m: m.group(1) + _h.escape(desc, quote=True), s, count=1)
+        s = re.sub(r'(name="twitter:title" content=")[^"]*', lambda m: m.group(1) + _h.escape(title.split(" | ")[0], quote=True), s, count=1)
+        s = re.sub(r'(name="twitter:description" content=")[^"]*', lambda m: m.group(1) + _h.escape(desc, quote=True), s, count=1)
+        f.write_text(s)
 
 # ---------------------------------------------------------------- sitemap + cache busting
 def sitemap():
@@ -208,7 +292,7 @@ def bust():
 
 if __name__ == "__main__":
     patch_assets(); build_hubs(); patch_existing_hubs()
-    import pages2, home; pages2.build_industries(); pages2.build_hire(); home.patch_home()
+    import pages2, pages3, pages4, home; pages4.build_blog(); pages2.build_industries(); pages2.build_hire(); pages3.build_services(); home.patch_home()
     for p in all_pages(): patch_chrome(p)
-    n = sitemap(); bust()
+    extras(); apply_overrides(); n = sitemap(); bust()
     print("built; sitemap urls:", n)

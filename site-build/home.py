@@ -14,7 +14,7 @@ def services():
     for i, (slug, hub, label, tag, items) in enumerate(C.CATEGORIES):
         sel = "true" if i == 0 else "false"
         tabs += (f'<button class="svc-tab" role="tab" id="tab-{slug}" aria-selected="{sel}" aria-controls="panel-{slug}" tabindex="{0 if i == 0 else -1}">{e(label)}</button>')
-        links = "".join(f'<li><a href="{hub}#{a}">{e(l)}<small>{e(d)}</small></a></li>' for a, l, d in items)
+        links = "".join(f'<li><a href="{hub}{a}/">{e(l)}<small>{e(d)}</small></a></li>' for a, l, d in items)
         panels += (f'<div class="svc-panel" role="tabpanel" id="panel-{slug}" aria-labelledby="tab-{slug}"{"" if i == 0 else " hidden"}>'
                    f'<p>{e(tag)}</p><ul class="svc-links">{links}</ul><a class="btn btn-ghost btn-small" href="{hub}">Everything in {e(label.split(" &")[0].lower())}</a></div>')
     return ('<section class="section" id="services" aria-labelledby="svc-t"><div class="wrap"><div class="section-head" data-reveal>'
@@ -56,13 +56,20 @@ def process():
             '<p class="eyebrow">How it works</p><h2 id="proc-t">Three steps. No platform to buy.</h2></div>'
             f'<ol class="process-strip">{li}</ol></div></section>')
 
+def articles():
+    from posts import POSTS
+    cards = "".join(f'<li><a class="post-card" href="/blog/{p["slug"]}/"><time datetime="{p["date"]}">{p["date"]}</time><b>{e(p["title"])}</b><span>{e(p["meta"])}</span></a></li>' for p in POSTS[:3])
+    return ('<section class="section" id="blog" aria-labelledby="blog-t"><div class="wrap"><div class="section-head" data-reveal>'
+            '<p class="eyebrow">Blog</p><h2 id="blog-t">Practical notes from the engineers.</h2></div>'
+            f'<ul class="post-list">{cards}</ul><p class="hero-actions" style="margin-top:28px"><a class="btn btn-ghost" href="/blog/">All articles</a></p></div></section>')
+
 def patch_home():
     s = rd("index.html")
     s = re.sub(r"\n?<!--R:A-->.*?<!--/R:A-->\n?", "", s, flags=re.S)
     s = re.sub(r"\n?<!--R:B-->.*?<!--/R:B-->\n?", "", s, flags=re.S)
     s = re.sub(r'\n?\s*<section class="section routes".*?</section>', "", s, count=1, flags=re.S)  # replaced by the service tabs
     a = "<!--R:A-->" + industries() + services() + "<!--/R:A-->"
-    b = "<!--R:B-->" + trust() + stack() + hire() + process() + "<!--/R:B-->"
+    b = "<!--R:B-->" + trust() + stack() + hire() + process() + articles() + "<!--/R:B-->"
     i = s.index("</section>", s.index('class="page-hero home-hero"')) + len("</section>")
     s = s[:i] + "\n    " + a + s[i:]
     j = s.index('<section class="cta-band"')
