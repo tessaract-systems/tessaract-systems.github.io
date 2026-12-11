@@ -42,3 +42,22 @@ Best near-term odds are the **Solutions** and **specific hire/service** pages: n
 2. One article per hub per month answering a question buyers ask in sales calls.
 3. Two or three anonymised case studies on /work/.
 4. An FAQ per industry once there is real sector experience to base it on.
+
+## Update: SEO pass (December 2026)
+Done:
+- **Depth.** All 43 service pages gained "who it is for", "what the work involves" and "common mistakes" copy; all 12 hire pages gained skills, workloads and how to judge quality. Pages now run roughly 800 to 1,100 words.
+- **Articles.** Eight new 900 to 1,200 word articles (14 in total) on buyer questions: hiring a data engineer, migration checklists, what an AI agent is, AI cost drivers, native vs cross-platform, pen-test reports, modernisation, build vs buy. External citations were checked to resolve.
+- **Case studies.** 16 pages across 8 industries, each linked from the matching service pages and the industries page.
+- **Local.** `/dallas/` landing page with LocalBusiness-style schema (city only).
+- **Schema.** Homepage organisation now has an `@id`, `alternateName` (Tessaract, Tesseract Systems) and no headcount claim.
+- **Speed.** Google Fonts no longer blocks rendering.
+- **IndexNow.** Key file published and all 115 URLs submitted (accepted, HTTP 202). This notifies Bing and Yandex only, not Google.
+
+Brand-name risk: another company, tessaract.io, owns most "Tessaract" results, and "Tesseract" is the common spelling. Rank for service terms first; branded search will follow links and reviews.
+
+Still only you can do these (they decide whether Google ranks us):
+1. Verify the site in Google Search Console and submit the sitemap. Google has not been told about the site.
+2. Bing Webmaster Tools, same.
+3. Backlinks from partner sites, directories and a LinkedIn page, then add `sameAs` links to the schema.
+4. Analytics (Plausible line is commented out in each head).
+5. Replace case-study details with the real specifics of the engagements, and add client-approved names or quotes where allowed.
