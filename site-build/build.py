@@ -77,6 +77,7 @@ def footer_html():
     <div class="wrap footer-base">
       <p class="footer-legal">&copy; <span id="year">2026</span> Tessaract Systems &middot; SomaGrit&nbsp;LLC &middot; Dallas, TX, USA</p>
     </div>
+<a class="touch-badge" href="/contact/" aria-label="Get in touch"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="tb" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#tb" startOffset="0">GET IN TOUCH · GET IN TOUCH · </textPath></text><path class="tb-ph" d="M44 40c0 18 18 36 36 36l6-8-10-6-6 4c-6-3-10-7-13-13l4-6-6-10z"/></svg></a>
   </footer>'''
 
 def patch_chrome(p):

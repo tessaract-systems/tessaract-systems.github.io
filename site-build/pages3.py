@@ -1,5 +1,5 @@
 """One page per service. Imported by build.py."""
-import catalog as C, detail as DT
+import catalog as C, detail as DT, components as CP, content as K
 from build import e, page, crumb_html, crumbs_ld, faq_ld, faq_html, cta_html, service_ld
 
 def meta_for(intro):
@@ -36,10 +36,12 @@ def build_services():
               '<ul class="hero-proof"><li>Fixed price for agreed scope</li><li>NDA before the first detailed talk</li><li>You own what we build</li></ul></div></div></section>'
               f'<section class="section" aria-labelledby="sg-t"><div class="wrap"><div class="section-head"><p class="eyebrow">When you need it</p><h2 id="sg-t">Signs this is the right next step</h2></div><ul class="tick-list">{sg}</ul></div></section>'
               f'<section class="section" aria-labelledby="gt-t"><div class="wrap"><div class="section-head"><p class="eyebrow">What you get</p><h2 id="gt-t">What we deliver</h2></div><div class="model-grid">{gt}</div></div></section>'
-              f'<section class="section" id="deliver" aria-labelledby="dl-t"><div class="wrap"><div class="section-head"><p class="eyebrow">How it works</p><h2 id="dl-t">Three steps. No platform to buy.</h2></div><ol class="process-strip">{st}</ol></div></section>'
+              + CP.stat_bar(CP.CATALOG_STATS) + CP.timeline(STEPS, "How we deliver", "Process") +
+              '<section class="section" aria-labelledby="eng-t"><div class="wrap"><div class="section-head" data-reveal><p class="eyebrow">Engagement</p><h2 id="eng-t">Ways to work together</h2></div><div class="model-grid">' + "".join(f'<article class="capability"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in K.HIRE_MODELS) + '</div></div></section>' +
+              CP.tech_section("stk") + CP.mid_cta(f"Need {label.lower()}?", "Describe the problem. We will say honestly whether it is a fit, and what we would do first.") +
               f'<section class="section" aria-labelledby="rel-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Related</p><h2 id="rel-t">More in {e(hub_label.lower())}</h2></div><ul class="svc-links">{sib}</ul>'
               f'<a class="btn btn-ghost btn-small" href="{hub}">All {e(hub_label.lower())}</a></div></section>' +
-              faq_html(faq) + cta_html(f"Need {label.lower()}?", "Describe the problem. We will say honestly whether it is a fit, and what we would do first.") + "\n  ")
+              faq_html(faq) + CP.lead_form(f"Talk to us about {label.lower()}.") + "\n  ")
             page(path, f"{title_for(label)} | Tessaract Systems", meta_for(intro), main,
                  [crumbs_ld([("Home", "/"), ("Services", "/services/"), (hub_label, hub), (label, path)]), service_ld(label, intro, path), faq_ld(faq)], og_title=label)
             count += 1

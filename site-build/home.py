@@ -1,5 +1,5 @@
 """Homepage sections in InvoZone's flow, in our voice. Imported by build.py."""
-import re, catalog as C
+import re, catalog as C, components as CP
 from build import e, rd, wr
 
 def industries():
@@ -63,15 +63,56 @@ def articles():
             '<p class="eyebrow">Blog</p><h2 id="blog-t">Practical notes from the engineers.</h2></div>'
             f'<ul class="post-list">{cards}</ul><p class="hero-actions" style="margin-top:28px"><a class="btn btn-ghost" href="/blog/">All articles</a></p></div></section>')
 
+def numbered():
+    cards = "".join(f'<li class="num-card"><a href="{hub}"><span class="n">{k+1:02d}</span><h3>{e(label)}</h3><p>{e(tag)}</p></a></li>'
+                    for k, (slug, hub, label, tag, items) in enumerate(C.CATEGORIES))
+    return ('<section class="section" id="services" aria-labelledby="svc-t"><div class="wrap"><div class="section-head" data-reveal>'
+            '<p class="eyebrow">Services</p><h2 id="svc-t">Everything we build, in one place.</h2>'
+            '<p>One team across data, AI, software, mobile and security means no handover gap between them.</p></div>'
+            f'<ul class="num-grid">{cards}</ul>'
+            '<div class="section-head" style="margin-top:56px"><h3>Browse every service</h3></div>' + services_tabs() + '</div></section>')
+
+def services_tabs():
+    tabs, panels = "", ""
+    for i, (slug, hub, label, tag, items) in enumerate(C.CATEGORIES):
+        sel = "true" if i == 0 else "false"
+        tabs += (f'<button class="svc-tab" role="tab" id="tab-{slug}" aria-selected="{sel}" aria-controls="panel-{slug}" tabindex="{0 if i == 0 else -1}">{e(label)}</button>')
+        links = "".join(f'<li><a href="{hub}{a}/">{e(l)}<small>{e(d)}</small></a></li>' for a, l, d in items)
+        panels += (f'<div class="svc-panel" role="tabpanel" id="panel-{slug}" aria-labelledby="tab-{slug}"{"" if i == 0 else " hidden"}>'
+                   f'<p>{e(tag)}</p><ul class="svc-links">{links}</ul><a class="btn btn-ghost btn-small" href="{hub}">Everything in {e(label.split(" &")[0].lower())}</a></div>')
+    return f'<div class="svc-tabs"><div class="svc-tablist" role="tablist" aria-label="Service categories">{tabs}</div><div>{panels}</div></div>'
+
+def work():
+    cards = [("Platform migration", "An analytics estate moved to a lakehouse without losing the finance team's trust", ["Databricks", "Delta Lake", "Unity Catalog"]),
+             ("AI agents", "A multi-agent system that drafts and checks first-line support replies", ["LangGraph", "pgvector", "Python"]),
+             ("Semantics & BI", "One governed definition per metric, with a chat interface on top of it", ["dbt Semantic Layer", "Snowflake", "Power BI"])]
+    li = "".join(f'<li class="work-card"><p class="work-tag">{e(t)}</p><h3>{e(h)}</h3><ul class="work-stack">' + "".join(f"<li>{e(x)}</li>" for x in st) + "</ul></li>" for t, h, st in cards)
+    return ('<section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title"><div class="wrap"><div class="section-head" data-reveal>'
+            '<p class="eyebrow">Selected work</p><h2 id="portfolio-title">Migrations, data platforms, ML models and a lot of AI agents.</h2>'
+            '<p>Client names and figures stay confidential unless the client has agreed to publish them.</p></div>'
+            f'<ul class="case-row work-grid">{li}</ul><p class="hero-actions" style="margin-top:28px"><a class="btn btn-ghost" href="/work/">Read five projects in detail</a></p></div></section>')
+
+def hero():
+    return ('<section class="page-hero home-hero hero-center" id="top"><div class="wrap">'
+            '<p class="hero-badge"><span>Senior data, AI &amp; software engineers</span><span>NDA first</span></p>'
+            '<h1>Scale your team with<br><em>senior data &amp; AI engineers</em></h1>'
+            '<p class="lede">Hand us a workload, or bring in a named engineer for a set number of days a week. Fixed price for agreed scope, and you own everything we build.</p>'
+            + CP.hero_hire_picker() +
+            '<p class="hero-actions"><a class="btn btn-ghost" href="/contact/">Book a 30-minute call</a></p>'
+            '<ul class="hero-proof"><li>Fixed scope, agreed up front</li><li>Working results in weeks</li><li>You own everything we build</li></ul></div></section>')
+
 def patch_home():
     s = rd("index.html")
-    s = re.sub(r"\n?<!--R:A-->.*?<!--/R:A-->\n?", "", s, flags=re.S)
-    s = re.sub(r"\n?<!--R:B-->.*?<!--/R:B-->\n?", "", s, flags=re.S)
-    s = re.sub(r'\n?\s*<section class="section routes".*?</section>', "", s, count=1, flags=re.S)  # replaced by the service tabs
-    a = "<!--R:A-->" + industries() + services() + "<!--/R:A-->"
-    b = "<!--R:B-->" + trust() + stack() + hire() + process() + articles() + "<!--/R:B-->"
-    i = s.index("</section>", s.index('class="page-hero home-hero"')) + len("</section>")
-    s = s[:i] + "\n    " + a + s[i:]
-    j = s.index('<section class="cta-band"')
-    s = s[:j] + b + "\n    " + s[j:]
+    a = s.index('<main id="main">') + len('<main id="main">')
+    b = s.index("</main>")
+    flat = [c for g in C.STACK for c in g[1]][:60]
+    body = (hero() + CP.marquee(flat) + industries() + numbered() + CP.stat_bar(CP.CATALOG_STATS) + CP.tech_section("stk") +
+            CP.feature_grid([(x, y) for x, y in TRUST], "Four promises you can check.", "Why teams choose us", "trust") +
+            CP.mid_cta("Not sure where to start?", "Two weeks across your systems, free, ending in a ranked plan and a fixed price. Yours to keep.", "Get the free assessment") +
+            hire() + CP.timeline([("Tell us the problem", "A thirty-minute call. We say honestly whether it is a fit and what we would do first."),
+                                  ("We scope it, free", "Two weeks across your systems, ending in a ranked plan and a fixed price. Yours to keep."),
+                                  ("We build, you review", "Something usable every two weeks, a written update every week, and the handover documented.")],
+                                 "Three steps. No platform to buy.", "How it works") +
+            work() + articles() + CP.lead_form("Tell us the problem.", "A short note is enough. We reply within one working day, NDA before anything detailed."))
+    s = s[:a] + "\n    " + body + "\n  " + s[b:]
     wr("index.html", s)
