@@ -190,3 +190,29 @@ html:not(.js) .svc-tablist { display: none; }
 .lead-mail a { color: var(--mist); }
 .lead .contact-panel { background: rgba(255,255,255,.05); }
 @media (max-width: 900px) { .stat-row { grid-template-columns: repeat(2, 1fr); } .lead-grid { grid-template-columns: 1fr; } }
+
+/* centred dark hero, as on the reference site */
+.hero-center { background: radial-gradient(1200px 520px at 50% 0, #34464e 0, var(--slate-deep) 62%); color: var(--paper); text-align: center; padding-block: clamp(72px, 10vw, 130px); position: relative; overflow: hidden; }
+.hero-center::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 64px), repeating-linear-gradient(-45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 64px); pointer-events: none; }
+.hero-center .wrap { position: relative; }
+.hero-center h1 { color: #fff; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.05; margin: 18px auto 0; max-width: 22ch; }
+.hero-center h1 em { font-style: normal; color: var(--signal); }
+.hero-center .lede { margin: 22px auto 0; max-width: 58ch; color: rgba(250,250,250,.88); }
+.hero-center .hero-badge { display: inline-flex; gap: 14px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); margin: 0; font-size: .9rem; }
+.hero-center .hero-badge span + span { border-left: 1px solid rgba(255,255,255,.25); padding-left: 14px; color: var(--signal); font-weight: 600; }
+.hero-center .role-picker { margin: 34px auto 0; max-width: 640px; text-align: left; }
+.hero-center .role-picker label { color: rgba(250,250,250,.8); }
+.hero-center .hero-actions, .hero-center .hero-proof { justify-content: center; }
+.hero-center .btn-ghost { color: #fff; border-color: rgba(255,255,255,.45); }
+.hero-center .hero-proof li { color: rgba(250,250,250,.8); }
+.touch-badge { position: fixed; left: 18px; bottom: 18px; z-index: 60; width: 92px; height: 92px; border-radius: 50%; background: var(--slate-deep); box-shadow: 0 8px 24px rgba(0,0,0,.28); display: block; transition: transform .2s; }
+.touch-badge:hover { transform: scale(1.06); }
+.touch-badge svg { width: 100%; height: 100%; }
+.touch-badge text { fill: var(--signal); font: 700 10.5px/1 var(--font-sans, sans-serif); letter-spacing: 1.5px; }
+.touch-badge svg > text { transform-origin: 60px 60px; animation: tbspin 18s linear infinite; }
+.tb-ph { fill: var(--signal); }
+@keyframes tbspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .touch-badge svg > text { animation: none; } }
+@media (max-width: 600px) { .touch-badge { width: 68px; height: 68px; left: 12px; bottom: 12px; } }
+.hero-center .role-picker .btn { background: var(--signal); color: #fff; border-color: var(--signal); }
+.touch-badge text { font-size: 9.5px; letter-spacing: 1.2px; }

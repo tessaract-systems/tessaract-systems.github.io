@@ -93,9 +93,10 @@ def work():
             f'<ul class="case-row work-grid">{li}</ul><p class="hero-actions" style="margin-top:28px"><a class="btn btn-ghost" href="/work/">Read five projects in detail</a></p></div></section>')
 
 def hero():
-    return ('<section class="page-hero home-hero" id="top"><div class="wrap"><p class="eyebrow">Data, AI &amp; software engineering</p>'
-            '<h1>Senior engineers for your data, AI and software work.</h1>'
-            '<p class="lede">Hand us a workload, or bring in a named engineer for a set number of days a week. Fixed price for agreed scope, an NDA before the first detailed conversation, and you own everything we build.</p>'
+    return ('<section class="page-hero home-hero hero-center" id="top"><div class="wrap">'
+            '<p class="hero-badge"><span>Senior data, AI &amp; software engineers</span><span>NDA first</span></p>'
+            '<h1>Scale your team with<br><em>senior data &amp; AI engineers</em></h1>'
+            '<p class="lede">Hand us a workload, or bring in a named engineer for a set number of days a week. Fixed price for agreed scope, and you own everything we build.</p>'
             + CP.hero_hire_picker() +
             '<p class="hero-actions"><a class="btn btn-ghost" href="/contact/">Book a 30-minute call</a></p>'
             '<ul class="hero-proof"><li>Fixed scope, agreed up front</li><li>Working results in weeks</li><li>You own everything we build</li></ul></div></section>')

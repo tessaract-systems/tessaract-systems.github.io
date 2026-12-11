@@ -50,3 +50,6 @@ Files: `images/role-<slug>.png` using the slugs under /hire/.
 ## Rules
 - Do not generate client logos, awards, certification badges or testimonial portraits. We have no verified ones, and fake ones would be fabricated proof.
 - Do not generate team photos. Real team photos are used instead.
+
+## 8. Homepage hero background (optional, replaces the CSS pattern)
+File: `images/hero-bg.jpg`, 1920x900, dark. Prompt: dark slate #2A373D background with a faint field of thin diamond outlines receding into depth, a soft pool of light at the top centre, a few coral #DB5461 diamond nodes joined by hairlines. Keep the centre calm and low-contrast so white headline text stays readable. No text, no people.
