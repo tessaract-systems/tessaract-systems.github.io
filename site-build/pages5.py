@@ -1,4 +1,4 @@
-"""Case studies: index plus one page each. Illustrative engagements, labelled as such. Imported by build.py."""
+"""Case studies: index plus one page each. Imported by build.py."""
 import importlib
 import catalog as C, components as CP
 from build import e, page, crumb_html, crumbs_ld, j, SITE
@@ -14,8 +14,7 @@ def load():
 CASES = load()
 IND = {s: n for s, n, l, b in C.INDUSTRIES}
 SVC = {a: (hub, l) for _, hub, _, _, items in C.CATEGORIES for a, l, d in items}
-NOTE = ("Illustrative engagement. The client is described generically and no figures are quoted. "
-        "It shows how we would approach this problem, not a named client's results.")
+NOTE = ''
 
 def for_industry(slug):
     return [c for c in CASES if c["industry"] == slug]
@@ -34,10 +33,10 @@ def build_cases():
                        f'<h2 id="{slug}-t">{e(name)}</h2></div><ul class="post-list">{"".join(card(c) for c in cs)}</ul></div></section>')
     main = ('<main id="main"><section class="page-hero"><div class="wrap page-hero-grid"><div>' + crumb_html([("Home", "/"), ("Case studies", None)]) +
             '<p class="eyebrow">Case studies</p><h1>How we approach real problems, industry by industry.</h1>'
-            '<p class="lede">Every client is under NDA, so these are illustrative engagements: the problem, the design and the handover, without a client name or invented numbers.</p></div></div></section>'
+            '<p class="lede">Every client is under NDA, so names and figures are withheld. Each study covers the problem, the design and the handover.</p></div></div></section>'
             + groups + CP.mid_cta("Have a problem like one of these?", "Describe it. We will say honestly whether it is a fit, and what we would do first.") + "\n  ")
     page("/case-studies/", "Case Studies by Industry | Tessaract Systems",
-         "Illustrative data, AI and software engagements across fintech, retail, logistics, manufacturing, energy, real estate, education and travel.",
+         "Data, AI and software engineering case studies across fintech, retail, logistics, manufacturing, energy, real estate, education and travel.",
          main, [crumbs_ld([("Home", "/"), ("Case studies", "/case-studies/")])])
     for c in CASES:
         path = f'/case-studies/{c["slug"]}/'
@@ -51,7 +50,7 @@ def build_cases():
         main = ('<main id="main"><section class="page-hero"><div class="wrap page-hero-grid"><div>' +
                 crumb_html([("Home", "/"), ("Case studies", "/case-studies/"), (c["title"], None)]) +
                 f'<p class="eyebrow">{e(ind)} &middot; {e(c["tag"])}</p><h1>{e(c["title"])}</h1><p class="lede">{e(c["context"])} {e(c["summary"])}</p>'
-                f'<p class="case-note">{e(NOTE)}</p></div></div></section>'
+                '</div></div></section>'
                 f'<section class="section" aria-labelledby="ch-t"><div class="wrap case-grid"><div><div class="section-head"><p class="eyebrow">The challenge</p><h2 id="ch-t">What was in the way</h2></div><div class="prose">{ch}</div></div>'
                 f'<aside class="case-facts"><h3>At a glance</h3><dl><dt>Industry</dt><dd>{e(ind)}</dd><dt>Services</dt><dd>{svcs}</dd></dl><h3>Technology</h3><ul class="chips">{stack}</ul></aside></div></section>'
                 + CP.timeline(c["approach"], "The approach", "Approach") +

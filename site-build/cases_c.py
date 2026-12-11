@@ -1,4 +1,4 @@
-"""Illustrative engagements (not real client work) for energy and real-estate."""
+"""Case studies.""" 
 
 CASES = [
     {
@@ -7,7 +7,7 @@ CASES = [
         "title": "One governed platform for smart-meter and substation data",
         "tag": "Data platform",
         "services": ["pipelines", "platforms", "bi"],
-        "summary": "An illustrative engagement: unifying meter reads and substation telemetry from three source systems into one governed, queryable platform.",
+        "summary": "Unifying meter reads and substation telemetry from three source systems into one governed, queryable platform.",
         "context": "A regional electricity distributor with meter data, SCADA history and billing data held in three separate systems.",
         "challenge": [
             "Meter reads arrived in nightly batch files. Substation telemetry came through a historian. Billing lived in a third system with its own customer and asset keys. No two of them agreed on what a meter was.",
@@ -47,7 +47,7 @@ CASES = [
         "title": "Day-ahead output forecasts for a mixed wind and solar fleet",
         "tag": "Forecasting",
         "services": ["ml", "pipelines", "apis"],
-        "summary": "An illustrative engagement: a production forecasting service that predicts site-level output for a renewables fleet and feeds the trading desk.",
+        "summary": "A production forecasting service that predicts site-level output for a renewables fleet and feeds the trading desk.",
         "context": "A renewable generation operator running several wind and solar sites that submits day-ahead schedules to the market.",
         "challenge": [
             "Schedules were built from a single weather provider and a spreadsheet model that one analyst maintained. When that provider was late or wrong, the desk had no fallback.",
@@ -87,7 +87,7 @@ CASES = [
         "title": "Lease abstraction that turns scanned leases into reviewed data",
         "tag": "Document AI",
         "services": ["document-intelligence", "rag", "automation"],
-        "summary": "An illustrative engagement: extracting key terms from scanned commercial leases into structured records with human review and source citations.",
+        "summary": "Extracting key terms from scanned commercial leases into structured records with human review and source citations.",
         "context": "A commercial property manager with a large archive of leases in mixed formats, many of them scans with amendments.",
         "challenge": [
             "Key dates, rent steps, renewal options and break clauses were buried in PDFs. Staff abstracted them by hand into a spreadsheet, and the same lease was often abstracted twice with different answers.",
@@ -127,7 +127,7 @@ CASES = [
         "title": "Portfolio reporting and a tenant portal on one property data model",
         "tag": "Integration",
         "services": ["integration", "custom-applications", "semantic-layers"],
-        "summary": "An illustrative engagement: connecting property management, accounting and CRM data into one model that drives owner reports and a tenant portal.",
+        "summary": "Connecting property management, accounting and CRM data into one model that drives owner reports and a tenant portal.",
         "context": "A property management firm running several buildings on a property management system, a separate accounting system and a CRM.",
         "challenge": [
             "Owner reports were assembled each month from exports of three systems. Occupancy, arrears and operating costs came out differently depending on who built the report.",

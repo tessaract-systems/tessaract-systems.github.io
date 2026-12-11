@@ -1,4 +1,4 @@
-"""Illustrative engagements for education and travel. Not real client work."""
+"""Case studies.""" 
 
 CASES = [
  {
@@ -7,7 +7,7 @@ CASES = [
   "title": "A course assistant that answers from approved materials and cites them",
   "tag": "RAG & AI assistants",
   "services": ["rag", "conversational", "llm"],
-  "summary": "An illustrative engagement: a learning assistant that answers student questions from approved course materials, shows its sources and hands off to staff.",
+  "summary": "A learning assistant that answers student questions from approved course materials, shows its sources and hands off to staff.",
   "context": "An online learning provider with a large library of lecture notes, slide decks and reading lists, and a small support team.",
   "challenge": [
    "Students asked the same questions about deadlines, assignment rules and course content again and again. Support staff answered by searching shared drives by hand.",
@@ -47,7 +47,7 @@ CASES = [
   "title": "One trusted view of student outcomes across disconnected systems",
   "tag": "Data & analytics",
   "services": ["pipelines", "semantic-layers", "bi"],
-  "summary": "An illustrative engagement: three source systems unified into a governed warehouse with shared metric definitions, so leaders see one set of numbers.",
+  "summary": "Three source systems unified into a governed warehouse with shared metric definitions, so leaders see one set of numbers.",
   "context": "A multi-program education provider whose enrollment, learning platform and assessment data lived in separate systems.",
   "challenge": [
    "Enrollment sat in a student information system, activity in a learning platform and grades in an assessment tool. Each team exported spreadsheets and joined them by hand.",
@@ -87,7 +87,7 @@ CASES = [
   "title": "One booking and inventory layer across supplier systems that disagree",
   "tag": "Integration & APIs",
   "services": ["integration", "apis", "modernisation"],
-  "summary": "An illustrative engagement: a single inventory and booking API in front of several supplier systems, ending double bookings and manual reconciliation.",
+  "summary": "A single inventory and booking API in front of several supplier systems, ending double bookings and manual reconciliation.",
   "context": "A travel business that sells rooms, tours and transfers sourced from several supplier systems and a legacy booking application.",
   "challenge": [
    "Availability came from supplier systems with different formats, update cycles and rate rules. The legacy booking application polled some of them and copied the rest by hand.",
@@ -127,7 +127,7 @@ CASES = [
   "title": "A guest app that keeps itineraries and check-in working without signal",
   "tag": "Mobile app",
   "services": ["cross-platform", "ui-ux", "apis"],
-  "summary": "An illustrative engagement: a cross-platform guest app with offline itineraries, digital check-in and live updates for hospitality and tour operators.",
+  "summary": "A cross-platform guest app with offline itineraries, digital check-in and live updates for hospitality and tour operators.",
   "context": "A hospitality and tours operator whose guests managed trips through email confirmations, PDFs and a mobile website.",
   "challenge": [
    "Guests kept confirmations in email and screenshots. When a pickup time or room changed, nobody saw it until they asked at the desk.",

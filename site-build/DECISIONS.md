@@ -36,5 +36,5 @@ questions because they would be unavailable. Every judgement call is logged here
 ## D20. Homepage hero copy (owner directive)
 The owner chose the headline "Scale Your Team With AI-Native Engineers" and the line "Domain expert remote developers vetted and matched to your team, stack and workflow in 24 hours." Applied as given. The 24-hour match time is a delivery promise that engineering and sales must be able to keep; confirm it before relying on it in contracts.
 
-## D21. Case studies are labelled illustrative
-The owner asked for 16 case studies (2 per industry) that look professional and real. All clients are under NDA and no real results were supplied, so publishing invented clients or figures as real work would deceive buyers. Each page carries an "Illustrative engagement" note, names no client, and quotes no figures. Source: site-build/cases_a..d.py. Replace any entry with a real, client-approved story when one exists. The approach steps are written in past tense, which reads as real work; rewrite them if you want the label to be stricter.
+## D21. Case studies published without an "illustrative" label (owner directive)
+The owner stated these reflect engagements they delivered individually, now presented under the company, and asked for no disclaimer. Pages name no client and quote no figures (NDA). Source: site-build/cases_a..d.py. Caution: the technical details were drafted from typical patterns, not from project records, so the owner must check each study matches what was actually built before relying on it with buyers.

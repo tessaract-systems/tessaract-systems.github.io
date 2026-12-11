@@ -1,4 +1,4 @@
-"""Illustrative engagements (not named client work). Fintech and retail."""
+"""Case studies.""" 
 
 CASES = [
  {
@@ -7,7 +7,7 @@ CASES = [
   "title": "Reconciling payment processor, bank and ledger data every day",
   "tag": "Data pipelines",
   "services": ["pipelines", "semantic-layers"],
-  "summary": "An illustrative engagement: automated daily reconciliation across processor, bank and ledger data, with exceptions routed to finance.",
+  "summary": "Automated daily reconciliation across processor, bank and ledger data, with exceptions routed to finance.",
   "context": "A mid-sized payments company that settles through several processors and banks.",
   "challenge": [
    "Finance matched processor settlement reports, bank statements and the general ledger by hand in spreadsheets. Each source used different identifiers, currencies and cut-off times.",
@@ -47,7 +47,7 @@ CASES = [
   "title": "Reading onboarding and underwriting documents without retyping them",
   "tag": "Document AI",
   "services": ["document-intelligence", "automation"],
-  "summary": "An illustrative engagement: extracting and validating fields from onboarding documents, with low-confidence items sent to a reviewer.",
+  "summary": "Extracting and validating fields from onboarding documents, with low-confidence items sent to a reviewer.",
   "context": "A lending and account-opening fintech that receives applicant documents as uploads and email attachments.",
   "challenge": [
    "Operations staff opened each applicant PDF, read it and retyped values into the case system. Bank statements, ID documents and payslips all arrived in different layouts.",
@@ -87,7 +87,7 @@ CASES = [
   "title": "One clean product feed for every channel from messy supplier data",
   "tag": "Product data",
   "services": ["data-collection", "integration", "apis"],
-  "summary": "An illustrative engagement: normalising supplier catalogues into one validated product feed that publishes to storefronts and marketplaces.",
+  "summary": "Normalising supplier catalogues into one validated product feed that publishes to storefronts and marketplaces.",
   "context": "A multi-brand online retailer that sources products from many suppliers and sells on its own store and external marketplaces.",
   "challenge": [
    "Supplier catalogues came as spreadsheets, CSV exports, XML files and a few web pages. Attribute names, units and category trees differed for every supplier.",
@@ -127,7 +127,7 @@ CASES = [
   "title": "A shopping assistant that answers from catalogue and live stock only",
   "tag": "Conversational AI",
   "services": ["rag", "conversational", "llm"],
-  "summary": "An illustrative engagement: a chat assistant grounded in catalogue and live stock data, with guardrails and a clean handover to support staff.",
+  "summary": "A chat assistant grounded in catalogue and live stock data, with guardrails and a clean handover to support staff.",
   "context": "An online retailer with a large, technical catalogue where shoppers often ask compatibility and sizing questions.",
   "challenge": [
    "Shoppers asked support whether a part fits, which size to choose or whether an item was in stock. The answers existed in specifications and guides, but search returned long lists, not answers.",

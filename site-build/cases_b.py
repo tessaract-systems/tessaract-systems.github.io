@@ -1,4 +1,4 @@
-"""Illustrative engagements (not real client work). No client names, no metrics."""
+"""Case studies.""" 
 
 CASES = [
  {
@@ -7,7 +7,7 @@ CASES = [
   "title": "Drafting freight quotes from carrier rate sheets without retyping",
   "tag": "AI agents",
   "services": ["agents", "automation", "apis"],
-  "summary": "An illustrative engagement: an agent reads carrier rate sheets and customer requests, then drafts quotes that a pricing analyst reviews and sends.",
+  "summary": "An agent reads carrier rate sheets and customer requests, then drafts quotes that a pricing analyst reviews and sends.",
   "context": "A freight forwarder whose sales desk quotes lanes from rate sheets that arrive as spreadsheets, PDFs and email bodies.",
   "challenge": [
    "Every carrier sent rates in a different layout. Surcharges lived in footnotes, validity dates sat in the email subject, and some sheets mixed several modes in one tab. Analysts copied numbers by hand into a quoting spreadsheet.",
@@ -47,7 +47,7 @@ CASES = [
   "title": "One shipment view across carriers that report status differently",
   "tag": "Data platform",
   "services": ["pipelines", "platforms", "bi"],
-  "summary": "An illustrative engagement: carrier events, a TMS and customer orders are merged into one governed model that powers a live shipment dashboard.",
+  "summary": "Carrier events, a TMS and customer orders are merged into one governed model that powers a live shipment dashboard.",
   "context": "A third-party logistics provider tracking shipments across several carriers, a transport management system and customer order data.",
   "challenge": [
    "Each carrier exposed status in its own way: a polling API, a daily file drop and a webhook. Codes did not match, timestamps came in mixed time zones and the same event sometimes arrived twice.",
@@ -87,7 +87,7 @@ CASES = [
   "title": "Turning emailed purchase orders into validated ERP sales orders",
   "tag": "Document AI",
   "services": ["document-intelligence", "integration", "enterprise"],
-  "summary": "An illustrative engagement: purchase orders arriving as PDFs and emails are read, checked against the catalog and entered into the ERP for review.",
+  "summary": "Purchase orders arriving as PDFs and emails are read, checked against the catalog and entered into the ERP for review.",
   "context": "A parts manufacturer and distributor receiving customer purchase orders by email in many formats and entering them into its ERP by hand.",
   "challenge": [
    "Customers sent orders as native PDFs, scans, spreadsheets and plain email text. Part numbers were often the customer's own, not the manufacturer's. Order entry staff matched them from memory and old notes.",
@@ -127,7 +127,7 @@ CASES = [
   "title": "Demand forecasts planners trust, built on one set of definitions",
   "tag": "Forecasting",
   "services": ["ml", "semantic-layers", "cloud"],
-  "summary": "An illustrative engagement: item-level demand forecasts and a shared metrics layer replace conflicting spreadsheet plans across plants and sales.",
+  "summary": "Item-level demand forecasts and a shared metrics layer replace conflicting spreadsheet plans across plants and sales.",
   "context": "A discrete manufacturer whose planners build demand plans in spreadsheets from ERP exports, with each plant using its own definitions.",
   "challenge": [
    "Sales, planning and finance each had their own demand number. One counted orders by request date, another by ship date, and returns were handled differently in each. Meetings spent more time reconciling figures than deciding.",
