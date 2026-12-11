@@ -62,6 +62,7 @@ def role_meta(name, intro):
     if len(m) > 158: m = m[:155].rsplit(" ", 1)[0].rstrip(",;:.") + "."
     return m
 
+import components as CP
 def models_html():
     return '<div class="model-grid">' + "".join(f'<article class="capability"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in K.HIRE_MODELS) + "</div>"
 
@@ -78,7 +79,8 @@ def build_hire():
       '<ul class="hero-proof"><li>Fixed price for agreed scope</li><li>NDA before the first detailed talk</li><li>You own everything we build</li></ul></div></div></section>'
       '<section class="section" aria-labelledby="models-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Ways to work together</p><h2 id="models-t">Three ways to engage</h2></div>' + models_html() + '</div></section>'
       '<section class="section" id="roles" aria-labelledby="roles-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Roles</p><h2 id="roles-t">The engineers you can bring in</h2></div><ul class="role-grid">' + roles + '</ul></div></section>' +
-      faq_html(faq) + cta_html("Pick the workload that keeps slipping.", "Not the most strategic one. The one nobody has had time for.") + "\n  ")
+      CP.stat_bar(CP.CATALOG_STATS) + CP.timeline([("Tell us the workload","A thirty-minute call and an NDA. We say honestly whether it is a fit."),("We scope it","A fixed price for the outcome, or an agreed number of days a week for a named engineer."),("We start and report","A written update every week and something usable every two weeks."),("Hand over or continue","Documented handover, or keep the engineer on a rolling month.")],"Four steps from first call to first delivery","How hiring works") +
+      CP.tech_section("stk") + CP.mid_cta("Pick the workload that keeps slipping.", "Not the most strategic one. The one nobody has had time for.") + faq_html(faq) + CP.lead_form("Hire a senior team.") + "\n  ")
     page("/hire/", "Hire a Senior Engineering Team | Tessaract Systems",
          "Hire senior data, AI, software, cloud, mobile and security engineers by the workload or by the day. Fixed price, NDA first, you own the code.",
          main, [crumbs_ld([("Home","/"),("Hire a team","/hire/")]), faq_ld(faq)])
@@ -94,6 +96,6 @@ def build_hire():
           '<ul class="hero-proof"><li>Named senior engineers</li><li>Fixed price or dedicated days</li><li>You own the code</li></ul></div></div></section>'
           f'<section class="section" aria-labelledby="do-t"><div class="wrap"><div class="section-head"><p class="eyebrow">What they do</p><h2 id="do-t">Typical work</h2></div><ul class="tick-list">{lis}</ul></div></section>'
           '<section class="section" aria-labelledby="mod-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Engagement</p><h2 id="mod-t">How you bring them in</h2></div>' + models_html() + '</div></section>' +
-          faq_html(f2) + cta_html(f"Need {name.lower()}?", "Describe the workload. We will tell you honestly whether it is a fit.") + "\n  ")
+          CP.tech_section("stk") + CP.mid_cta(f"Need {name.lower()}?", "Describe the workload. We will tell you honestly whether it is a fit.") + faq_html(f2) + CP.lead_form(f"Hire {name.lower()}.") + "\n  ")
         page(f"/hire/{slug}/", f"Hire {tc(name)} | Tessaract Systems", role_meta(name, intro),
              m, [crumbs_ld([("Home","/"),("Hire a team","/hire/"),(name,f"/hire/{slug}/")]), service_ld(f"Hire {name}", intro, f"/hire/{slug}/"), faq_ld(f2)], og_title=f"Hire {tc(name)}")
