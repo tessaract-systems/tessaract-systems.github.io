@@ -99,7 +99,7 @@ def hero():
             '<p class="lede">Domain expert remote developers vetted and matched to your team, stack and workflow in 24 hours.</p>'
             + CP.hero_hire_picker() +
             '<p class="hero-actions"><a class="btn btn-ghost" href="/contact/">Book a 30-minute call</a></p>'
-            '<ul class="hero-proof"><li>Fixed scope, agreed up front</li><li>Working results in weeks</li><li>You own everything we build</li></ul></div></section>')
+            '</div></section>')
 
 def patch_home():
     s = rd("index.html")
