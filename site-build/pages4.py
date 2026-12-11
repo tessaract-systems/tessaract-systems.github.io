@@ -24,7 +24,7 @@ def build_blog():
       f'<section class="section"><div class="wrap"><ul class="post-list">{cards}</ul></div></section>' +
       cta_html("Have a question these do not answer?", "Ask it on a call. We will tell you honestly what we know.") + "\n  ")
     page("/blog/", "Blog: Data, AI & Software Engineering Notes | Tessaract",
-         "Practical, source-checked guidance on data engineering, AI, software and security from a senior engineering team.", main,
+         "Practical, source-checked guidance on data engineering, AI, software and security from an engineering team.", main,
          [crumbs_ld([("Home", "/"), ("Blog", "/blog/")]),
           j({"@context": "https://schema.org", "@type": "Blog", "name": "Tessaract Systems Blog", "url": SITE + "/blog/"})])
     for p in POSTS:

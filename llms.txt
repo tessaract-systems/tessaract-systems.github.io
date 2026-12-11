@@ -1,6 +1,6 @@
 # Tessaract Systems
 
-> A small senior engineering team for data engineering, AI, software, mobile and security. Fixed price for agreed scope, NDA first, the client owns everything built. Operated by SomaGrit LLC, Dallas, Texas.
+> A small engineering team for data engineering, AI, software, mobile and security. Fixed price for agreed scope, NDA first, the client owns everything built. Operated by SomaGrit LLC, Dallas, Texas.
 
 ## Services
 - [AI engineering & automation](https://tessaractsystems.com/services/ai-engineering/): Agents, LLMs and document intelligence that survive real users.

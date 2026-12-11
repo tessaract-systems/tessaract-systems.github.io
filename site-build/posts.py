@@ -45,7 +45,7 @@ dict(slug="hire-or-outsource-checklist", date="2026-12-10", title="Hire or Outso
   ("h2", "Lean towards outsourcing when"),
   ("ul", ["the work has an outcome you can describe and an end", "you need the skill for months, not years", "the backlog is real and nobody can reach it", "a migration, platform or AI feature is blocked on hiring"]),
   ("h2", "Count your own time to fill"),
-  ("p", "Published figures for how long it takes to hire engineers vary widely and mostly come from staffing vendors, so do not rely on them. Look at your own last three senior hires: how long from opening the role to a useful contribution? That number, and what the backlog cost while you waited, is the honest comparison."),
+  ("p", "Published figures for how long it takes to hire engineers vary widely and mostly come from staffing vendors, so do not rely on them. Look at your own last three hires: how long from opening the role to a useful contribution? That number, and what the backlog cost while you waited, is the honest comparison."),
   ("h2", "Check the fit conditions"),
   ("ul", ["Is there a named person who can set priorities and accept the work?", "Is the scope written down well enough to agree a price?", "Can the vendor work in your cloud, under your accounts?", "Do you own the code, documentation and keys at the end?"]),
   ("p", "If most answers lean one way, take that route. If it is mixed, a short scoped engagement is a cheap way to find out.")]),

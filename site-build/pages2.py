@@ -37,7 +37,7 @@ def build_industries():
       '<p class="hero-actions"><a class="btn" href="/contact/">Book a discovery call</a></p></div></div></section>' +
       secs + faq_html(faq) + cta_html("Tell us your industry and your bottleneck.", "We will say whether it is a fit, and what we would do first.") + "\n  ")
     page("/industries/", "Industries We Serve | Tessaract Systems",
-         "Data, AI and software engineering for fintech, retail, logistics, manufacturing, energy, real estate, education and travel. Senior team, fixed scope.",
+         "Data, AI and software engineering for fintech, retail, logistics, manufacturing, energy, real estate, education and travel. Team, fixed scope.",
          main, [crumbs_ld([("Home","/"),("Industries","/industries/")]), faq_ld(faq)])
 
 ROLE_DETAIL = {
@@ -68,21 +68,21 @@ def models_html():
 
 def build_hire():
     roles = "".join(f'<li><a class="role-card" href="/hire/{s}/"><b>{e(n)}</b><span>{e(d)}</span></a></li>' for s, n, d in C.ROLES)
-    faq = [("Is this staff augmentation?", "No. You do not manage our engineers day to day. We take a scoped workload and own the outcome, or provide a named senior engineer for a set number of days a week. You keep the roadmap and decisions."),
-           ("How big a team can you provide?", "We are a small senior team, so we say early if a workload is bigger than we can take on well. We would rather turn work down than staff it badly."),
+    faq = [("Is this staff augmentation?", "No. You do not manage our engineers day to day. We take a scoped workload and own the outcome, or provide a named engineer for a set number of days a week. You keep the roadmap and decisions."),
+           ("How big a team can you provide?", "We are a small team, so we say early if a workload is bigger than we can take on well. We would rather turn work down than staff it badly."),
            ("How quickly can someone start?", "After an NDA and a short scoping conversation. We give you a start date in writing before anything is signed."),
            ("Who owns the work?", "You do. Code, configuration, prompts and documentation are yours once paid for, and it runs in your own cloud.")]
     main = ('<main id="main"><section class="page-hero"><div class="wrap page-hero-grid"><div>' + crumb_html([("Home","/"),("Hire a team",None)]) +
-      '<p class="eyebrow">Hire a team</p><h1>Senior engineers for the work your roadmap cannot reach.</h1>'
-      '<p class="lede">Hiring takes months and the backlog does not wait. Hand us a workload, or bring in a named senior engineer for a set number of days each week. You keep the roadmap.</p>'
+      '<p class="eyebrow">Hire a team</p><h1>Engineers for the work your roadmap cannot reach.</h1>'
+      '<p class="lede">Hiring takes months and the backlog does not wait. Hand us a workload, or bring in a named engineer for a set number of days each week. You keep the roadmap.</p>'
       '<p class="hero-actions"><a class="btn" href="/contact/">Book a discovery call</a> <a class="btn btn-ghost" href="#roles">See the roles</a></p>'
       '<ul class="hero-proof"><li>Fixed price for agreed scope</li><li>NDA before the first detailed talk</li><li>You own everything we build</li></ul></div></div></section>'
       '<section class="section" aria-labelledby="models-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Ways to work together</p><h2 id="models-t">Three ways to engage</h2></div>' + models_html() + '</div></section>'
       '<section class="section" id="roles" aria-labelledby="roles-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Roles</p><h2 id="roles-t">The engineers you can bring in</h2></div><ul class="role-grid">' + roles + '</ul></div></section>' +
       CP.stat_bar(CP.CATALOG_STATS) + CP.timeline([("Tell us the workload","A thirty-minute call and an NDA. We say honestly whether it is a fit."),("We scope it","A fixed price for the outcome, or an agreed number of days a week for a named engineer."),("We start and report","A written update every week and something usable every two weeks."),("Hand over or continue","Documented handover, or keep the engineer on a rolling month.")],"Four steps from first call to first delivery","How hiring works") +
-      CP.tech_section("stk") + CP.mid_cta("Pick the workload that keeps slipping.", "Not the most strategic one. The one nobody has had time for.") + faq_html(faq) + CP.lead_form("Hire a senior team.") + "\n  ")
-    page("/hire/", "Hire a Senior Engineering Team | Tessaract Systems",
-         "Hire senior data, AI, software, cloud, mobile and security engineers by the workload or by the day. Fixed price, NDA first, you own the code.",
+      CP.tech_section("stk") + CP.mid_cta("Pick the workload that keeps slipping.", "Not the most strategic one. The one nobody has had time for.") + faq_html(faq) + CP.lead_form("Hire a team.") + "\n  ")
+    page("/hire/", "Hire an Engineering Team | Tessaract Systems",
+         "Hire data, AI, software, cloud, mobile and security engineers by the workload or by the day. Fixed price, NDA first, you own the code.",
          main, [crumbs_ld([("Home","/"),("Hire a team","/hire/")]), faq_ld(faq)])
     for slug, name, line in C.ROLES:
         intro, bullets = ROLE_DETAIL[slug]
@@ -93,7 +93,7 @@ def build_hire():
         m = ('<main id="main"><section class="page-hero"><div class="wrap page-hero-grid"><div>' + crumb_html([("Home","/"),("Hire a team","/hire/"),(name,None)]) +
           f'<p class="eyebrow">Hire a team</p><h1>Hire {e(name.lower())} for the work that cannot wait.</h1><p class="lede">{e(intro)} {e(line)}</p>'
           '<p class="hero-actions"><a class="btn" href="/contact/">Book a discovery call</a></p>'
-          '<ul class="hero-proof"><li>Named senior engineers</li><li>Fixed price or dedicated days</li><li>You own the code</li></ul></div></div></section>'
+          '<ul class="hero-proof"><li>Named engineers</li><li>Fixed price or dedicated days</li><li>You own the code</li></ul></div></div></section>'
           f'<section class="section" aria-labelledby="do-t"><div class="wrap"><div class="section-head"><p class="eyebrow">What they do</p><h2 id="do-t">Typical work</h2></div><ul class="tick-list">{lis}</ul></div></section>'
           '<section class="section" aria-labelledby="mod-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Engagement</p><h2 id="mod-t">How you bring them in</h2></div>' + models_html() + '</div></section>' +
           CP.tech_section("stk") + CP.mid_cta(f"Need {name.lower()}?", "Describe the workload. We will tell you honestly whether it is a fit.") + faq_html(f2) + CP.lead_form(f"Hire {name.lower()}.") + "\n  ")

@@ -64,7 +64,7 @@ def footer_html():
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <img class="footer-logo" src="/brand/tessaract-logo.svg" alt="Tessaract Systems" width="2000" height="993" loading="lazy" decoding="async">
-        <p>Data platforms, AI agents and software, built end to end by one senior team.</p>
+        <p>Data platforms, AI agents and software, built end to end by one team.</p>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div><h2>Services</h2><ul>{cats}<li><a href="/solutions/">Solutions</a></li></ul></div>
@@ -201,7 +201,7 @@ def extras():
             '<p class="hero-actions"><a class="btn" href="/services/">Services</a> <a class="btn btn-ghost" href="/hire/">Hire a team</a> <a class="btn btn-ghost" href="/contact/">Contact</a></p></div></div></section>')
     wr("404.html", pre.rstrip() + "\n</head>\n" + hdr + main + tail)
     cats = "\n".join(f"- [{label}]({SITE}{hub}): {tag}" for _, hub, label, tag, _ in C.CATEGORIES)
-    wr("llms.txt", "# Tessaract Systems\n\n> A small senior engineering team for data engineering, AI, software, mobile and security. Fixed price for agreed scope, NDA first, the client owns everything built. Operated by SomaGrit LLC, Dallas, Texas.\n\n## Services\n" + cats +
+    wr("llms.txt", "# Tessaract Systems\n\n> A small engineering team for data engineering, AI, software, mobile and security. Fixed price for agreed scope, NDA first, the client owns everything built. Operated by SomaGrit LLC, Dallas, Texas.\n\n## Services\n" + cats +
        f"\n\n## Key pages\n- [Hire a team]({SITE}/hire/)\n- [Industries]({SITE}/industries/)\n- [Solutions]({SITE}/solutions/)\n- [Pricing]({SITE}/pricing/)\n- [Blog]({SITE}/blog/)\n- [Contact]({SITE}/contact/)\n")
     s = rd("index.html")
     if '"@type":"WebSite"' not in s:
@@ -213,13 +213,13 @@ def extras():
 # Keyword first, brand last, titles under ~62 characters, descriptions 130-160.
 OVERRIDES = {
  "/": ("Data, AI & Software Engineering Company | Tessaract Systems",
-       "Senior engineers for data platforms, AI agents, software, mobile and security. Fixed scope, NDA first, you own the code. Book a free discovery call."),
+       "Engineers for data platforms, AI agents, software, mobile and security. Fixed scope, NDA first, you own the code. Book a free discovery call."),
  "/services/": ("Data, AI & Software Development Services | Tessaract",
-       "AI engineering, data engineering, software, mobile, cybersecurity, blockchain, IoT and design from one senior team. Fixed price, you own the code."),
+       "AI engineering, data engineering, software, mobile, cybersecurity, blockchain, IoT and design from one team. Fixed price, you own the code."),
  "/services/ai-engineering/": ("AI Development Services: Agents, LLMs & RAG | Tessaract",
        "AI agents, LLM and generative AI development, RAG, chatbots and document intelligence, built with the evaluation and guardrails production needs."),
  "/services/data-engineering/": ("Data Engineering Services: Platforms & Pipelines | Tessaract",
-       "Data platforms, lakehouses, migrations, pipelines, semantic layers, BI and machine learning from senior data engineers. Fixed scope, you own it."),
+       "Data platforms, lakehouses, migrations, pipelines, semantic layers, BI and machine learning from data engineers. Fixed scope, you own it."),
  "/services/software-cloud/": ("Custom Software Development & Cloud Services | Tessaract",
        "Custom software, MVPs, application modernisation, ERP builds, integration and cloud architecture on AWS, Azure and Google Cloud. Documented for your team."),
  "/solutions/": ("AI Automation Solutions for Operations | Tessaract Systems",
@@ -228,8 +228,8 @@ OVERRIDES = {
        "Data migrations, demand forecasting, multi-agent support and voice agent projects described in detail. Clients stay anonymous under NDA."),
  "/pricing/": ("Pricing & Engagement Models | Tessaract Systems",
        "A free two-week assessment, then fixed-scope packages and monthly retainers. How we price data, AI and software work, and what is never marked up."),
- "/about/": ("About Tessaract Systems: A Senior Engineering Team",
-       "A small senior team across data, AI and software, working remotely in your hours. Who we are, how we work and where we are based."),
+ "/about/": ("About Tessaract Systems: An Engineering Team",
+       "A small team across data, AI and software, working remotely in your hours. Who we are, how we work and where we are based."),
  "/contact/": ("Contact Tessaract Systems: Book a Discovery Call",
        "Book a 30-minute call with the engineers who would build your project. No slide deck, no sales engineer. We reply within one business day."),
  "/solutions/agentic-commerce/": ("Agentic Commerce: Make Your Catalogue AI-Readable | Tessaract",

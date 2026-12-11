@@ -6,7 +6,7 @@ def industries():
     tiles = "".join(f'<li><a class="industry-tile" href="/industries/#{s}"><span class="ic" aria-hidden="true"></span><h3>{e(n)}</h3><p>{e(l)}</p></a></li>' for s, n, l, _ in C.INDUSTRIES)
     return ('<section class="section" id="industries" aria-labelledby="ind-t"><div class="wrap"><div class="section-head" data-reveal>'
             '<p class="eyebrow">Industries</p><h2 id="ind-t">Engineers who already know how your sector works.</h2>'
-            '<p>The tools differ by industry. The way a senior team scopes, builds and hands over does not.</p></div>'
+            '<p>The tools differ by industry. The way a team scopes, builds and hands over does not.</p></div>'
             f'<ul class="industry-grid">{tiles}</ul><p class="hero-actions" style="margin-top:28px"><a class="btn btn-ghost" href="/industries/">All industries</a></p></div></section>')
 
 def services():
@@ -43,7 +43,7 @@ def stack():
 def hire():
     roles = "".join(f'<li><a class="role-card" href="/hire/{s}/"><b>{e(n)}</b><span>{e(d)}</span></a></li>' for s, n, d in C.ROLES[:9])
     return ('<section class="section" id="hire" aria-labelledby="hire-t"><div class="wrap"><div class="section-head" data-reveal>'
-            '<p class="eyebrow">Hire a team</p><h2 id="hire-t">Add senior engineers without adding headcount.</h2>'
+            '<p class="eyebrow">Hire a team</p><h2 id="hire-t">Add engineers without adding headcount.</h2>'
             '<p>Hand us a workload, or bring in a named engineer for a set number of days a week. You keep the roadmap.</p></div>'
             f'<ul class="role-grid">{roles}</ul><p class="hero-actions" style="margin-top:28px"><a class="btn" href="/hire/">See all roles and how it works</a></p></div></section>')
 
@@ -94,7 +94,7 @@ def work():
 
 def hero():
     return ('<section class="page-hero home-hero hero-center" id="top"><div class="wrap">'
-            '<p class="hero-badge"><span>Senior data, AI &amp; software engineers</span><span>NDA first</span></p>'
+            '<p class="hero-badge"><span>Data, AI &amp; software engineers</span><span>NDA first</span></p>'
             '<h1>Scale Your Team With<br><em>AI-Native Engineers</em></h1>'
             '<p class="lede">Domain expert remote developers vetted and matched to your team, stack and workflow in 24 hours.</p>'
             + CP.hero_hire_picker() +

@@ -4,7 +4,7 @@
 HUBS = {
 "mobile": dict(
  path="/services/mobile-app-development/", title="Mobile App Development", eyebrow="Mobile app development",
- meta="iOS, Android and cross-platform apps built by a senior team: fixed scope, secure by default, and the code is yours. Book a call.",
+ meta="iOS, Android and cross-platform apps built by a team: fixed scope, secure by default, and the code is yours. Book a call.",
  h1="Mobile apps your customers keep installed.",
  lede="Most apps are deleted within days. The ones that stay solve one job quickly, work on a bad connection and respect the platform. We design and build them, then support them after launch.",
  proof=["Native and cross-platform", "Fixed scope, agreed up front", "You own the code and the store accounts"],
@@ -31,7 +31,7 @@ HUBS = {
 
 "security": dict(
  path="/services/cybersecurity/", title="Cybersecurity Services", eyebrow="Cybersecurity",
- meta="Security consulting, risk assessments, penetration testing and monitoring from a senior engineering team. Findings ranked by what they would cost you.",
+ meta="Security consulting, risk assessments, penetration testing and monitoring from an engineering team. Findings ranked by what they would cost you.",
  h1="Find the weakness before someone else does.",
  lede="Security work fails when it produces a 200-page report nobody acts on. We test, rank what we find by the damage it could do and give your engineers a short list in the order to fix it.",
  proof=["Findings ranked by business impact", "Written report with reproduction steps", "Retest after fixes"],
@@ -132,6 +132,6 @@ EXISTING_ANCHORS = {
 
 HIRE_MODELS = [
  ("A scoped workload","You describe an outcome with an end. We agree what done means, fix the price and deliver it. The right fit for a migration, a pipeline backlog or a feature."),
- ("Dedicated capacity","A named senior engineer who knows your systems, for a set number of days each week, on a monthly arrangement with 30 days' notice."),
+ ("Dedicated capacity","A named engineer who knows your systems, for a set number of days each week, on a monthly arrangement with 30 days' notice."),
  ("A short assessment first","Two weeks across your systems and the work, ending in a ranked plan and an honest estimate. Free, one per company, yours to keep."),
 ]
