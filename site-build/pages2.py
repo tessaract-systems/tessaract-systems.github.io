@@ -20,6 +20,12 @@ def svc_link(ref):
                 if x == a: return f'<a href="{hub}{x}/">{e(l)}</a>'
     raise KeyError(ref)
 
+def case_links(slug):
+    import pages5
+    cs = pages5.for_industry(slug)
+    if not cs: return ""
+    return '<p class="freestep-note">Case studies: ' + " &middot; ".join(f'<a href="/case-studies/{c["slug"]}/">{e(c["title"])}</a>' for c in cs) + "</p>"
+
 def build_industries():
     secs = ""
     for slug, name, line, bullets in C.INDUSTRIES:
@@ -27,7 +33,7 @@ def build_industries():
         links = " &middot; ".join(svc_link(r) for r in INDUSTRY_SERVICES[slug])
         secs += (f'<section class="section" id="{slug}" aria-labelledby="{slug}-t"><div class="wrap"><div class="section-head">'
                  f'<p class="eyebrow">Industry</p><h2 id="{slug}-t">{e(name)}</h2><p>{e(line)}</p></div>'
-                 f'<ul class="tick-list">{lis}</ul><p class="freestep-note">Related services: {links}</p></div></section>')
+                 f'<ul class="tick-list">{lis}</ul><p class="freestep-note">Related services: {links}</p>' + case_links(slug) + '</div></section>')
     faq = [("Do you have experience in my industry?", "We work across the industries on this page and we are under NDA with every client, so we do not publish names. We will tell you honestly on the first call what we know about your sector and what we would need to learn."),
            ("Do you work in regulated industries?", "Where the rules are well understood and we can meet them, yes. Where we cannot, we say so before you share anything."),
            ("Is the team local to us?", "Our engineering team is distributed across the globe and works hours that overlap yours. Engagements run remote by default.")]

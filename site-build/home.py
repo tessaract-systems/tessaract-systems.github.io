@@ -90,7 +90,7 @@ def work():
     return ('<section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title"><div class="wrap"><div class="section-head" data-reveal>'
             '<p class="eyebrow">Selected work</p><h2 id="portfolio-title">Migrations, data platforms, ML models and a lot of AI agents.</h2>'
             '<p>Client names and figures stay confidential unless the client has agreed to publish them.</p></div>'
-            f'<ul class="case-row work-grid">{li}</ul><p class="hero-actions" style="margin-top:28px"><a class="btn btn-ghost" href="/work/">Read five projects in detail</a></p></div></section>')
+            f'<ul class="case-row work-grid">{li}</ul><p class="hero-actions" style="margin-top:28px"><a class="btn" href="/case-studies/">Case studies by industry</a> <a class="btn btn-ghost" href="/work/">Read five projects in detail</a></p></div></section>')
 
 def hero():
     return ('<section class="page-hero home-hero hero-center" id="top"><div class="wrap">'
