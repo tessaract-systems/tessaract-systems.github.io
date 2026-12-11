@@ -1,0 +1,20 @@
+# Tessaract Systems
+
+> A small senior engineering team for data engineering, AI, software, mobile and security. Fixed price for agreed scope, NDA first, the client owns everything built. Operated by SomaGrit LLC, Dallas, Texas.
+
+## Services
+- [AI engineering & automation](https://tessaractsystems.com/services/ai-engineering/): Agents, LLMs and document intelligence that survive real users.
+- [Data engineering & analytics](https://tessaractsystems.com/services/data-engineering/): The foundation your reports and your agents both stand on.
+- [Software, cloud & integration](https://tessaractsystems.com/services/software-cloud/): The systems around the data, built to the same standard.
+- [Mobile app development](https://tessaractsystems.com/services/mobile-app-development/): Apps your customers and field teams actually keep installed.
+- [Cybersecurity](https://tessaractsystems.com/services/cybersecurity/): Find the weakness before someone else does.
+- [Blockchain & IoT](https://tessaractsystems.com/services/blockchain-iot/): Connected devices and ledgers, where they earn their place.
+- [UI/UX design & CX](https://tessaractsystems.com/services/design-cx/): Interfaces and journeys people can use without a manual.
+
+## Key pages
+- [Hire a team](https://tessaractsystems.com/hire/)
+- [Industries](https://tessaractsystems.com/industries/)
+- [Solutions](https://tessaractsystems.com/solutions/)
+- [Pricing](https://tessaractsystems.com/pricing/)
+- [Blog](https://tessaractsystems.com/blog/)
+- [Contact](https://tessaractsystems.com/contact/)

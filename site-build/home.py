@@ -1,0 +1,77 @@
+"""Homepage sections in InvoZone's flow, in our voice. Imported by build.py."""
+import re, catalog as C
+from build import e, rd, wr
+
+def industries():
+    tiles = "".join(f'<li><a class="industry-tile" href="/industries/#{s}"><span class="ic" aria-hidden="true"></span><h3>{e(n)}</h3><p>{e(l)}</p></a></li>' for s, n, l, _ in C.INDUSTRIES)
+    return ('<section class="section" id="industries" aria-labelledby="ind-t"><div class="wrap"><div class="section-head" data-reveal>'
+            '<p class="eyebrow">Industries</p><h2 id="ind-t">Engineers who already know how your sector works.</h2>'
+            '<p>The tools differ by industry. The way a senior team scopes, builds and hands over does not.</p></div>'
+            f'<ul class="industry-grid">{tiles}</ul><p class="hero-actions" style="margin-top:28px"><a class="btn btn-ghost" href="/industries/">All industries</a></p></div></section>')
+
+def services():
+    tabs, panels = "", ""
+    for i, (slug, hub, label, tag, items) in enumerate(C.CATEGORIES):
+        sel = "true" if i == 0 else "false"
+        tabs += (f'<button class="svc-tab" role="tab" id="tab-{slug}" aria-selected="{sel}" aria-controls="panel-{slug}" tabindex="{0 if i == 0 else -1}">{e(label)}</button>')
+        links = "".join(f'<li><a href="{hub}{a}/">{e(l)}<small>{e(d)}</small></a></li>' for a, l, d in items)
+        panels += (f'<div class="svc-panel" role="tabpanel" id="panel-{slug}" aria-labelledby="tab-{slug}"{"" if i == 0 else " hidden"}>'
+                   f'<p>{e(tag)}</p><ul class="svc-links">{links}</ul><a class="btn btn-ghost btn-small" href="{hub}">Everything in {e(label.split(" &")[0].lower())}</a></div>')
+    return ('<section class="section" id="services" aria-labelledby="svc-t"><div class="wrap"><div class="section-head" data-reveal>'
+            '<p class="eyebrow">Services</p><h2 id="svc-t">Everything we build, in one place.</h2>'
+            '<p>One team across data, AI, software, mobile and security means no handover gap between them.</p></div>'
+            f'<div class="svc-tabs"><div class="svc-tablist" role="tablist" aria-label="Service categories">{tabs}</div><div>{panels}</div></div></div></section>')
+
+TRUST = [("Fixed price for agreed scope", "A change is a short note with a fixed price, approved before work starts. No surprise invoices."),
+         ("You own all of it", "Code, configuration, prompts and documentation are yours once paid for, running in your own cloud."),
+         ("NDA first", "Signed before the first detailed conversation, so you can show us the real problem."),
+         ("A written update every week", "On a fixed day, whether or not there is good news, and something usable every two weeks.")]
+def trust():
+    cards = "".join(f'<article class="trust-card"><span class="ic" aria-hidden="true"></span><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in TRUST)
+    return ('<section class="section" id="trust" aria-labelledby="trust-t"><div class="wrap"><div class="section-head" data-reveal>'
+            '<p class="eyebrow">Why teams choose us</p><h2 id="trust-t">Four promises you can check.</h2>'
+            '<p>Every client is under NDA, so we do not publish names or numbers. These are commitments you can hold us to in writing.</p></div>'
+            f'<div class="trust-grid">{cards}</div></div></section>')
+
+def stack():
+    groups = "".join(f'<div class="stack-group"><h3>{e(g)}</h3><ul class="chips">' + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul></div>" for g, xs in C.STACK)
+    return ('<section class="section" id="stack" aria-labelledby="stack-t"><div class="wrap"><div class="section-head" data-reveal>'
+            '<p class="eyebrow">Technology</p><h2 id="stack-t">Yes, we work in your stack.</h2>'
+            '<p>We pick for your risk profile and your existing cloud, not for our familiarity.</p></div>'
+            f'<div class="stack-groups">{groups}</div></div></section>')
+
+def hire():
+    roles = "".join(f'<li><a class="role-card" href="/hire/{s}/"><b>{e(n)}</b><span>{e(d)}</span></a></li>' for s, n, d in C.ROLES[:9])
+    return ('<section class="section" id="hire" aria-labelledby="hire-t"><div class="wrap"><div class="section-head" data-reveal>'
+            '<p class="eyebrow">Hire a team</p><h2 id="hire-t">Add senior engineers without adding headcount.</h2>'
+            '<p>Hand us a workload, or bring in a named engineer for a set number of days a week. You keep the roadmap.</p></div>'
+            f'<ul class="role-grid">{roles}</ul><p class="hero-actions" style="margin-top:28px"><a class="btn" href="/hire/">See all roles and how it works</a></p></div></section>')
+
+def process():
+    steps = [("Tell us the problem", "A thirty-minute call. We say honestly whether it is a fit and what we would do first."),
+             ("We scope it, free", "Two weeks across your systems, ending in a ranked plan and a fixed price. Yours to keep."),
+             ("We build, you review", "Something usable every two weeks, a written update every week, and the handover documented.")]
+    li = "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in steps)
+    return ('<section class="section" id="process" aria-labelledby="proc-t"><div class="wrap"><div class="section-head" data-reveal>'
+            '<p class="eyebrow">How it works</p><h2 id="proc-t">Three steps. No platform to buy.</h2></div>'
+            f'<ol class="process-strip">{li}</ol></div></section>')
+
+def articles():
+    from posts import POSTS
+    cards = "".join(f'<li><a class="post-card" href="/blog/{p["slug"]}/"><time datetime="{p["date"]}">{p["date"]}</time><b>{e(p["title"])}</b><span>{e(p["meta"])}</span></a></li>' for p in POSTS[:3])
+    return ('<section class="section" id="blog" aria-labelledby="blog-t"><div class="wrap"><div class="section-head" data-reveal>'
+            '<p class="eyebrow">Blog</p><h2 id="blog-t">Practical notes from the engineers.</h2></div>'
+            f'<ul class="post-list">{cards}</ul><p class="hero-actions" style="margin-top:28px"><a class="btn btn-ghost" href="/blog/">All articles</a></p></div></section>')
+
+def patch_home():
+    s = rd("index.html")
+    s = re.sub(r"\n?<!--R:A-->.*?<!--/R:A-->\n?", "", s, flags=re.S)
+    s = re.sub(r"\n?<!--R:B-->.*?<!--/R:B-->\n?", "", s, flags=re.S)
+    s = re.sub(r'\n?\s*<section class="section routes".*?</section>', "", s, count=1, flags=re.S)  # replaced by the service tabs
+    a = "<!--R:A-->" + industries() + services() + "<!--/R:A-->"
+    b = "<!--R:B-->" + trust() + stack() + hire() + process() + articles() + "<!--/R:B-->"
+    i = s.index("</section>", s.index('class="page-hero home-hero"')) + len("</section>")
+    s = s[:i] + "\n    " + a + s[i:]
+    j = s.index('<section class="cta-band"')
+    s = s[:j] + b + "\n    " + s[j:]
+    wr("index.html", s)
