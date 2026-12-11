@@ -71,7 +71,7 @@ def footer_html():
         <div><h2>Industries</h2><ul>{inds}</ul></div>
         <div><h2>Hire a team</h2><ul>{roles}<li><a href="/hire/">All roles</a></li></ul></div>
         <div><h2>Company</h2><ul><li><a href="/work/">Work</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/dallas/">Dallas, Texas</a></li><li><a href="/about/">About</a></li><li><a href="/pricing/">Pricing</a></li>
-          <li><a href="/blog/">Blog</a></li><li><a href="/contact/">Book a call</a></li><li><a href="mailto:info@tessaractsystems.com">info@tessaractsystems.com</a></li></ul></div>
+          <li><a href="/blog/">Blog</a></li><li><a href="/contact/">Book a call</a></li><li><a href="mailto:info@tessaractsystems.com">info@tessaractsystems.com</a></li><li><a href="https://www.linkedin.com/company/tessaract-systems/" rel="me noopener" target="_blank">LinkedIn</a></li></ul></div>
       </nav>
     </div>
     <div class="wrap footer-base">

@@ -21,6 +21,8 @@ def home_schema():
     s = re.sub(r'\s*"numberOfEmployees":[^\n]*\n', "\n", s)
     if '"alternateName"' not in s:
         s = s.replace('"legalName": "SomaGrit LLC",', '"legalName": "SomaGrit LLC",\n    "alternateName": ["Tessaract", "Tesseract Systems"],\n    "@id": "https://tessaractsystems.com/#organization",')
+    if '"sameAs"' not in s:
+        s = s.replace('"alternateName": ["Tessaract", "Tesseract Systems"],', '"alternateName": ["Tessaract", "Tesseract Systems"],\n    "sameAs": ["https://www.linkedin.com/company/tessaract-systems/"],',1)
     wr("index.html", s)
 
 def indexnow():
