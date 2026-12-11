@@ -578,8 +578,8 @@
     });
   });
 
-  var tabs = document.querySelectorAll('.svc-tab');
-  if (tabs.length) {
+  document.querySelectorAll('.svc-tabs').forEach(function (group) {
+    var tabs = group.querySelectorAll('.svc-tab');
     var show = function (tab) {
       tabs.forEach(function (t) {
         var on = t === tab;
@@ -598,5 +598,5 @@
         if (n) { e.preventDefault(); show(n); n.focus(); }
       });
     });
-  }
+  });
 }());
