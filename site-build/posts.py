@@ -90,3 +90,8 @@ dict(slug="penetration-test-vs-vulnerability-assessment", short="Penetration Tes
   ("p", "Findings ranked by business impact, evidence and reproduction steps your developers can follow, a recommended fix for each, and a retest after you have fixed them. A finding is closed when the fix is verified, not when a ticket says so."),
   ("p", "Whoever you hire, agree the scope and rules of engagement in writing before any testing starts.")]),
 ]
+
+import importlib as _il
+for _m in ("posts_new_a", "posts_new_b"):
+    try: POSTS += _il.import_module(_m).POSTS
+    except ModuleNotFoundError: pass

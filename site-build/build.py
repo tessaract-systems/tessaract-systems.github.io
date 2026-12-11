@@ -70,7 +70,7 @@ def footer_html():
         <div><h2>Services</h2><ul>{cats}<li><a href="/solutions/">Solutions</a></li></ul></div>
         <div><h2>Industries</h2><ul>{inds}</ul></div>
         <div><h2>Hire a team</h2><ul>{roles}<li><a href="/hire/">All roles</a></li></ul></div>
-        <div><h2>Company</h2><ul><li><a href="/work/">Work</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/about/">About</a></li><li><a href="/pricing/">Pricing</a></li>
+        <div><h2>Company</h2><ul><li><a href="/work/">Work</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/dallas/">Dallas, Texas</a></li><li><a href="/about/">About</a></li><li><a href="/pricing/">Pricing</a></li>
           <li><a href="/blog/">Blog</a></li><li><a href="/contact/">Book a call</a></li><li><a href="mailto:info@tessaractsystems.com">info@tessaractsystems.com</a></li></ul></div>
       </nav>
     </div>
@@ -293,7 +293,7 @@ def bust():
 
 if __name__ == "__main__":
     patch_assets(); build_hubs(); patch_existing_hubs()
-    import pages2, pages3, pages4, pages5, home; pages4.build_blog(); pages5.build_cases(); pages2.build_industries(); pages2.build_hire(); pages3.build_services(); home.patch_home()
+    import pages2, pages3, pages4, pages5, pages6, home; pages4.build_blog(); pages5.build_cases(); pages6.build_dallas(); pages2.build_industries(); pages2.build_hire(); pages3.build_services(); home.patch_home()
     for p in all_pages(): patch_chrome(p)
-    extras(); apply_overrides(); n = sitemap(); bust()
+    extras(); apply_overrides(); import seo; seo.run(); n = sitemap(); bust()
     print("built; sitemap urls:", n)

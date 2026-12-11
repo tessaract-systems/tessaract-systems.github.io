@@ -1,5 +1,27 @@
 """One page per service. Imported by build.py."""
-import catalog as C, detail as DT, components as CP, content as K
+import catalog as C, detail as DT, components as CP, content as K, importlib
+DEEP = {}
+for _m in ("deep_a", "deep_b", "deep_c"):
+    try: DEEP.update(importlib.import_module(_m).DEEP)
+    except ModuleNotFoundError: pass
+
+def deep_html(anchor):
+    d = DEEP.get(anchor)
+    if not d: return ""
+    inv = "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in d["involved"])
+    mis = "".join(f'<article class="capability"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in d["mistakes"])
+    return ('<section class="section" aria-labelledby="who-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Who it is for</p><h2 id="who-t">When teams look for this</h2></div>'
+            f'<div class="prose"><p>{e(d["who"])}</p></div></div></section>'
+            f'<section class="section" aria-labelledby="inv-t"><div class="wrap"><div class="section-head"><p class="eyebrow">In practice</p><h2 id="inv-t">What the work involves</h2></div><ol class="process-strip">{inv}</ol></div></section>'
+            f'<section class="section" aria-labelledby="mis-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Avoid these</p><h2 id="mis-t">Common mistakes</h2></div><div class="model-grid">{mis}</div></div></section>')
+
+def cases_html(anchor):
+    import pages5
+    cs = [c for c in pages5.CASES if anchor in c["services"]]
+    if not cs: return ""
+    cards = "".join(pages5.card(c) for c in cs)
+    return f'<section class="section" aria-labelledby="rc-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Case studies</p><h2 id="rc-t">Related case studies</h2></div><ul class="post-list">{cards}</ul></div></section>'
+
 from build import e, page, crumb_html, crumbs_ld, faq_ld, faq_html, cta_html, service_ld
 
 def meta_for(intro):
@@ -36,7 +58,7 @@ def build_services():
               '<ul class="hero-proof"><li>Fixed price for agreed scope</li><li>NDA before the first detailed talk</li><li>You own what we build</li></ul></div></div></section>'
               f'<section class="section" aria-labelledby="sg-t"><div class="wrap"><div class="section-head"><p class="eyebrow">When you need it</p><h2 id="sg-t">Signs this is the right next step</h2></div><ul class="tick-list">{sg}</ul></div></section>'
               f'<section class="section" aria-labelledby="gt-t"><div class="wrap"><div class="section-head"><p class="eyebrow">What you get</p><h2 id="gt-t">What we deliver</h2></div><div class="model-grid">{gt}</div></div></section>'
-              + CP.stat_bar(CP.CATALOG_STATS) + CP.timeline(STEPS, "How we deliver", "Process") +
+              + deep_html(anchor) + cases_html(anchor) + CP.stat_bar(CP.CATALOG_STATS) + CP.timeline(STEPS, "How we deliver", "Process") +
               '<section class="section" aria-labelledby="eng-t"><div class="wrap"><div class="section-head" data-reveal><p class="eyebrow">Engagement</p><h2 id="eng-t">Ways to work together</h2></div><div class="model-grid">' + "".join(f'<article class="capability"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in K.HIRE_MODELS) + '</div></div></section>' +
               CP.tech_section("stk") + CP.mid_cta(f"Need {label.lower()}?", "Describe the problem. We will say honestly whether it is a fit, and what we would do first.") +
               f'<section class="section" aria-labelledby="rel-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Related</p><h2 id="rel-t">More in {e(hub_label.lower())}</h2></div><ul class="svc-links">{sib}</ul>'

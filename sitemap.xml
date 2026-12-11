@@ -19,7 +19,43 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://tessaractsystems.com/blog/ai-development-cost-drivers/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tessaractsystems.com/blog/application-modernisation-strangler-pattern/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tessaractsystems.com/blog/build-vs-buy-ai/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tessaractsystems.com/blog/data-platform-migration-checklist/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tessaractsystems.com/blog/hire-or-outsource-checklist/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tessaractsystems.com/blog/how-to-hire-a-data-engineer/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tessaractsystems.com/blog/native-vs-cross-platform-mobile-app/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -43,7 +79,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tessaractsystems.com/blog/what-a-penetration-test-report-contains/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tessaractsystems.com/blog/what-ai-shopping-agents-read/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tessaractsystems.com/blog/what-is-an-ai-agent/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -158,6 +206,12 @@
   </url>
   <url>
     <loc>https://tessaractsystems.com/contact/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tessaractsystems.com/dallas/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

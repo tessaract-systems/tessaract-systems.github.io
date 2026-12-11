@@ -68,7 +68,20 @@ def role_meta(name, intro):
     if len(m) > 158: m = m[:155].rsplit(" ", 1)[0].rstrip(",;:.") + "."
     return m
 
-import components as CP
+import components as CP, importlib
+try: ROLE_DEEP = importlib.import_module("deep_roles").DEEP
+except ModuleNotFoundError: ROLE_DEEP = {}
+
+def role_deep(slug):
+    d = ROLE_DEEP.get(slug)
+    if not d: return ""
+    sk = "".join(f"<li>{e(x)}</li>" for x in d["skills"])
+    ev = "".join(f'<article class="capability"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in d["evaluate"])
+    sc = "".join(f"<li>{e(x)}</li>" for x in d["scenarios"])
+    return (f'<section class="section" aria-labelledby="rd-i"><div class="wrap"><div class="section-head"><p class="eyebrow">How it works</p><h2 id="rd-i">What hiring through us looks like</h2></div><div class="prose"><p>{e(d["intro"])}</p></div></div></section>'
+            f'<section class="section" aria-labelledby="rd-s"><div class="wrap"><div class="section-head"><p class="eyebrow">Skills</p><h2 id="rd-s">What they cover</h2></div><ul class="chips chips-lg">{sk}</ul></div></section>'
+            f'<section class="section" aria-labelledby="rd-w"><div class="wrap"><div class="section-head"><p class="eyebrow">Typical work</p><h2 id="rd-w">Workloads we take on</h2></div><ul class="tick-list">{sc}</ul></div></section>'
+            f'<section class="section" aria-labelledby="rd-e"><div class="wrap"><div class="section-head"><p class="eyebrow">Judging quality</p><h2 id="rd-e">How to tell a good one</h2></div><div class="model-grid">{ev}</div></div></section>')
 def models_html():
     return '<div class="model-grid">' + "".join(f'<article class="capability"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in K.HIRE_MODELS) + "</div>"
 
@@ -101,7 +114,7 @@ def build_hire():
           '<p class="hero-actions"><a class="btn" href="/contact/">Book a discovery call</a></p>'
           '<ul class="hero-proof"><li>Named engineers</li><li>Fixed price or dedicated days</li><li>You own the code</li></ul></div></div></section>'
           f'<section class="section" aria-labelledby="do-t"><div class="wrap"><div class="section-head"><p class="eyebrow">What they do</p><h2 id="do-t">Typical work</h2></div><ul class="tick-list">{lis}</ul></div></section>'
-          '<section class="section" aria-labelledby="mod-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Engagement</p><h2 id="mod-t">How you bring them in</h2></div>' + models_html() + '</div></section>' +
+          + role_deep(slug) + '<section class="section" aria-labelledby="mod-t"><div class="wrap"><div class="section-head"><p class="eyebrow">Engagement</p><h2 id="mod-t">How you bring them in</h2></div>' + models_html() + '</div></section>' +
           CP.tech_section("stk") + CP.mid_cta(f"Need {name.lower()}?", "Describe the workload. We will tell you honestly whether it is a fit.") + faq_html(f2) + CP.lead_form(f"Hire {name.lower()}.") + "\n  ")
         page(f"/hire/{slug}/", f"Hire {tc(name)} | Tessaract Systems", role_meta(name, intro),
              m, [crumbs_ld([("Home","/"),("Hire a team","/hire/"),(name,f"/hire/{slug}/")]), service_ld(f"Hire {name}", intro, f"/hire/{slug}/"), faq_ld(f2)], og_title=f"Hire {tc(name)}")
