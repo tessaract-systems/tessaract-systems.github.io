@@ -95,8 +95,8 @@ def work():
 def hero():
     return ('<section class="page-hero home-hero hero-center" id="top"><div class="wrap">'
             '<p class="hero-badge"><span>Senior data, AI &amp; software engineers</span><span>NDA first</span></p>'
-            '<h1>Scale your team with<br><em>senior data &amp; AI engineers</em></h1>'
-            '<p class="lede">Hand us a workload, or bring in a named engineer for a set number of days a week. Fixed price for agreed scope, and you own everything we build.</p>'
+            '<h1>Scale Your Team With<br><em>AI-Native Engineers</em></h1>'
+            '<p class="lede">Domain expert remote developers vetted and matched to your team, stack and workflow in 24 hours.</p>'
             + CP.hero_hire_picker() +
             '<p class="hero-actions"><a class="btn btn-ghost" href="/contact/">Book a 30-minute call</a></p>'
             '<ul class="hero-proof"><li>Fixed scope, agreed up front</li><li>Working results in weeks</li><li>You own everything we build</li></ul></div></section>')

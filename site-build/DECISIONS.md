@@ -32,3 +32,6 @@ questions because they would be unavailable. Every judgement call is logged here
 3. **Headcount**: site says ten people / 8-15 years; decks say 15 / 15+. Still unresolved.
 4. **The contact page still publishes the street address** (539 W Commerce St). You asked me not to write it on decks; I left the site alone.
 5. Pricing page, case studies and About are unchanged. There is still no proof content (D4).
+
+## D20. Homepage hero copy (owner directive)
+The owner chose the headline "Scale Your Team With AI-Native Engineers" and the line "Domain expert remote developers vetted and matched to your team, stack and workflow in 24 hours." Applied as given. The 24-hour match time is a delivery promise that engineering and sales must be able to keep; confirm it before relying on it in contracts.
