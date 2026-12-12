@@ -38,3 +38,4 @@ The owner chose the headline "Scale Your Team With AI-Native Engineers" and the 
 
 ## D21. Case studies published without an "illustrative" label (owner directive)
 The owner stated these reflect engagements they delivered individually, now presented under the company, and asked for no disclaimer. Pages name no client and quote no figures (NDA). Source: site-build/cases_a..d.py. Caution: the technical details were drafted from typical patterns, not from project records, so the owner must check each study matches what was actually built before relying on it with buyers.
+| D22 | No engineer headcount anywhere on the site; Hire now button is full width on mobile | Owner directive 2026-12-12. About page now says "an engineering team" and "Engineers, 8-15 years each"; the open headcount mismatch (item 3) is resolved by not stating a count. Mobile: the role picker stacks, select and button are 100% wide (extra.css). | |

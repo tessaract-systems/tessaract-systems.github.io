@@ -233,3 +233,9 @@ html:not(.js) .svc-tablist { display: none; }
 .case-facts dd { margin: 2px 0 0; color: var(--graphite); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 860px) { .case-grid { grid-template-columns: 1fr; } }
+
+/* Mobile: the Hire now button spans the full width of the role field */
+@media (max-width: 640px) {
+  .role-picker div { flex-direction: column; flex-wrap: nowrap; }
+  .role-picker select, .role-picker .btn { width: 100%; flex: 0 0 auto; box-sizing: border-box; justify-content: center; text-align: center; }
+}
